@@ -78,7 +78,6 @@ const PROTECTED_PATHS = [
   '/correct_translation', '/correct_writing', '/correct_paragraph',
   '/teach_sentence', '/tts', '/translate', '/translate_batch',
   '/generate_sentence', '/parse_sentences', '/dictionary/ai',
-  '/audio/segment/', '/audio/full/', '/audio/from/',
 ]
 app.use((req, res, next) => {
   if (!API_ACCESS_TOKEN) return next()
@@ -154,6 +153,12 @@ async function callAI(messages, temperature = 0.7, timeout = 15000) {
   throw new Error('未配置 AI 后端（OLLAMA_URL 或 DEEPSEEK_API_KEY）');
 }
 
+function parseJSON(text) {
+  const m = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (m) text = m[1];
+  return JSON.parse(text);
+}
+
 app.post('/correct_translation', async (req, res) => {
   const { chinese, userAnswer } = req.body;
   if (!chinese || !userAnswer) {
@@ -165,7 +170,7 @@ app.post('/correct_translation', async (req, res) => {
       { role: 'system', content: '你是一名四级英语翻译考官。请从以下四个维度对用户翻译评分（百分制），并给出逐句修改建议和参考译文：\n1. vocabulary(词汇): 用词是否准确、贴切、丰富\n2. grammar(语法): 语法结构是否正确，句式是否多样\n3. semantics(语义): 是否准确传达原文意思，有无漏译\n4. expression(表达): 表达是否地道、自然，符合英语习惯\n\n返回 JSON: {"score": 85, "dimensions": {"vocabulary": 80, "grammar": 85, "semantics": 90, "expression": 82}, "suggestions": "逐句/逐点给出具体修改建议", "reference": "完整的参考译文"}' },
       { role: 'user', content: `中文：${chinese}\n用户翻译：${userAnswer}` },
     ], 0.3);
-    res.json(JSON.parse(result));
+    res.json(parseJSON(result));
   } catch (err) {
     res.status(500).json({ error: 'API 调用失败', detail: err.message });
   }
@@ -182,7 +187,7 @@ app.post('/correct_writing', async (req, res) => {
       { role: 'system', content: '你是一名四级英语写作考官。请对用户作文进行评分（百分制），从内容、结构、语言三个维度评价，并给出修改建议。返回 JSON：{"score": 78, "dimensions": {"content": 80, "structure": 75, "language": 78}, "suggestions": "具体修改建议", "reference": "参考范文"}' },
       { role: 'user', content: `题目：${prompt}\n用户作文：${userAnswer}` },
     ], 0.3);
-    res.json(JSON.parse(result));
+    res.json(parseJSON(result));
   } catch (err) {
     res.status(500).json({ error: 'API 调用失败', detail: err.message });
   }
@@ -199,7 +204,7 @@ app.post('/correct_paragraph', async (req, res) => {
       { role: 'system', content: '你是一名四级英语写作考官。请对用户续写的段落进行评分（百分制），从连贯性、内容、语言三个维度评价，并给出修改建议。返回 JSON：{"score": 75, "dimensions": {"coherence": 70, "content": 78, "language": 76}, "suggestions": "具体修改建议"}' },
       { role: 'user', content: `主题句：${prompt || '未提供'}\n用户续写：${userAnswer}` },
     ], 0.3);
-    res.json(JSON.parse(result));
+    res.json(parseJSON(result));
   } catch (err) {
     res.status(500).json({ error: 'API 调用失败', detail: err.message });
   }
