@@ -55,3 +55,11 @@
 20. **`/debug` 等调试路由上线前必须删掉**：暴露服务器路径、文件列表、内部路径是安全风险。开发时方便，上线前必须剔除或加鉴权。
 
 21. **产品定位决定技术投入**：这个项目最缺的不是功能，是"可见性"。花时间做 AI 作文批改增强，不如花时间写 README 和做 Web demo——面试官根本不会去装微信开发者工具。技术债务可以慢慢还，但第一印象只有一次。
+
+## 服务端部署
+
+22. **`API_BASE` 散落在多份文件里，改一个不够**：`api.ts` 改了，但 `listening.ts`、`index.ts`、`exam-listening.ts`、`app.ts` 各自有自己的 `const API_BASE = ...`。部署地址变更时，必须全局搜索 `railway.app` 确保全部替换。更好的做法：所有页面从 `utils/api.ts` 导入统一地址。
+
+23. **InnerAudioContext 无法携带 Authorization 头**：小程序音频播放走系统原生组件，不能加自定义 HTTP header。音频路由（`/audio/full/`、`/audio/segment/`、`/audio/from/`）若在鉴美白名单里，会返回 401 导致无声。解决方案：音频路由不纳入 PROTECTED_PATHS，仅保护 AI/翻译等付费 API。
+
+24. **DeepSeek 有时返回 markdown 包裹的 JSON**：`correct_writing`、`correct_translation`、`correct_paragraph` 等端点收到 `\`\`\`json\n{...}\n\`\`\`` 格式的响应，直接 `JSON.parse` 会抛 SyntaxError。必须先用正则 `/```(?:json)?\s*([\s\S]*?)```/` 剥离代码块再解析。
