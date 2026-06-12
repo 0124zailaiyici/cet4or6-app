@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![WeChat MiniProgram](https://img.shields.io/badge/Platform-WeChat_MiniProgram-07C160)](https://developers.weixin.qq.com/miniprogram/dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org)
-[![Alibaba Cloud](https://img.shields.io/badge/Deployed_on-Alibaba_Cloud-FF6A00)](https://www.aliyun.com)
+[![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?logo=railway)](https://railway.app)
 
 专为大学生设计的英语四级（CET-4）备考微信小程序。包含 **2015-2025 年历年真题**、**AI 作文批改**、**智能词典**、**逐句精听**等完整备考功能。
 
@@ -125,7 +125,7 @@ npm start
 
 ### 连接服务端
 
-默认连接线上服务器 `https://zailaiyici.xyz/cet4`。如需切换本地开发：
+默认连接线上服务器 `https://47.106.126.50/cet4`。如需切换本地开发：
 
 ```js
 wx.setStorageSync('api_base', 'http://localhost:3001')
@@ -137,8 +137,8 @@ wx.setStorageSync('api_base', 'http://localhost:3001')
 
 | 项目 | 地址 |
 |------|------|
-| API 地址 | `https://zailaiyici.xyz/cet4` |
-| 健康检查 | [https://zailaiyici.xyz/cet4/health](https://zailaiyici.xyz/cet4/health) |
+| API 地址 | `https://47.106.126.50/cet4` |
+| 健康检查 | [https://47.106.126.50/cet4/health](https://47.106.126.50/cet4/health) |
 | 服务器 | 阿里云 ECS (Ubuntu 22.04) |
 | SSL | Let's Encrypt（自动续期）|
 | 进程管理 | systemd 服务 `cet4`（自动重启）|

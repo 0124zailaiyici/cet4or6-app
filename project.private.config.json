@@ -2,7 +2,7 @@
   "projectname": "sutdy_english",
   "setting": {
     "compileHotReLoad": true,
-    "urlCheck": false,
+    "urlCheck": true,
     "skylineRenderEnable": false,
     "coverView": false,
     "lazyloadPlaceholderEnable": false,
