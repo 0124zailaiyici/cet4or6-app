@@ -1,7 +1,7 @@
 import { doCheckIn, calcStreak, isCheckedInToday, getTodayActivity } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
 
-const API_BASE = (() => { try { return wx.getStorageSync('api_base') || 'https://47.106.126.50/cet4' } catch(_) { return 'https://47.106.126.50/cet4' } })()
+const API_BASE = (() => { try { return wx.getStorageSync('api_base') || 'https://zailaiyici.xyz/cet4' } catch(_) { return 'https://zailaiyici.xyz/cet4' } })()
 
 function getStatusBarHeight(): number {
   try { return wx.getSystemInfoSync().statusBarHeight || 0 } catch { return 0 }

@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![WeChat MiniProgram](https://img.shields.io/badge/Platform-WeChat_MiniProgram-07C160)](https://developers.weixin.qq.com/miniprogram/dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org)
-[![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?logo=railway)](https://railway.app)
+[![Alibaba Cloud](https://img.shields.io/badge/Deployed_on-Alibaba_Cloud-FF6A00)](https://www.aliyun.com)
 
 专为大学生设计的英语四级（CET-4）备考微信小程序。包含 **2015-2025 年历年真题**、**AI 作文批改**、**智能词典**、**逐句精听**等完整备考功能。
 
@@ -45,7 +45,7 @@
 | 客户端 | 微信小程序 · TypeScript · WXSS |
 | 服务端 | Node.js · Express |
 | AI 服务 | DeepSeek API / Ollama（本地模型）|
-| 部署平台 | Railway（nixpacks 自动构建）|
+| 部署平台 | 阿里云 ECS / Nginx / Let's Encrypt |
 | 词典 API | FreeDictionary API · MyMemory Translation API |
 | TTS | 有道词典语音 / Google TTS 回退 |
 
@@ -125,35 +125,33 @@ npm start
 
 ### 连接服务端
 
-默认已连接线上 Railway 地址。如需切换本地开发：
+默认连接线上服务器 `https://zailaiyici.xyz/cet4`。如需切换本地开发：
 
 ```js
-// 在开发者工具控制台执行
 wx.setStorageSync('api_base', 'http://localhost:3001')
 ```
 
 ## 部署
 
-项目部署在 [Railway](https://railway.app)，使用 **nixpacks** 自动构建。
+### 线上服务器
 
-**线上地址：** [https://47.106.126.50/cet4](https://47.106.126.50/cet4)
+| 项目 | 地址 |
+|------|------|
+| API 地址 | `https://zailaiyici.xyz/cet4` |
+| 健康检查 | [https://zailaiyici.xyz/cet4/health](https://zailaiyici.xyz/cet4/health) |
+| 服务器 | 阿里云 ECS (Ubuntu 22.04) |
+| SSL | Let's Encrypt（自动续期）|
+| 进程管理 | systemd 服务 `cet4`（自动重启）|
 
-**健康检查：** [https://47.106.126.50/cet4/health](https://47.106.126.50/cet4/health)
+### 部署脚本
 
-部署配置（`nixpacks.toml`）：
-
-```toml
-[phases.setup]
-nixPkgs = ["nodejs", "ffmpeg"]
-
-[phases.install]
-cmds = ["cd server && npm install"]
-
-[start]
-cmd = "cd server && node server.js"
+```bash
+# 服务器首次部署
+scp -r server/ root@你的服务器:/opt/cet4/
+ssh root@你的服务器 "cd /opt/cet4 && npm install && cp .env.example .env"
+# 编辑 .env 填入 DEEPSEEK_API_KEY 和 API_ACCESS_TOKEN
+# 配置 Nginx 反向代理 + systemd 服务（参考 scripts/ 目录）
 ```
-
-> Railway 免费实例在无请求后会休眠（约 30 秒冷启动），应用已内置自动预热和重试机制。
 
 ## AI 配置
 
@@ -180,7 +178,8 @@ AI 功能可选两种后端，配置在 `server/.env`：
 | AI 作文批改 | ✅ |
 | 深色模式全页面覆盖 | ✅ |
 | 2015-2025 真题数据入库 | ✅ |
-| Railway 线上部署 | ✅ |
+| 阿里云 ECS 线上部署 | ✅ |
+| 自定义域名 + HTTPS | ✅ |
 | README | ✅ |
 
 ## License
