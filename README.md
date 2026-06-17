@@ -125,7 +125,7 @@ npm start
 
 ### 连接服务端
 
-默认连接线上服务器 `https://47.106.126.50/cet4`。如需切换本地开发：
+默认连接线上服务器 `https://zailaiyici.xyz/cet4`。如需切换本地开发：
 
 ```js
 wx.setStorageSync('api_base', 'http://localhost:3001')
@@ -137,8 +137,8 @@ wx.setStorageSync('api_base', 'http://localhost:3001')
 
 | 项目 | 地址 |
 |------|------|
-| API 地址 | `https://47.106.126.50/cet4` |
-| 健康检查 | [https://47.106.126.50/cet4/health](https://47.106.126.50/cet4/health) |
+| API 地址 | `https://zailaiyici.xyz/cet4` |
+| 健康检查 | [https://zailaiyici.xyz/cet4/health](https://zailaiyici.xyz/cet4/health) |
 | 服务器 | 阿里云 ECS (Ubuntu 22.04) |
 | SSL | Let's Encrypt（自动续期）|
 | 进程管理 | systemd 服务 `cet4`（自动重启）|

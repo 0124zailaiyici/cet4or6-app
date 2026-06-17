@@ -1,6 +1,6 @@
 import { applyTheme } from './utils/theme'
 
-const API_BASE = (() => { try { return wx.getStorageSync('api_base') || 'https://47.106.126.50/cet4' } catch(_) { return 'https://47.106.126.50/cet4' } })()
+const API_BASE = (() => { try { return wx.getStorageSync('api_base') || 'https://zailaiyici.xyz/cet4' } catch(_) { return 'https://zailaiyici.xyz/cet4' } })()
 
 const defaults = {
   completedListens: [] as number[],
