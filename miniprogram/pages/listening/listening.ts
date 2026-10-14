@@ -1,4 +1,4 @@
-import listeningData from '../../data/listening_generated'
+import listeningData from '../../data/listening'
 import { doCheckIn } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
 
@@ -209,13 +209,16 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
     })
     const sent = sentIdx >= 0 ? passage.sentences[sentIdx] : null
     const hasTranscript = sent && sent.transcript && sent.transcript.length > 0
+    const fallbackTranscript = sent ? sent.text.replace(/^(?:Q)?\d+\.\s*/, '') : ''
     pages.push({
       type: 'q',
       section: currentQ.section,
       stem: currentQ.stem,
       opts: currentQ.opts.map(o => o.t),
       transcriptText: hasTranscript ? sent!.transcript! : (sent ? sent.text : ''),
-      transcriptSegments: hasTranscript ? buildTranscriptSegments(sent!.transcript!, sent!.highlights || []) : undefined,
+      transcriptSegments: hasTranscript
+        ? buildTranscriptSegments(sent!.transcript!, sent!.highlights || [])
+        : (fallbackTranscript ? [{ t: fallbackTranscript, h: false }] : []),
       transcriptUrl: sent && (sent.start > 0 || sent.end > 0) ? `${API_BASE}/audio/segment/${passage.id}/${sentIdx}` : undefined,
       sentenceStart: sent ? sent.start : 0,
       transcriptHighlights: hasTranscript ? (sent!.highlights || []) : undefined,
@@ -564,7 +567,7 @@ Page<IListeningData, IListeningMethods>({
     focusPageIndices: [],
     transcriptPlaying: false,
     transcriptPlayingIdx: -1,
-    liteMode: false,
+    liteMode: true,
     tinyOptions: false,
   },
 
@@ -836,7 +839,7 @@ Page<IListeningData, IListeningMethods>({
         speed: 0.8,
         isPlaying: false,
     showTranscript: true,
-    liteMode: false,
+    liteMode: true,
     tinyOptions: false,
         focusSentences: lines,
         focusSentenceMap: sentMap,
