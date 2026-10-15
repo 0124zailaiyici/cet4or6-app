@@ -4,6 +4,8 @@ import { applyTheme, getDarkMode } from '../../utils/theme'
 
 interface ISentence {
   text: string
+  /** 题干。新建的 12 套数据有；老数据没有，此时题干退化为 "Qn." */
+  stem?: string
   transcript?: string
   highlights?: string[]
   answerKey?: string
@@ -187,6 +189,14 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
   let hasContent = false
   let skipTillQ1 = false
 
+  // 题干存在句子的 stem 字段上。老数据没有这个字段，题干就保持 "Qn."。
+  const stemByQ = new Map<number, string>()
+  for (const s of passage.sentences) {
+    if (!s.stem) continue
+    const m = (s.text || '').match(/^(?:Q)?(\d+)\./)
+    if (m) stemByQ.set(parseInt(m[1]), s.stem)
+  }
+
   function pushDir() {
     if (dirs.length > 0) {
       const txt = dirs.join(' ').replace(/\s+/g, ' ').trim()
@@ -283,7 +293,8 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
       }
       finalizeQ()
       const rest = qMatch[2].trim()
-      currentQ = { section: sectionLabel(qNum), stem: `Q${qNum}.`, qNum, opts: [] }
+      const stemText = stemByQ.get(qNum) || ''
+      currentQ = { section: sectionLabel(qNum), stem: stemText ? `Q${qNum}. ${stemText}` : `Q${qNum}.`, qNum, opts: [] }
       hasContent = true
       addOpts(rest)
       continue
