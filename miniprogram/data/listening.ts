@@ -774,6 +774,7 @@ const listeningData = [
     "materials": [
       {
         "name": "News Report One",
+        "text": "Thousands of rail passengers in China were prevented from leaving after adverse weather delayed trains. In what's known as the world's largest annual mass migration, millions of people are heading back to families for the start of the Chinese New Year holiday, which is the most important of the traditional Chinese holidays. One stranded passenger says the train schedule has changed three times. He says at first it changed to 9 p.m. then 10 p.m., now it says it's delayed and the time of departure is undecided. More than 55,000 passengers were left stranded at this station in the south of the country after a rare snowfall delayed trains. Chinese travelers are expected to make 2.9 billion trips during the 40-day period which started two weeks ago. Most of those trips will fall around next Monday's Lunar New Year. 1. Why were many passengers stranded at the railway station? 2. When is this year's Chinese New Year according to the news report?",
         "questions": [
           1,
           2
@@ -781,22 +782,22 @@ const listeningData = [
         "highlights": {
           "1": "Thousands of rail passengers in China were prevented from leaving after adverse weather delayed trains.",
           "2": "Chinese travelers are expected to make 2.9 billion trips during the 40-day period which started two weeks ago."
-        },
-        "text": "Thousands of rail passengers in China were prevented from leaving after adverse weather delayed trains. In what's known as the world's largest annual mass migration, millions of people are heading back to families for the start of the Chinese New Year holiday, which is the most important of the traditional Chinese holidays. One stranded passenger says the train schedule has changed three times. He says at first it changed to 9 p.m. then 10 p.m., now it says it's delayed and the time of departure is undecided. More than 55,000 passengers were left stranded at this station in the south of the country after a rare snowfall delayed trains. Chinese travelers are expected to make 2.9 billion trips during the 40-day period which started two weeks ago. Most of those trips will fall around next Monday's Lunar New Year. 1. Why were many passengers stranded at the railway station? 2. When is this year's Chinese New Year according to the news report?"
+        }
       },
       {
         "name": "News Report Two",
+        "text": "The United States has experienced a decline in happiness during the past ten years although it remains among the world's happiest countries. The World Happiness Report found that Americans showed \"significant decreases\" in happiness from 2005 to 2007 and again from 2013 to 2015. The happiest country in the world was Denmark, according to the report. The top 10 happiest countries also included Switzerland, Iceland, Norway, Finland, Canada, Netherlands, New Zealand, Australia and Sweden. Greece had the largest drop in the survey. Researchers blamed the drop on the debt crisis and high unemployment in the country. In 2014, the Pew Research Center compiled a life satisfaction poll. In that survey, a top conclusion was that richer countries were happier than poor countries. The Pew research said Asians and Africans are the most optimistic people about their futures. Money was a big factor driving happiness, but it was not the most important according to the Pew organization. The majority of those asked thought good health, quality education for their children and safety from crime were more important than wealth. 3. Which country experienced the biggest decline in happiness according to the survey? 4. What is this news report mainly about?",
         "questions": [
           3,
           4
         ],
         "highlights": {
           "3": "Greece had the largest drop in the survey."
-        },
-        "text": "The United States has experienced a decline in happiness during the past ten years although it remains among the world's happiest countries. The World Happiness Report found that Americans showed \"significant decreases\" in happiness from 2005 to 2007 and again from 2013 to 2015. The happiest country in the world was Denmark, according to the report. The top 10 happiest countries also included Switzerland, Iceland, Norway, Finland, Canada, Netherlands, New Zealand, Australia and Sweden. Greece had the largest drop in the survey. Researchers blamed the drop on the debt crisis and high unemployment in the country. In 2014, the Pew Research Center compiled a life satisfaction poll. In that survey, a top conclusion was that richer countries were happier than poor countries. The Pew research said Asians and Africans are the most optimistic people about their futures. Money was a big factor driving happiness, but it was not the most important according to the Pew organization. The majority of those asked thought good health, quality education for their children and safety from crime were more important than wealth. 3. Which country experienced the biggest decline in happiness according to the survey? 4. What is this news report mainly about?"
+        }
       },
       {
         "name": "News Report Three",
+        "text": "Scientists found sea levels are rising faster today than anytime over the past 3,000 years. The sea level researchers gathered information going back 28 centuries. Their findings were released Monday by the Proceedings of the National Academy of Sciences. Robert Kopp, from Rutgers University in New Jersey, is the paper's lead author. He said the 20th century rise was “extraordinary” when compared to the past 3,000 years. And, Kopp said, “The rise over the last two decades has been even faster.” When temperatures rise, so do sea levels. That is because snow and ice melt, or break off from glaciers. They flow into the sea. The increased water makes the sea levels rise. The best estimates show that temperatures around the Earth have risen more than a half-degree Celsius since 1880. Scientists say that most of that rise is because of emissions, or gases, released into the air by machines that humans have built. And it is not going to get better. “The water is going to rise,” said Stefan Rahmstorf. He is a professor of ocean physics at the Potsdam Institute for Climate Impact Research in Germany and the study’s co-author. 5. What is the research mainly about? 6. Who is the paper's lead author? 7. Since when have the temperatures around the Earth risen over a half-degree Celsius?",
         "questions": [
           5,
           6,
@@ -806,11 +807,11 @@ const listeningData = [
           "5": "Scientists found sea levels are rising faster today than anytime over the past 3,000 years.",
           "6": "Robert Kopp, from Rutgers University in New Jersey, is the paper's lead author.",
           "7": "The best estimates show that temperatures around the Earth have risen more than a half-degree Celsius since 1880."
-        },
-        "text": "Scientists found sea levels are rising faster today than anytime over the past 3,000 years. The sea level researchers gathered information going back 28 centuries. Their findings were released Monday by the Proceedings of the National Academy of Sciences. Robert Kopp, from Rutgers University in New Jersey, is the paper's lead author. He said the 20th century rise was “extraordinary” when compared to the past 3,000 years. And, Kopp said, “The rise over the last two decades has been even faster.” When temperatures rise, so do sea levels. That is because snow and ice melt, or break off from glaciers. They flow into the sea. The increased water makes the sea levels rise. The best estimates show that temperatures around the Earth have risen more than a half-degree Celsius since 1880. Scientists say that most of that rise is because of emissions, or gases, released into the air by machines that humans have built. And it is not going to get better. “The water is going to rise,” said Stefan Rahmstorf. He is a professor of ocean physics at the Potsdam Institute for Climate Impact Research in Germany and the study’s co-author. 5. What is the research mainly about? 6. Who is the paper's lead author? 7. Since when have the temperatures around the Earth risen over a half-degree Celsius?"
+        }
       },
       {
         "name": "Conversation One",
+        "text": "W: Why is it important to recycle? M: There are many reasons. Recycling is one way to keep waste out of landfills. Landfills are places to dump waste, but they are unpopular because they can pollute the soil used to cover them and that's bad for people who may build new homes there. Recycling also reuses valuable raw materials such as aluminum and paper. Finally recycling can leave a lower garbage bill. Recycling lowers the amount of waste put into landfills. Therefore less money is spent for garbage disposal. W: How has recycling changed over the years? M: 10 or 20 years ago, you could buy milk in returnable, refillable glass bottles and many people recycled voluntarily. Now you buy milk and other products in plastic bottles or paper containers. Because of the high cost of disposing of these things in landfills, many city governments now have recycling programs. W: How does recycling help the environment? M: Recycling helps the environment mainly by saving energy. For example it takes 95% less energy to produce recycled aluminum than to produce new aluminum. W: Can one person really make a difference? If only a few people recycle, then what's the point? M: If not you then who? If we combine our efforts, we can make a difference. Each of us contributes to the waste problem. All the millions of tons of waste that go into landfills started as an old pair of slippers, a broken TV set or a used magazine that came from somebody's house, maybe yours. 8. Why are landfills unpopular according to the man? 9. What does the man say has contributed to the increase in amounts of waste over the years? 10. According to the man, how does recycling help the environment? 11. Why does the man say everybody should make an effort to recycle? 8. A",
         "questions": [
           8,
           9,
@@ -822,11 +823,11 @@ const listeningData = [
           "9": "M: 10 or 20 years ago, you could buy milk in returnable, refillable glass bottles and many people recycled voluntarily.",
           "10": "M: Recycling helps the environment mainly by saving energy.",
           "11": "M: If not you then who?"
-        },
-        "text": "W: Why is it important to recycle? M: There are many reasons. Recycling is one way to keep waste out of landfills. Landfills are places to dump waste, but they are unpopular because they can pollute the soil used to cover them and that's bad for people who may build new homes there. Recycling also reuses valuable raw materials such as aluminum and paper. Finally recycling can leave a lower garbage bill. Recycling lowers the amount of waste put into landfills. Therefore less money is spent for garbage disposal. W: How has recycling changed over the years? M: 10 or 20 years ago, you could buy milk in returnable, refillable glass bottles and many people recycled voluntarily. Now you buy milk and other products in plastic bottles or paper containers. Because of the high cost of disposing of these things in landfills, many city governments now have recycling programs. W: How does recycling help the environment? M: Recycling helps the environment mainly by saving energy. For example it takes 95% less energy to produce recycled aluminum than to produce new aluminum. W: Can one person really make a difference? If only a few people recycle, then what's the point? M: If not you then who? If we combine our efforts, we can make a difference. Each of us contributes to the waste problem. All the millions of tons of waste that go into landfills started as an old pair of slippers, a broken TV set or a used magazine that came from somebody's house, maybe yours. 8. Why are landfills unpopular according to the man? 9. What does the man say has contributed to the increase in amounts of waste over the years? 10. According to the man, how does recycling help the environment? 11. Why does the man say everybody should make an effort to recycle? 8. A"
+        }
       },
       {
         "name": "Conversation Two",
+        "text": "W: Could you please give me information on airfares from Miami to Bellingham, Washington? We'd like advice on how to fly as cheaply as possible. M: Let's see. I wouldn't advise you to pay the normal one-way economy class fare of 555 dollars. If you can fly on a Tuesday or Wednesday and buy your tickets at least 21 days in advance, I suggest you book a round-trip excursion flight. W: But we may not need the return tickets. M: That's alright! Even if you don't use them, you should be able to save 89 dollars over the one-way fare. Of course I'd recommend early booking, you ought to try to reserve the \"Super Saver\" seats, there are only a few of them and they are $15\\%$ cheaper than the others. W: That sounds like a good idea. M: Wait, to save another 100 dollars or so, why don't you book a flight to Vancouver Canada? W: But that's farther than we want to go. M: I know, but you can take a bus from Vancouver back to Bellingham and still save money. And if you are travelling with children, you might be able to get a discount if you fly economy class, but they don't get any discount. But to take advantage of the airline's guaranteed fare policy, you'd have to make reservations and pay for your tickets at least 6 weeks in advance. Should I begin to search for available seats? W: No, thank you. M: Excuse me? W: I may call you back if we don't decide to drive. 12. Where is the woman planning to go? 13. What is the woman's purpose in calling the man? 14. What does the man advise the woman to do? 15. What is the woman's Plan B for transport? 12. C",
         "questions": [
           12,
           13,
@@ -838,11 +839,11 @@ const listeningData = [
           "13": "We'd like advice on how to fly as cheaply as possible.",
           "14": "Of course I'd recommend early booking, you ought to try to reserve the \"Super Saver\" seats, there are only a few of them and they are $15\\%$ cheaper than the others.",
           "15": "W: I may call you back if we don't decide to drive."
-        },
-        "text": "W: Could you please give me information on airfares from Miami to Bellingham, Washington? We'd like advice on how to fly as cheaply as possible. M: Let's see. I wouldn't advise you to pay the normal one-way economy class fare of 555 dollars. If you can fly on a Tuesday or Wednesday and buy your tickets at least 21 days in advance, I suggest you book a round-trip excursion flight. W: But we may not need the return tickets. M: That's alright! Even if you don't use them, you should be able to save 89 dollars over the one-way fare. Of course I'd recommend early booking, you ought to try to reserve the \"Super Saver\" seats, there are only a few of them and they are $15\\%$ cheaper than the others. W: That sounds like a good idea. M: Wait, to save another 100 dollars or so, why don't you book a flight to Vancouver Canada? W: But that's farther than we want to go. M: I know, but you can take a bus from Vancouver back to Bellingham and still save money. And if you are travelling with children, you might be able to get a discount if you fly economy class, but they don't get any discount. But to take advantage of the airline's guaranteed fare policy, you'd have to make reservations and pay for your tickets at least 6 weeks in advance. Should I begin to search for available seats? W: No, thank you. M: Excuse me? W: I may call you back if we don't decide to drive. 12. Where is the woman planning to go? 13. What is the woman's purpose in calling the man? 14. What does the man advise the woman to do? 15. What is the woman's Plan B for transport? 12. C 【听前预测】四项均为表示地点的名词，推测该题以 where 开头，对某个地方进行提问。听音时，应关注对话中表示地点的信息，并重点留意四个选项中的地点名词，听到问题后再作进一步的判断。 【解析】在对话一开始，女士问男士能否给她提供一下从迈阿密到华盛顿州贝灵翰姆的机票价格信息。由此可知，女士想去的地方是贝灵翰姆。A项是女士出发的地方，B项是男士建议女士为了省钱应该去的地方，D项对话中未提及，均可排除。 13. C"
+        }
       },
       {
         "name": "Passage Two",
+        "text": "Almost everyone suffers from a headache occasionally. But some people suffer from repeated, frequent headaches. A headache is important because it can be the first warning of a serious condition that could probably be controlled if discovered early. If a person removes the warning, day after day, with a painkiller, he or she may pass the point of easy control. The professional name for covering up a symptom is “masking”. A headache specialist once said, “Masking symptoms is not the best way of treatment. Sometimes it is wiser to stand still than to advance in darkness.” A headache often interferes needlessly with a normal, happy living. The employee with a headache does less work. In a flash of temper, he or she may upset his fellow workers or customers, causing a direct or indirect loss to the organization. The mother with a headache suffers and disturbs the family. She upsets her husband and children. Rest, quiet and fresh airs stop many common headaches. Lying down and possibly falling asleep may help. One can often handle tension headaches by rubbing and pressing the neck muscles. Heat from an electric pad or a warm bed can also help. Because hunger may be overlooked as a headache source, one must make a habit of regular meals. If the meal must be postponed for more than an hour, a snack helps to avoid a hunger headache. 19. Why does the speaker say \"a headache is important\"? 20. What does the specialist suggest we do with headaches? 21. What does the speaker say helps relieve the symptoms of common headaches?",
         "questions": [
           19,
           20,
@@ -852,11 +853,11 @@ const listeningData = [
           "19": "A headache is important because it can be the first warning of a serious condition that could probably be controlled if discovered early.",
           "20": "A headache specialist once said, “Masking symptoms is not the best way of treatment.",
           "21": "Rest, quiet and fresh airs stop many common headaches."
-        },
-        "text": "Almost everyone suffers from a headache occasionally. But some people suffer from repeated, frequent headaches. A headache is important because it can be the first warning of a serious condition that could probably be controlled if discovered early. If a person removes the warning, day after day, with a painkiller, he or she may pass the point of easy control. The professional name for covering up a symptom is “masking”. A headache specialist once said, “Masking symptoms is not the best way of treatment. Sometimes it is wiser to stand still than to advance in darkness.” A headache often interferes needlessly with a normal, happy living. The employee with a headache does less work. In a flash of temper, he or she may upset his fellow workers or customers, causing a direct or indirect loss to the organization. The mother with a headache suffers and disturbs the family. She upsets her husband and children. Rest, quiet and fresh airs stop many common headaches. Lying down and possibly falling asleep may help. One can often handle tension headaches by rubbing and pressing the neck muscles. Heat from an electric pad or a warm bed can also help. Because hunger may be overlooked as a headache source, one must make a habit of regular meals. If the meal must be postponed for more than an hour, a snack helps to avoid a hunger headache. 19. Why does the speaker say \"a headache is important\"? 20. What does the specialist suggest we do with headaches? 21. What does the speaker say helps relieve the symptoms of common headaches?"
+        }
       },
       {
         "name": "Passage Three",
+        "text": "If your paychecks seem to be disappearing into thin air, you may be stuck in money traps, but don't despair. Most people can get unstuck without going bankrupt. The biggest budget mistake is no budget at all. As one reader put it, we just put all the bills in a pile, then try to decide which to pay. As she and others have learned, however, the money usually runs out before the bills do. The same problem plagues many who do have a budget. In letter after letter, we read, \"It looks good on paper, but it never seems to work.\" Why not? Often because the budgets are unrealistic. The solution: make a detailed record of where all your money goes now, then study it carefully. Look for expenses that can be cut back, and don't give up in the face of high fixed expenses. Many of these can be reduced too. In fact, it's often easier to save on essentials than on enjoyable extras. If housing takes more than $25\\%$ of your income, for example, consider moving to a cheaper place or renting out an extra room. If utility bills are high, get the whole family involved in a conservation plan. Some bills can be eliminated altogether. When one mother realized that cable TV was costing her five hundred dollars a year, she decided that network TV wasn't so bad. If you question every expense, you can find a few that can be reduced. 22. What does the speak say is the biggest budget mistake? 23. What does the speaker say about the so-called fixed expenses? 24. What does the speaker suggest people do to save housing expenses? 25. What is mainly discussed in the talk?",
         "questions": [
           22,
           23,
@@ -867,8 +868,7 @@ const listeningData = [
           "22": "The biggest budget mistake is no budget at all.",
           "23": "Many of these can be reduced too.",
           "24": "If housing takes more than $25\\%$ of your income, for example, consider moving to a cheaper place or renting out an extra room."
-        },
-        "text": "If your paychecks seem to be disappearing into thin air, you may be stuck in money traps, but don't despair. Most people can get unstuck without going bankrupt. The biggest budget mistake is no budget at all. As one reader put it, we just put all the bills in a pile, then try to decide which to pay. As she and others have learned, however, the money usually runs out before the bills do. The same problem plagues many who do have a budget. In letter after letter, we read, \"It looks good on paper, but it never seems to work.\" Why not? Often because the budgets are unrealistic. The solution: make a detailed record of where all your money goes now, then study it carefully. Look for expenses that can be cut back, and don't give up in the face of high fixed expenses. Many of these can be reduced too. In fact, it's often easier to save on essentials than on enjoyable extras. If housing takes more than $25\\%$ of your income, for example, consider moving to a cheaper place or renting out an extra room. If utility bills are high, get the whole family involved in a conservation plan. Some bills can be eliminated altogether. When one mother realized that cable TV was costing her five hundred dollars a year, she decided that network TV wasn't so bad. If you question every expense, you can find a few that can be reduced. 22. What does the speak say is the biggest budget mistake? 23. What does the speaker say about the so-called fixed expenses? 24. What does the speaker suggest people do to save housing expenses? 25. What is mainly discussed in the talk?"
+        }
       }
     ]
   },
@@ -1016,7 +1016,123 @@ const listeningData = [
       "24": "C",
       "25": "D"
     },
-    "source": "CET-4 2015.12 第1套"
+    "source": "CET-4 2015.12 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "Some unusual weather from around the world. Starting in the US state Washington, more than 63 centimeters of snow fell in just two days in some areas. The first big storm of the winter blanketed the Lake Tahoe area of Nevada with snow that had caused travel chaos for Christmas travelers. Meanwhile in Moscow, snow completely disappeared from the city's streets as warm air moved into the European part of Russia. An abnormally warm winter has brought flowers into bloom. Several types of plants that usually wake up in the spring have already bloomed. While hazardous smoke choked Beijing on Friday with pollution levels exceeding the index. Neighbouring cities were also hit by heavy air pollution. Weather forecasts say the pollution should ease from Saturday afternoon when as hoped a cold front in Beijing will disperse the smog. 1. What kind of unusual weather did Moscow experience this winter? 2. When will Beijing's air pollution index begin to decrease?",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Meanwhile in Moscow, snow completely disappeared from the city's streets as warm air moved into the European part of Russia.",
+          "2": "Weather forecasts say the pollution should ease from Saturday afternoon when as hoped a cold front in Beijing will disperse the smog."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "More than 100 million people in Nigeria are not connected to the Internet. There are only a few networks that offer service and it is costly and undependable. Now, a new project provides a resource for off-line viewing at no cost. A non-profit organization called the WiderNet Project has developed the offline eGranary Digital Library. The service puts millions of digital documents, multimedia work and websites onto a server. The information is then available to students, medical workers, and researchers at no cost, whether there is Internet or not. Users can access informative websites that eGranary updates every day such as Wikipedia, Khan Academy, Project Gutenberg, MIT OpenCourseWare, and MIT BLOSSOMS (which is Math and Science video lessons for high school students). Other resources on the service include university and medical publications, computer software, and educational games. Ahmadu Bello University is the largest university in Nigeria and the second largest in Africa. The university uses eGranary's digital educational resources. Kasa Mathias is head of the school's database department. He says students can access tens of thousands of educational materials without much problem. 3. What is the news report mainly about? 4. What kind of resources is updated daily at eGranary?",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Now, a new project provides a resource for off-line viewing at no cost.",
+          "4": "Users can access informative websites that eGranary updates every day such as Wikipedia, Khan Academy, Project Gutenberg, MIT OpenCourseWare, and MIT BLOSSOMS (which is Math and Science video lessons for high school students)."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Google's self-driving car hit a small bump in the road. The driverless car had an accident February 14th in California. The accident was reported to the Department of Motor Vehicles in California February 23rd. According to WIRED, a technology publication, the car changed traffic lanes and moved into the path of a bus. The driverless car was a Lexus SUV. When it hit the bus, the Google car was moving at around 3 kilometers per hour. The speed of the bus was 24 kilometers per hour at the time of the collision. No injuries were reported. The left front wheel and fender of the Google car were damaged. In a May 2015 monthly report Google said: \"We'll inevitably be involved in accidents; sometimes it's impossible to overcome the realities of speed and distance... In the six years of our project, we've been involved in 12 minor accidents during more than 1.8 million miles of autonomous and manual driving combined.\" Google has predicted the cars will be ready for the road by 2020. 5. What happened to Google's self-driving car? 6. How fast was the bus when the accident happened? 7. What is inevitable to self-driving cars according to Google's report?",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "According to WIRED, a technology publication, the car changed traffic lanes and moved into the path of a bus.",
+          "6": "The speed of the bus was 24 kilometers per hour at the time of the collision.",
+          "7": "In a May 2015 monthly report Google said: \"We'll inevitably be involved in accidents; sometimes it's impossible to overcome the realities of speed and distance..."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: Asen Employment Agency. Good morning! W: Good morning! I wonder if you can help me. I'm looking for a job. M: I'll see what we can do. Er, have you been to us before? W: No, but you've managed to get jobs for some of my friends, so I thought perhaps... you know. M: Yes, I see. First of all, could you give me your full name? W: Yes, of course. Susan Hollis. M: Good. And could I have your phone number? W: Yes, 7788992. M: Fine, and your date of birth please? W: February 3rd, 1980. M: Thank you. Now, education. Which school did you go to? W: I went to a secondary school in South town. M: And have you been to college? W: No, I left full-time education when I was 18. M: I see. Any qualifications? W: Yes, I gained a shorthand and typing diploma at evening classes. M: That's good! Now, where are you working at the moment? W: Well, I've got a job as a shorthand-typist, but I'm not enjoying it very much and it doesn't pay very well. M: I see. Have you applied for any other jobs? W: Yes, I thought I'd like to be a policewoman but they turned me down because I was too short. M: What would you like to do now then? W: Well, I think I'd like to work in a travel agency. M: I see, I think the best thing is for me to see what we might find for you. And then... 8. How did the woman get to know about the man's company? 9. What formal education did the woman receive? 10. What do we learn about the woman's occupation? 11. What sort of job would the woman like to take now?",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: No, but you've managed to get jobs for some of my friends, so I thought perhaps...",
+          "9": "W: I went to a secondary school in South town.",
+          "10": "W: Well, I've got a job as a shorthand-typist, but I'm not enjoying it very much and it doesn't pay very well.",
+          "11": "W: Well, I think I'd like to work in a travel agency."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: Steve, can you tell me how long you've been a pub owner? M: Well, four years, I suppose. I've been involved with pubs off and on for ten years. I've sort of done hotel work. And I've also run a restaurant pub and now I've got what you call a good old fashion pub. That is a public bar with all the social games going with it, which is what we've always wanted to have, you know. W: It sounds like you've always worked in pubs but not always in this one. M: No, no, I've worked in quite a variety of pubs. W: What makes a good pub? I mean you said, you know, it has got a good variety of things. M: Well, I think having the right customers to start with, selling the right beer, keeping it good, and most of all keeping a good attitude yourself even though you probably feel very tired. But the idea is if you generate it from your side, it's got to affect the other side if you're getting the right customers in. W: Yeah, I must say that's one thing that's always struck me about being a pub owner. I mean a lot of people seem to think that is a nice job, you know. Everybody says, \"Oh, I'd love to retire and get a country pub.\" But it seems to me that it's actually very hard work. 12. What does the man say about his involvement with pubs? 13. What characterizes the old fashion pub according to the man? 14. What does the man say is most important in making a good pub? 15. What does the woman think of running a country pub? 12. B",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "I've been involved with pubs off and on for ten years.",
+          "13": "That is a public bar with all the social games going with it, which is what we've always wanted to have, you know.",
+          "14": "M: Well, I think having the right customers to start with, selling the right beer, keeping it good, and most of all keeping a good attitude yourself even though you probably feel very tired.",
+          "15": "Everybody says, \"Oh, I'd love to retire and get a country pub.\" But it seems to me that it's actually very hard work."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "To help ourselves and others, it's important to know something about drugs. A drug is a chemical substance. It can bring about a physical, emotional or mental change in people. Alcohol and tobacco are drugs. Caffeine, a substance found in coffee and some soft drinks, is also a drug. Drug abuse is the use of a drug legal or illegal that hurts a person or someone close to him. A drug user is the person who takes the drug. There are many kinds of drug users. Experimental users may try drugs once or twice. They want to see what the effects will be. Recreational users take drugs to get high. They use drugs with friends or at parties to get into the mood of things. Regular users take drugs all the time. But they are often able to keep up with the normal routine of work. Dependent users can't relate to anything but drugs. Their whole life centers around drugs. They feel extreme mental or physical pain without drugs. It's not always easy to tell if someone is using drugs. In the early stages, drug use is often hard to see. Sometimes people like drugs or need drugs so much that they can't do without them. They are dependent upon drugs. Only a few kinds of drugs can cause physical dependence. But almost any drug, when it's misused, can make a person think he needs it all the time. By this time it's too late and the person is \"hooked\". 16. What does the speaker say about drug abuse? 17. What does the speaker say about recreational drug users? 18. What does the speaker say about drug dependence?",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Drug abuse is the use of a drug legal or illegal that hurts a person or someone close to him.",
+          "17": "Recreational users take drugs to get high.",
+          "18": "Dependent users can't relate to anything but drugs."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "According to Charles Harper, Chairman of ConAgra, the Healthy Choice line of frozen dinners began with his own heart attack. It've been brought on by years of eating anything he could get his hands on. As he lay in the hospital recovering, Harper imagined the line of healthy frozen foods—the tasty good. The Healthy Choice product line was carefully tested with consumers before being introduced to the general public. ConAgra's research and development staff spent a year working under the instruction, whatever the cost, don't sacrifice taste. The first test market results surprised even the ConAgra team. The low sodium, low fat frozen dinners sold much better than expected. According to the firm's vice-president of marketing and sales, \"We benefited from low expectations. The products were much better than people thought they would be.\" This finding supported ConAgra's decision to position the product against other high-quality frozen dinners rather than as a diet or health food. The new product brand's name and packaging were an important part of the development process. The name \"Healthy Choice\" was chosen for the positive implication it held for consumers. Because ConAgra felt the product would be an impulse purchase, it was important to make the item stand out in the freezer case. This was accomplished through the dark green packaging that not only differed from the competitors but also suggested freshness and richness in vitamins. 19. What did Charles Harper think of while he was in hospital? 20. What does the passage say about the \"Healthy Choice\" product line before it went to market? 21. What is said to contribute to ConAgra's business success? 22. What does the speaker say about the name \"Healthy Choice\"?",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "As he lay in the hospital recovering, Harper imagined the line of healthy frozen foods—the tasty good.",
+          "20": "The Healthy Choice product line was carefully tested with consumers before being introduced to the general public.",
+          "21": "According to the firm's vice-president of marketing and sales, \"We benefited from low expectations."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "In the United States, 36 states currently allow capital punishment for serious crimes such as murder. Americans have always argued about the death penalty. Today, there is a serious question about this issue: Should there be a minimum age limit for executing criminals? In other words, is it right for convicted murderers who kill when they are minors, that is under the age of 18, to receive the death penalty? In most other countries of the world, there is no capital punishment for minors. In the United States, though, each state makes its own decision. Of the 36 states that allow the death penalty, 30 permit the execution of minors. In the state of South Carolina, a convicted murderer was given the death penalty for a crime he committed while he was a minor. In 1977, when he was 17 years old, James Terry Roach and two friends cruelly murdered three people. Roach's lawyer fought the decision to execute him. The young murderer remained on death row for ten years while his lawyer appealed to the governor. The lawyer argued that it is wrong to execute a person for a crime he committed while he was a minor. In the United States, the governor of a state has the power to change a sentence from the death penalty to life in prison. Nonetheless, the governor of South Carolina refused to stop the execution. Roach was finally executed in 1986. 23. What does the speaker say about the death penalty in the United States? 24. What is the focus of the debate around the death penalty? 25. What does the speaker say about James Terry Roach?",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "The name \"Healthy Choice\" was chosen for the positive implication it held for consumers.",
+          "23": "In the United States, 36 states currently allow capital punishment for serious crimes such as murder.",
+          "24": "Today, there is a serious question about this issue: Should there be a minimum age limit for executing criminals?",
+          "25": "Roach was finally executed in 1986."
+        }
+      }
+    ]
   },
   {
     "id": 2015122,
@@ -1234,7 +1350,123 @@ const listeningData = [
       "24": "A",
       "25": "C"
     },
-    "source": "CET-4 2015.12 第3套"
+    "source": "CET-4 2015.12 第3套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "Commemorations are underway to mark two years since Malaysia Airlines flight MH370 vanished en route from Kuala Lumpur to Beijing with 239 people on board. In Beijing, relatives of Chinese passengers on the missing flight have filed a lawsuit against Malaysia Airlines. Despite daily visits to the airline's office to understand what may have happened to their loved ones, they feel they are being ignored. \"We're here to go after Malaysia Airlines, Boeing, Rolls-Royce and anyone else who's responsible, because they didn't provide us with the support we were entitled to. They caused us harm and we will ask for compensation.\" Experts are now studying a piece of debris found last week on a beach in Mozambique. If it's confirmed to be a piece of the missing flight, it would be the second to be washed up on a shore—last year, a section of the plane's wing was found off Reunion Island. 1. What can we learn about the MH370 tragedy from the news report? 2. Where was the first debris of the missing MH370 found?",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "In Beijing, relatives of Chinese passengers on the missing flight have filed a lawsuit against Malaysia Airlines.",
+          "2": "If it's confirmed to be a piece of the missing flight, it would be the second to be washed up on a shore—last year, a section of the plane's wing was found off Reunion Island."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "This is Lebanon. Nearly two million Syrian refugees have settled. As another harsh winter sets in, many people struggle to keep their tents warm enough for their young children. About 195,000 Syrian families are particularly at risk. The number of years that refugees have stayed here means that they are facing increasing vulnerabilities. All of their savings have been depleted. Many have moved into the settlements because they are cheaper than living in flats or apartments in town. They are not used to these conditions. It is practically impossible to find a job and therefore they have no income and are totally reliant on resources from humanitarian agencies. A snowstorm over the weekend worsened conditions for many families. Some stayed inside huddled around their stoves to keep warm. One refugee says, “It’s important to keep my children alive. The cold is easier than death, barrel bombs and shelling.” 3. Why did many refugees move into the settlements? 4. What made the conditions of settlements worse for the refugees?",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Many have moved into the settlements because they are cheaper than living in flats or apartments in town.",
+          "4": "A snowstorm over the weekend worsened conditions for many families."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Fast-food chain McDonald's is adding French fries with chocolate sauce to its menu in Japan. The new item is called McChoco Potato. A portion of the potatoes and chocolate cost 330 yen, which is around \\$3. The chocolate fries are McDonald's Japan's attempt to reverse poor sales. According to the Japan Times, McDonald's Japan reported an annual loss of over 34 billion yen, or nearly \\$300 million, last year. \"Undoubtedly, 2015 was the most challenging year we have faced in our 45-year history,\" said McDonald's Japan's president Sarah Casanova. U.S.-based McDonald's opened its first restaurant in Tokyo in 1971. In the past few years, McDonald's Japan closed hundreds of the restaurants known for its golden arches. Because of the McChoco Potato, customer sales increased in January for the first time in a number of years. \"The chocolate fries have been extremely popular with customers, and actually not just customers in Japan,\" said Casanova. The chocolate-covered French fries debuted January 26. They are available at Japan's McDonald's for a limited time. 5. What's the purpose of launching McChoco Potato? 6. Who is Sarah Casanova? 7. When was the first McDonald's restaurant opened up in Tokyo?",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "The chocolate fries are McDonald's Japan's attempt to reverse poor sales.",
+          "6": "\"Undoubtedly, 2015 was the most challenging year we have faced in our 45-year history,\" said McDonald's Japan's president Sarah Casanova.",
+          "7": "U.S.-based McDonald's opened its first restaurant in Tokyo in 1971."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: Good evening, and welcome to this week's Business World, the program for and about business people. Tonight we have Mr. Steven Kane, who has just taken over an established bicycle shop. Tell us, Mr. Kane, what made you want to run your own store? M: Well, I've always loved racing bikes and fixing them. When I was working full-time as a salesman for a big company, I seldom had time to enjoy my hobby. I knew then that as soon as I had enough money to get my own business going, I'd do it. I had my heart set on it and I didn't let anything stand in my way. When I went down to the bank and got a business loan, I knew I'd love being my own boss. Now my time is my own. I open the store when I want and leave when I want. W: You mean you don't keep regular hours? M: Well, the sign on my store says the hours are ten to six, but if business is slower than usual, I can just lock up and take off early. W: Have you hired any employees to work with you yet? M: Yeah, a couple of friends of mine who love biking as much as I do. They help me out a few days a week. It's great because we play cards or just sit around and talk when there are no customers. W: Thank you, Mr. Kane. We wish you success in your new business. 8. What is the woman doing? 9. What did Mr. Kane do before he took over the bicycle shop? 10. Why did the man take over a bicycle shop? 11. What do we learn about the people working in the shop? 8. A",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: Good evening, and welcome to this week's Business World, the program for and about business people.",
+          "9": "When I was working full-time as a salesman for a big company, I seldom had time to enjoy my hobby.",
+          "10": "When I went down to the bank and got a business loan, I knew I'd love being my own boss.",
+          "11": "M: Yeah, a couple of friends of mine who love biking as much as I do."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: Well, the main activities in the region were historically steel and paper processing, I think. M: Yes, but I'm not quite sure about the status of those industries now. Could you tell us something about that? W: Yes, of course. In fact, they are less significant, but steel-related manufacturing still accounts for $44\\%$ of industrial activity. So it's still very important. In fact, $80\\%$ of Spain's machine tools are from the Basque Country. As for paper processing, there's still a little. But it's no longer what it once was in the region. So, is that clear? M: Yes, thanks. W: Now, to get back to what I was saying, there's a lot of unemployment as well as geographical problems in the region. M: Sorry, Victoria. What do you mean by geographical problems? W: Well, what I mean is the area is very hilly, mountainous in parts. So there used to be transport problems, now though there are new train links and better roads, but it may be that some smaller towns inland remain not very well-connected. Is that OK? Does that make sense? When we talk about specific location suggestions for the factory, we'll see this in more detail, so we'll come back to this question, OK? M: OK, right. W: So, I was about to say something about the work force in the region and the level of training and education. In general, it's very good and improving. 12. What does the woman say about steel-related manufacturing in the region? 13. What problem hinders the region's development? 14. What will the speakers discuss later? 15. What does the woman think about the work force and the level of training and education there?",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "In fact, they are less significant, but steel-related manufacturing still accounts for $44\\%$ of industrial activity.",
+          "13": "So there used to be transport problems, now though there are new train links and better roads, but it may be that some smaller towns inland remain not very well-connected.",
+          "14": "When we talk about specific location suggestions for the factory, we'll see this in more detail, so we'll come back to this question, OK?",
+          "15": "In general, it's very good and improving."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "I first met Joe Gumps when we were both 9 years old, which is probably the only reason he is one of my best friends. If I had first met Joe as a freshman in high school, we wouldn't even have had the chance to get to know each other. Joe is a day student, but I am a boarding student. We haven't been in the same classes, sports or extracurricular activities. Nonetheless, I spend nearly every weekend at his house, and we talk on the phone every night. This is not to say that we would not have been compatible if we had first met in our freshman year. Rather, we would not have been likely to spend enough time getting to know each other, due to the lack of immediately visible mutual interests. In fact, to be honest, I struggle even now to think of things we have in common, but maybe that's what makes us enjoy each other's company so much. When I look at my friendship with Joe, I wonder how many people I've known whom I never disliked but simply didn't take the time to get to know. Thanks to Joe, I have realized how little basis there is, for the social divisions that exist in every community. Since this realization, I have begun to make an even more determined effort to find friends in unexpected people and places. 16. Why does the speaker say Joe Gumps became one of his best friends? 17. Where does the speaker spend most of his weekends? 18. What has the speaker learned from his friendship with Joe?",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "I first met Joe Gumps when we were both 9 years old, which is probably the only reason he is one of my best friends.",
+          "17": "Nonetheless, I spend nearly every weekend at his house, and we talk on the phone every night.",
+          "18": "Thanks to Joe, I have realized how little basis there is, for the social divisions that exist in every community."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "It was a bad night for Louis. His research in the neighboring town had taken longer than he expected. It was late and he was very tired when he drove home. He turned into his building's parking lot, but all the spaces were full. He drove back out onto the street looking for a parking space. The first block was full. The next block was almost empty. Louis didn't see a no-parking sign, but he suspected that if parking were allowed there, most of the spaces would be filled. Then he saw a small parking lot with two free spaces. He was so glad to see them that he didn't even think to read the sign by the entrance. He drove in, parked, and hurried home to go to bed. The next morning he went back to the lot to get his car. It was gone. He ran home and telephoned the city police to say that his car had been stolen. It took the police only a minute to tell him what had happened. His car had been on a private lot. It had been taken away by the police. Louis had to take a taxi to the city garage far from the center of town. He had to pay a fee of \\$40 to get his car back. In addition, he got a parking ticket—his first one ever in Greenville. 19. Where did Louis intend to park his car when he came back from work one night? 20. What did Louis think had happened to his car the next morning? 21. Where did Louis finally get his car back?",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "He turned into his building's parking lot, but all the spaces were full.",
+          "20": "He ran home and telephoned the city police to say that his car had been stolen.",
+          "21": "Louis had to take a taxi to the city garage far from the center of town."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Well, to pick up where we left off last time, I believe we agreed the creativity is a mysterious idea. It's one of those things we all recognize when we see it. But we don't really understand what it is. We seem to feel that some people are naturally creative, but we don't know how they got that way. Is creativity a natural gift like good looks? Or is it something that can be acquired like knowledge? Perhaps if we analyze the creative process carefully, we might get some insight into what it is and how it might work in our lives. The creative process has always been accepted as the source of all important work in the arts. But we should not think the creativity plays a role only in the arts. Every major scientific discovery began with someone imagining the world to look differently from the way others saw it. And this is what creativity is all about: imagining the world in a new way. And despite what you may believe about the limits of your own creative imaginations, we all have the potential to imagine the world in an absolutely new way. In fact, you were born with it. It is your birth right as a human being. And what's more, you use it every day almost every moment of your life. Your creative imagination is what you use to make sense of your experiences. It's your creative mind that gets meaning from the chaos of your experiences and brings order to your world. 22. What did the speaker most probably discuss last time? 23. What is a widely accepted idea about the creative process? 24. What leads to major scientific discoveries according to the speaker? 25. What does the speaker imply about the creative process?",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Well, to pick up where we left off last time, I believe we agreed the creativity is a mysterious idea.",
+          "23": "The creative process has always been accepted as the source of all important work in the arts.",
+          "24": "Every major scientific discovery began with someone imagining the world to look differently from the way others saw it.",
+          "25": "And what's more, you use it every day almost every moment of your life."
+        }
+      }
+    ]
   },
   {
     "id": 2016061,
@@ -1342,7 +1574,122 @@ const listeningData = [
       "23": "A",
       "24": "C"
     },
-    "source": "CET-4 2016.06 第1套"
+    "source": "CET-4 2016.06 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "The International Labour Organization says the number of people without jobs is increasing. In its latest update on global employment trends, the agency says projections of the number of unemployed people this year range from 210 million to nearly 240 million people. The report warns that 200 million poor workers are at risk of joining the ranks of people living on less than two dollars per day in the past three years. The Director-General of the International Labour Organization Juan Somavia notes that some countries have taken measures to address the effects of the global crisis. However, he points out that many countries have not done so. And based on past experiences, it takes four to five years after economic recovery for unemployment to return to pre-crisis levels. Mr. Somavia says the International Labour Organization is proposing a global job's agreement to deal with unemployment. “Its key objective is to place at the center of recovery efforts, measures that would generate higher levels of employment and provide basic social protection for the most vulnerable.”",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "The International Labour Organization says the number of people without jobs is increasing.",
+          "2": "The Director-General of the International Labour Organization Juan Somavia notes that some countries have taken measures to address the effects of the global crisis."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Big fast food chains in New York City have started to obey a first-of-its-kind rule requiring them to post calorie counts right on the menu. Cathy Nonas is with the New York City Department of Health. “We wanted to give people an opportunity to actually see the calories before they purchase the food and make a decision, an informed decision that if they want to make the healthier choice, if they want to eat fewer calories, they can. And we expect this will have a huge impact on obesity. And of course, if it has an impact on obesity, it will have an impact on diabetes and heart disease and high blood pressure.” The new rules were introduced as part of an anti-obesity campaign that also includes a recent citywide ban on artificial trans-fats in restaurant food. The menu rule only applies to restaurants that serve standardised portion sizes and have fifteen or more locations nationwide. Starting last Saturday, chains big enough to fall under the rule will face penalties of up to 2 000 dollars for not showing calorie information in a prominent spot on their menus, preferably next to the price.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Big fast food chains in New York City have started to obey a first-of-its-kind rule requiring them to post calorie counts right on the menu.",
+          "4": "Starting last Saturday, chains big enough to fall under the rule will face penalties of up to 2 000 dollars for not showing calorie information in a prominent spot on their menus, preferably next to the price."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Almost all companies recognize the importance of innovation today, but not many are able to integrate innovation into their business. A commentary in the Shanghai Daily points out that innovation doesn't mean piles of documents. It is something more practical. The article says many people tend to assume that innovation just means creating something new, but actually it's more than that. It's an attitude of doing things. A company should find ways to innovate not just in products but also in functions, business models and processes. The article cites the global giant Procter & Gamble as an example, saying a real innovative company should develop an innovation culture and use it as a primary tool for success. Procter & Gamble has a “Corporate Innovation Fund” which offers big rewards for high-risk ideas that succeed. It also has a special innovation facility for its employees. Sometimes its employees are released from their daily jobs for weeks and spend their time interacting in the innovation facility instead. In conclusion, the article says innovative ideas alone do not ensure success. It’s pointless unless there is a repeatable process in place to turn inspiration into financial performance.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Almost all companies recognize the importance of innovation today, but not many are able to integrate innovation into their business.",
+          "6": "The article says many people tend to assume that innovation just means creating something new, but actually it's more than that.",
+          "7": "The article cites the global giant Procter & Gamble as an example, saying a real innovative company should develop an innovation culture and use it as a primary tool for success."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: So, Lyndsay, do you like to text message on your cell phone? W: Yeah, I text message a lot. M: I don't do it so much. I prefer to make a call if I'm in a hurry. W: Yeah, I go both ways. Sometimes I don't really want to talk to the person. I just want to ask them one question, so it's much easier for me just to text message. If I call them, I'll have to have a long conversation. M: Yeah, I can see what you mean. But I get off the phone pretty quickly when I call. I'm not a big talker. W: Yeah, that's true. You don't talk a lot. M: So are you fast at writing the messages with your thumb? W: Well, when I first got a cell phone, I was so slow. I thought I would never text message. But then people kept text messaging me, so I felt obliged to learn how to text message. So now I'm pretty fast. What about you? M: Actually I have the opposite problem. When I first got my cell phone, I thought it was so cool to text message all my friends who have one, and I was pretty fast with my thumb then. But it seems like now I don't use it so much. I've gotten slower actually. W: Yeah, I think text-messaging actually sort of has to do with your age. For example, people in high school, they text message a lot. But I asked my father if he texted messages, and guess what he said? M: What? W: He said he'd never text message. He thinks it's very childish and unprofessional to text message. M: Yeah, I can see what he means. It's considered pretty informal to text message someone.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "But I get off the phone pretty quickly when I call.",
+          "9": "If I call them, I'll have to have a long conversation.",
+          "10": "When I first got my cell phone, I thought it was so cool to text message all my friends who have one, and I was pretty fast with my thumb then.",
+          "11": "He thinks it's very childish and unprofessional to text message."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: Good morning, Mr. Johnson. How can I help you? M: Well, I'd like to talk to you about Tim Bond, the department manager. W: What seems to be the problem? M: Well, ever since Sandra left the department, I feel like I've been targeted to do all her work as well as mine. I'm expected to attend too many meetings and I seem to be spending a lot of my time doing unnecessary paperwork. W: I'm sorry to hear that. M: And, on top of that, I'd specifically asked if I could leave early last Friday as I'd done a lot of overtime during the week. But that afternoon, even though I'd finished my assigned work, I was told to help other colleagues finish their work, too. W: But surely that's a positive sign showing that Mr. Bond has a lot of trust in you. M: Yes, but other colleagues get to leave early, and they don't have such a lot of work to do. W: So you feel he's been making unrealistic demands on you? M: Yes, absolutely. W: Have you approached Mr. Bond about this particular problem? M: I've tried, but it seems like he just has no time for me. W: Well, at this stage, it would be better if you approached him directly. If nothing else, showing that you've tried to solve the problem yourself, before you take it further, makes it clear that you're not just a complainer. Why don't you send an email requesting a meeting with him in private? M: Hmm, I'd be a bit worried about his reaction. But anyway I'll send him an email to request a meeting, and I'll see what happens from there. Thanks for your advice. W: Good luck. And let us know the outcome.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "M: Well, I'd like to talk to you about Tim Bond, the department manager.",
+          "13": "M: And, on top of that, I'd specifically asked if I could leave early last Friday as I'd done a lot of overtime during the week.",
+          "14": "W: But surely that's a positive sign showing that Mr.",
+          "15": "W: Well, at this stage, it would be better if you approached him directly."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "The massive decline in sleep happened so slowly and quietly that few seemed to notice the trend. Was it because of the growing attraction of the Internet, video games and endless TV channels? Never disconnecting from work? No matter how it happened, millions of Americans are putting their health, quality of life and even length of life in danger. New evidence shows why getting enough sleep is a top priority. Some 40% of Americans get less than seven hours of shut-eye on weeknights. “The link between sleep and health, and bad sleep and disease is becoming clearer and clearer,” says Lawrence Epstein, a sleep expert at Harvard University. For example, sleep duration has declined from some eight hours in the 1950s to seven in recent years. At the same time, high blood pressure has become an increasing problem. Blood pressure and heart rate are typically at their lowest levels during sleep. People who sleep less tend to have higher blood pressure, heart attack, diabetes, weight gain and other problems. Sleeping better may help fight off illness. “When people are sleep-deprived, there are higher levels of stress hormones in their bodies, which can decrease immune function,” says Doctor Felice of Northwestern University in Chicago. A university of Chicago study shows people who sleep well live longer. So say good night sooner and it may help you stay active and vital to a ripe old age.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "17": "Some 40% of Americans get less than seven hours of shut-eye on weeknights.",
+          "18": "Blood pressure and heart rate are typically at their lowest levels during sleep."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Parents and teachers will tell you not to worry when applying for a place at university, but in the same breath we'll remind you that it is the most important decision of your life. The first decision is your choice of course. It will depend on what you want to get out of university, what you are good at and what you enjoy. The next decision is where to apply. Aim high but within reason. Do you have the right combination of subjects and are your expected grades likely to meet entry requirements? The deadline is January 15th. But it is best to submit your application early because universities begin work as soon as forms start rolling in. The most important part of the application is the much feared personal statement. This is your chance to convey boundless enthusiasm for the subject. So economy of expression is foremost. Omit dull and ineffective generalities and make sure you give concrete examples. Admissions officers read every personal statement that arrives. It is not convincing if you say you have chosen the subject because you enjoy it. You have to get across what it is about a particular area that has inspired you. They will look for evidence that you have reflected and thought about the subject. Applicants should be honest. There is no point saying you run marathons if you are going to be out of breath arriving at the interview on the second floor.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "The first decision is your choice of course.",
+          "20": "The most important part of the application is the much feared personal statement.",
+          "21": "You have to get across what it is about a particular area that has inspired you."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "It is usually agreed that a German, Carl Benz, built the first motor car in 1885. It was actually a tricycle with a petrol motor at the rear. Soon, members of the Royal family and other wealthy people took up motoring as a sport. Many of the early cars had two seats. There were no petrol pumps and few garages, so every driver had to be his own engineer for the frequent breakdowns. By 1905, cars began to look like cars of today, with headlamps, windscreen, rubber tyres and number plates. Henry Ford's Model T introduced in America in 1909 was cheaper because it was made on the assembly line. It brought cars closer towards the reach of ordinary people. With the popularity of the car, registration became a must in 1903 with the Motor Car Act. Competency tests were introduced in 1935. Today, the legal driving age for a car in the UK is 17. You are not allowed to drive a car unsupervised until you have passed a driving test. In 1958, Britain celebrated the opening of its first motorway—the Preston Bypass. Until then, no one really understood what a motorway was, not even the laborers who were building it. The bypass hailed a new era in motor travel and was greeted with excitement and optimism. Service stations came with the motorway and the legend of the transport cafe was born. Of course, the service station has diversified greatly. But whether it’s an English-cooked breakfast or a coffee and a sandwich, one thing has remained the same: the prices.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "It is usually agreed that a German, Carl Benz, built the first motor car in 1885.",
+          "23": "There were no petrol pumps and few garages, so every driver had to be his own engineer for the frequent breakdowns.",
+          "24": "Henry Ford's Model T introduced in America in 1909 was cheaper because it was made on the assembly line.",
+          "25": "In 1958, Britain celebrated the opening of its first motorway—the Preston Bypass."
+        }
+      }
+    ]
   },
   {
     "id": 2016062,
@@ -1776,7 +2123,123 @@ const listeningData = [
       "23": "D",
       "24": "A"
     },
-    "source": "CET-4 2018.12 第1套"
+    "source": "CET-4 2018.12 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "A device that weighs less than one kilogram is part of a mission that will allow scientists to deliver fourth generation or 4G mobile coverage to the moon in 2019. If successful, the tiny device will provide the moon with its first-ever mobile phone network. The lunar network will support high-definition streaming of video and data between the moon and Earth. The network is part of Mission to the Moon. This is a project with the goal of landing the first privately paid for mission to the moon. The 4G mission is set to launch from Cape Canaveral in the United States on a SpaceX Falcon 9 rocket in 2019. Mission to the Moon intends to establish and test the first elements of a communications network on the moon. The scientists working on the project opted to build a 4G, rather than a fifth generation or 5G network. This is because fifth generation networks are still in testing and trial phases. This means that a 5G network may not yet be stable enough to work on the moon's surface.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "A device that weighs less than one kilogram is part of a mission that will allow scientists to deliver fourth generation or 4G mobile coverage to the moon in 2019.",
+          "2": "The scientists working on the project opted to build a 4G, rather than a fifth generation or 5G network."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Firefighters responded to a fire Wednesday night at an abandoned mall in Hayward. The fire was reported at 9:26 p.m. at an old shopping centre on Mission Avenue near Saint Mary's church. Six fire engines, two trucks and two chiefs responded to the scene. Crews had the fire under control in about 45 minutes and managed to contain the fire to its point of origin. There were some people inside the building when the fire broke out, but there were no reports of any injuries. Fire investigators have responded to the scene but have not yet determined the cause of the fire. Firefighters will remain on the scene until later this morning to ensure that the fire doesn't start up again. The shopping mall had not been in use since 2002. In 2014, City Hall developed a plan to knock down the building and replace it with affordable housing. However, the plan was dropped due to lack of funds.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "There were some people inside the building when the fire broke out, but there were no reports of any injuries.",
+          "4": "In 2014, City Hall developed a plan to knock down the building and replace it with affordable housing."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Potato chips in Japan are being sold for 6 times their normal price. This is after the country's main manufacturer stopped sales due to a potato shortage. Storms and floods in its main potato-growing region last year caused the worst harvest in more than 3 decades. Local media reports suggest Calbee and its main rival Koike-Ya are halting almost 50 products. “We don’t know when we’ll be able to restart,” a company spokesman said. Snack lovers are panic buying, and many supermarket shelves are bare. Japanese laws limit the amount of imported potatoes that can be used in Japanese-made products. Japan says fear of disease is its main reason to block fresh imports. It still only allows potatoes from selected US states. This is only at certain times and on condition that they are processed at factories based near Japanese ports. But global warming has raised the possibility that domestic produce could be seriously affected by rare weather events more often.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Potato chips in Japan are being sold for 6 times their normal price.",
+          "6": "Japanese laws limit the amount of imported potatoes that can be used in Japanese-made products.",
+          "7": "But global warming has raised the possibility that domestic produce could be seriously affected by rare weather events more often."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: Mr. Brown's lectures are so boring. W: Yes, he is not a very exciting speaker. But the subject is interesting. M: During every one of his lectures, I try to listen. I really try, but after about ten minutes, my mind begins to wander and I lose concentration. But I see that you seem to be OK. How do you stay focused through the entire hour? W: Well, what I do is keep my pen moving. M: What do you mean? W: It's a method of active concentration I read about. One of the most effective ways to concentrate is to write things down. But it has to be done by hand, not typing on a keyboard. You see, writing by hand forces you to actually engage with what you are learning in a more physical way. M: Do you review your notes afterwards then? W: Sometimes, but that's not important. My notes may or may not be useful. But the point is that by writing down what Mr. Brown says, I can follow his line of thinking more easily. In fact, sometimes I draw a little too. M: You draw in class? And that helps you pay attention? W: Yes, honestly, it works for me. I just draw little lines and nonsense really. It was also in that article I read. It can keep the mind active, prevent getting bored and help to concentrate. Again, the point is to listen hard while keeping the pen moving. If I'm at home and I need to study, what I do is read out loud. It has a similar effect to writing by hand. It helps memorize information in a physical way.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "M: Mr.",
+          "9": "W: Well, what I do is keep my pen moving.",
+          "10": "W: Yes, honestly, it works for me.",
+          "11": "If I'm at home and I need to study, what I do is read out loud."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: And where is this? W: These photos are from the Taj Mahal in India. We went there about ten years ago for our honeymoon. M: Was it romantic? W: Yeah, the Taj Mahal was a very romantic place. The guide told us there is a famous love story behind this building that all Indians learn in school. I think it was during the 1600s and the princess at that time died while giving birth to her 14th child. The emperor loved the princess so much and was so sad when she died that he ordered the palace to be built in her honor. M: Wow, that sounds very romantic. It looks amazing. W: Yes. It's gorgeous. It's also larger in real life than it looks in the photos. The building is very tall and there are gardens and a wall around it all. It's all built in this white stone. And some walls of the building are decorated with jewels. M: It must have been very crowded when you were there. W: Yes. It's a very famous tourist destination, so there are thousands of visitors every day. M: Was the rest of India crowded? W: Yes, very crowded in many cities. It was sometimes so crowded that it was difficult to walk along the streets, especially through busy markets. And there are so many cars. Traffic was terrible. But the people are friendly. The culture is amazing. And we had a great time. M: What about the food? W: Indian food is great. There are lots of different dishes to try, and every region has its own special food.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "We went there about ten years ago for our honeymoon.",
+          "13": "I think it was during the 1600s and the princess at that time died while giving birth to her 14th child.",
+          "14": "And some walls of the building are decorated with jewels.",
+          "15": "W: Yes, very crowded in many cities."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "A Pew Research Center survey of more than 1,000 Americans conducted in April, 2016, finds that Americans continue to express largely positive views about the current state of their local public libraries. For instance, around three quarters say that public libraries provide them with the resources they need. And $66\\%$ say the closing of their local public library would have a major impact on their community although notably, just 33% say this would have a major impact on them personally or on their family. A majority of Americans feel libraries are doing a good job of providing a safe place for people to hang out or spend time as well as opening up educational opportunities for people of all ages. And roughly half think their libraries contribute “a lot” to their communities in terms of helping spark creativity among young people and providing a trusted place for people to learn about new technologies. As in past Pew Research Center surveys of library use, the April 2016 survey also measured Americans’ usage of and engagement with libraries. Overall, 53% of Americans, aged 16 and older, have had some interaction with a public library in the past year—either through an in-person visit or using a library website. Some 48% of adults specifically visited a library in the past 12 months, a modest increase from the 44% who said that in late 2015.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "For instance, around three quarters say that public libraries provide them with the resources they need.",
+          "17": "And roughly half think their libraries contribute “a lot” to their communities in terms of helping spark creativity among young people and providing a trusted place for people to learn about new technologies.",
+          "18": "Some 48% of adults specifically visited a library in the past 12 months, a modest increase from the 44% who said that in late 2015."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "A Savannah cat is a cross breed between a domestic cat and a medium-sized wild African cat called the Serval. The unusual cross became popular among breeders at the end of the 1990s, and in 2001 the International Cat Association accepted it as a new registered breed. The Savannahs are tall and slim and can weigh up to 9.1 kilograms, making them one of the largest breeds of cats that people can own. They have a spotted coat similar to that of many types of wild cats and their ears are very large. They are also commonly compared to dogs in their loyalty, and can be trained to walk on a lead and to fetch. An often-noted characteristic of the Savannah is its jumping ability. They are known to jump on top of doors and high cabinets. Some can leap about 2.5 metres high from a standing position. Cats are typically known for being very inquisitive and so are the Savannahs. They often learn how to open doors and cupboards. Many Savannah cats do not fear water and will play with or even dive into water. Some owners even shower with their Savannah cats. Presenting a water bowl to a Savannah may also prove a challenge, as some will promptly begin to bat all the water out of the bowl until it is empty, using their front paws.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "A Savannah cat is a cross breed between a domestic cat and a medium-sized wild African cat called the Serval.",
+          "20": "They are also commonly compared to dogs in their loyalty, and can be trained to walk on a lead and to fetch.",
+          "21": "Some owners even shower with their Savannah cats."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "When children start school for the very first time, parents often feel a sense of excitement coupled with a touch of sadness at the end of an era. This is the start of a new adventure for children: playing and interacting with new friends, sharing, taking turns and settling into a new routine. But of course, this is not the start of your child's education which in fact began at birth. Back then, you would have been your child's most influential teachers. During this time at home, your child would have learned more than at any other period in their life. During your child's first year in school, much time will be spent in learning to read and they need to know that this is fun and worthwhile. Your child will naturally copy you, so it is important that you are seen reading and enjoying books, newspapers and magazines rather than just absorbed in screens. Ultimately, an excellent education should be a close partnership between parents and teachers. A child's year splits fairly neatly into thirds: a third at school, a third asleep and a third awake at home or on holiday. Irrespective of the quality of a school, a child's home life is of key importance. It is the determining factor of their academic success. Your child may have started on a new journey but your work is far from finished.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "When children start school for the very first time, parents often feel a sense of excitement coupled with a touch of sadness at the end of an era.",
+          "23": "But of course, this is not the start of your child's education which in fact began at birth.",
+          "24": "Your child will naturally copy you, so it is important that you are seen reading and enjoying books, newspapers and magazines rather than just absorbed in screens.",
+          "25": "Irrespective of the quality of a school, a child's home life is of key importance."
+        }
+      }
+    ]
   },
   {
     "id": 2018122,
@@ -1885,7 +2348,123 @@ const listeningData = [
       "24": "C",
       "25": "D"
     },
-    "source": "CET-4 2018.12 第2套"
+    "source": "CET-4 2018.12 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "Rescue crews pulled a man to safety after a collapse at a construction site in Brooklyn on Tuesday. The incident happened on the 400 block of Rutland Road just after 12:30 p.m. The Fire Department of New York says the vacant 100-year-old building being pulled down partially collapsed. A man described as a “non-worker civilian” was buried up to his waist in the basement. The man was collecting building materials when the first floor collapsed underneath him. He was trapped under a beam about 10 feet below the surface for nearly an hour and a half. The man was then taken to hospital. Officials said he is in stable condition with non-life-threatening injuries. The building was reportedly purchased by a neighboring church in 2011. It was the site of a 2006 fire and has remained vacant ever since.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Rescue crews pulled a man to safety after a collapse at a construction site in Brooklyn on Tuesday.",
+          "2": "The man was collecting building materials when the first floor collapsed underneath him."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Millions of people are struggling to understand their paychecks or calculate money in shops, campaigners have said. Being bad at maths should no longer be seen as a badge of honor or down to genetics, according to National Numeracy, a new organization which aims to challenge the nation's negative view of the subject. Chris Humphries, chairman of the group, said that poor maths skills can affect an individual's life, leaving them at a higher risk of being excluded from school, or out of work. \"Figures from a government survey, published last year, show that 17 million adults in England have basic maths skills that are, at best, the same as an 11-year-old,\" he said. Speaking at the launch of National Numeracy, Mr. Humphries said, \"That's a scary figure, because what it means is they often can't calculate or give change.\" Mike Ellicock, chief executive of National Numeracy, said, \"We want to challenge this 'I can't do maths' attitude that is prevalent in the UK,\" adding that it was vital that all primary school teachers understand key maths concepts, as young children who fail to learn the basics will suffer later on.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Being bad at maths should no longer be seen as a badge of honor or down to genetics, according to National Numeracy, a new organization which aims to challenge the nation's negative view of the subject.",
+          "4": "Humphries said, \"That's a scary figure, because what it means is they often can't calculate or give change.\" Mike Ellicock, chief executive of National Numeracy, said, \"We want to challenge this 'I can't do maths' attitude that is prevalent in the UK,\" adding that it was vital that all primary school teachers understand key maths concepts, as young children who fail to learn the basics will suffer later on."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "The Dutch king has revealed that for more than two decades, he has held down a part-time second job alongside his royal duties. King Willem-Alexander of the Netherlands said that he recently ended his role as a regular “guest pilot” after 21 years with the national airline’s fleet of now-outdated aircraft. As a guest flier, the king worked about twice a month, always as co-pilot. He will now retrain to fly the bigger Boeing 737s as the old planes are being phased out of service. The 50-year-old father of three and king to 17 million Dutch citizens calls flying a “hobby.” It lets him leave his royal duties on the ground and fully focus on something else. “You have an aircraft, passengers and crew. You have responsibility for them,” the king said. “You can’t take your problems from the ground into the skies. You can completely change focus and concentrate on something else. That, for me, is the most relaxing part of flying.” Willem-Alexander said he is rarely recognised by passengers. Very few people pay attention to him as he walks through the airport in his airline uniform and cap.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "The Dutch king has revealed that for more than two decades, he has held down a part-time second job alongside his royal duties.",
+          "6": "The 50-year-old father of three and king to 17 million Dutch citizens calls flying a “hobby.” It lets him leave his royal duties on the ground and fully focus on something else.",
+          "7": "That, for me, is the most relaxing part of flying.” Willem-Alexander said he is rarely recognised by passengers."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: Morning, Miss Semenov. Welcome to our studio. W: Thanks. My pleasure. M: OK then. Let me start by asking you how old your company is. W: My grandparents started the company in 1955. M: Why did they decide to open a furniture plant in Bucharest? W: At that time there was a construction boom. There was a great need for furniture and my grandparents saw a business opportunity. Their aim was to provide quality yet affordable wooden furniture. And this goal has never changed. M: Do you still only work with wood? W: That's right. It's what we know and what we do best. If we started trying different materials, our quality would probably suffer. M: And all the wood is local? W: Correct. A hundred percent of our raw material comes from Romania. M: Could you please outline how the company has grown over time? What have been the main challenges and opportunities that you have faced? W: Well, back in the '50s and '60s, Romania was a lot poorer than it is today. My grandfather and father did not have much capital, and our customers didn't have much money either. So that limited growth. The big change was in 2007 when Romania joined the European Union. Suddenly, our market exploded in size and we could now sell our products all across the continent. There was also more financial investment. And, as a result, we went from having 20 employees to 200. M: Which countries are your biggest market? W: Besides Romania, our biggest market is Germany. There is strong demand there for our traditional style of furniture.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: At that time there was a construction boom.",
+          "9": "Their aim was to provide quality yet affordable wooden furniture.",
+          "10": "A hundred percent of our raw material comes from Romania.",
+          "11": "The big change was in 2007 when Romania joined the European Union."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: Have you heard about the new restaurant, the Pearl? Susan and I are going to try it out this weekend. We have a reservation on Saturday at 7 o'clock. I can call to add two more to the table if you'd like. W: That sounds great. We'd love to join you. You always seem to know the best places to go. Where do you hear about these things? M: I have a habit of reading (614) Magazine. It has all the information on local events within the (614) column code area. W: That was a clever name for the magazine then. Does it only focus on new restaurant openings? M: They have other information too. Things like concerts, festivals and small shops. I think the restaurant information and reviews are the most exciting though. Each year they also sponsor a local event called Restaurant Week. W: Restaurant Week? What's that? M: Oh, it's wonderful. All the stylish restaurants participate. They have special set menus for the week, usually in spring, at a number of different price points. Susan and I go to at least three different places during the event. It's a great opportunity to try some of the more expensive restaurants at a discounted price and try something new. That's how we found the Pearl, actually. W: Wow, that's an event I would be interested in. When will it be happening this year? M: You are in luck. Restaurant Week starts in just a few days, the first Sunday in May. Let's make sure they set a double date during the event. Just let me know what type of food you would like to try. W: Okay, I will.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "M: Have you heard about the new restaurant, the Pearl?",
+          "13": "It has all the information on local events within the (614) column code area.",
+          "14": "Susan and I go to at least three different places during the event.",
+          "15": "When will it be happening this year? M: You are in luck."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "All parents know it is difficult to get children to eat their vegetables. Some of them offer rewards or treats for children finishing their share. But researchers have discovered that youngsters who are not praised for trying vegetables are more likely to eat them eventually. The study found that the best way to get children to eat food they do not like is simply to give them repeated exposure to it. Psychologists from Ghent University in Belgium studied 98 children. They gave them five kinds of vegetables to eat—mushrooms, peas, eggplants, carrots and cabbages. The taste tests revealed that carrots were the least-liked vegetable among youngsters. The children were then given a bowl of boiled carrots and told to choose how much to eat. After 8 minutes, they were asked to rate the dish as “delicious,” “just OK” or “disgusting.” The trial went on twice a week for a month, with a follow-up taste test after 8 weeks. Children were split into three groups, with one group asked to try the bowl of carrots repeatedly with no further encouragement. The other two groups were given rewards of a toy or verbal praise. After the trial, 81% of children who simply tried the carrots consistently liked them. This is in contrast to 68% for the group given a toy and 75% for the group given verbal praise.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "The study found that the best way to get children to eat food they do not like is simply to give them repeated exposure to it.",
+          "17": "The taste tests revealed that carrots were the least-liked vegetable among youngsters.",
+          "18": "After the trial, 81% of children who simply tried the carrots consistently liked them."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "One thing about the moon many people don't know is that it has a lot of garbage on its surface, left over from human space exploration. But how much garbage exactly have humans left on the moon? It's hard to be accurate, but the trash likely weighs more than 181,000 kilograms on Earth. Much of it was left by American astronauts who landed on the lunar surface between 1969 and 1972 during NASA's Apollo missions. The other rubbish comes from missions that did not have human crews. These missions were conducted by various space exploring agencies, including those from the US, Russia, Japan, India, and Europe. Many of the older pieces are equipment sent to learn about the moon. The equipment stayed there after its missions ended. The moon is also home to lunar orbiters that mapped the moon before they crashed into its surface, adding to the garbage heap. The objects left by the Apollo astronauts included equipment that was no longer needed. Bringing back unneeded equipment would have used up precious resources such as fuel. But, as the saying goes, one person's trash is another's treasure. Researchers can study the garbage left on the moon to see how its materials weathered the radiation and vacuum of space over time. Moreover, some of the objects on the moon are still being used, including a laser-range reflector left by the Apollo 11 crew.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "One thing about the moon many people don't know is that it has a lot of garbage on its surface, left over from human space exploration.",
+          "20": "Bringing back unneeded equipment would have used up precious resources such as fuel.",
+          "21": "Researchers can study the garbage left on the moon to see how its materials weathered the radiation and vacuum of space over time."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "In my line of work, I receive a lot of emails. I also send a lot of emails. Though social media and messaging apps have taken over some of the roles from email as a form of communication, email is likely to retain an important role for business communication in the future. Surprisingly, though, a lot of companies and organizations lack formal guidelines for emailing. As most of you will soon be entering the workforce, I would like to share with you my own rules for emailing. If someone sends you an email, reply to them acknowledging the email. A simple “thank you” let the sender know that their email has arrived safely, that it has not been lost among what could be 50 other emails that have arrived in your email inbox that day. It’s not necessary to reply to a mass email sent to numerous recipients. These emails are often informative rather than personalized correspondence requiring a response or action. But it’s common politeness to respond to a personal message, preferably within 24 hours of receiving it. It’s also important to use proper English. Just because emails are a quick form of communication, doesn’t mean emails, especially business emails, should be written using informal shortened forms of words. Think of an email as a letter. Spelling, grammar and punctuation should not be overlooked. And never use capitals to emphasize a word or words in an email. It’s the same as yelling.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Though social media and messaging apps have taken over some of the roles from email as a form of communication, email is likely to retain an important role for business communication in the future.",
+          "23": "But it’s common politeness to respond to a personal message, preferably within 24 hours of receiving it.",
+          "24": "It’s not necessary to reply to a mass email sent to numerous recipients.",
+          "25": "And never use capitals to emphasize a word or words in an email."
+        }
+      }
+    ]
   },
   {
     "id": 2019121,
@@ -1994,7 +2573,122 @@ const listeningData = [
       "24": "B",
       "25": "C"
     },
-    "source": "CET-4 2019.12 第1套"
+    "source": "CET-4 2019.12 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "New York City police captured a cow on the loose in Prospect Park on Tuesday after the animal became an attraction for tourists while walking along the streets and enjoying the park facilities. The confused creature and camera-holding humans stared at each other through a fence for several minutes. At other times the cow wandered around the 526-acre park and the artificial grass field normally used for human sporting events. Officers used soccer goals to fence the animal in. However, the cow then moved through one of the nets, knocking down a police officer in the process. Police eventually trapped the cow between two vehicles parked on either side of a baseball field's bench area. An officer then shot an arrow to put it to sleep. Then officers waited for the drug to take effect. After it fell asleep, they loaded the cow into a horse trailer. It was not clear where the cow came from or how it got lost. Police turned it over to the animal control department after they caught it.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "New York City police captured a cow on the loose in Prospect Park on Tuesday after the animal became an attraction for tourists while walking along the streets and enjoying the park facilities.",
+          "2": "An officer then shot an arrow to put it to sleep."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Starting April 28th of this year, the National Museum of Natural History will begin renovating its fossil hall. The fossil hall, which displays some of the world's oldest and largest fossil specimens, receives more than 2 million visitors each year. It's one of the museum's most famous attractions. As a result, the museum plans to expand the hall as well as add to its ancient birds collection. Bird lovers, both young and old, have already responded with excitement at the news. The museum's social media account has been flooded with messages of support. In the meantime, the current collection will be closed. However, visitors will be compensated during the closure. Museum's special exhibition area will now be free of charge. This week the resident exhibition is a display of ancient wall paintings on loan from Australia. They celebrate the cultural heritage of the country and will be available to view until Sunday. Next week the exhibition will be taken over by the Wildlife Photographer of the Year Competition. The winner of this year's competition will be awarded a preview of the new fossil hall as well as a cash prize.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Starting April 28th of this year, the National Museum of Natural History will begin renovating its fossil hall.",
+          "4": "This week the resident exhibition is a display of ancient wall paintings on loan from Australia."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "4. What is on display this week in the museum's resident exhibition hall? According to the park's manager, Mr. Villiers, the goal is not just to clear up the park. He says visitors are already good at keeping things clean. Instead, he wants to show that nature itself can teach us to take care of the environment. He says that rooks, the chosen birds, are considered to be particularly intelligent. In the right circumstances, they even like to communicate with humans and establish a relationship through play. The birds will be encouraged to clean the park through the use of a small box that delivers a small amount of bird food each time the rook deposits a cigarette end or a small piece of rubbish. So far, visitors to the theme park have been excited to see the birds in action. However, some parents are concerned that it encourages their children to drop litter so they can watch the birds pick it up. Villiers is not concerned about this criticism. He maintains most of the feedback he has received has been overwhelmingly positive. He hopes now to train more birds.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "6": "He says that rooks, the chosen birds, are considered to be particularly intelligent.",
+          "7": "However, some parents are concerned that it encourages their children to drop litter so they can watch the birds pick it up."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: The name of the TV show we wish to produce is Science Nation. M: Please tell us more. What would Science Nation be about? W: It will be about science, all sorts of science. Each episode will focus on a different area of science, and tell us what we know, how we know it, and what we still don't know. The show will have one host only, and this will be Professor Susan Paul from Harvard University. She is a great public speaker. M: So, just be clear. Will the show's format be like that of a documentary? W: Kind of. It will be like a documentary in the sense that it will be non-fiction and fact-based. However, our idea is for it to be also fun and entertaining, something which traditional documentaries aren't so much. Please keep in mind this will be a new TV show like nothing ever done before. M: Okay, so it will be both educational and entertaining, and your audience will be anyone interested in science, right? W: That's correct. Yes. M: Right, thank you. So I think we're more or less clear what the show will be like. Could you please tell us now what exactly you want from us? W: Yes, of course. Basically what we need from you is financial support. In order to go ahead with this idea, we need two million dollars. This would cover the cost of making all 12 shows in the first season for the first year. If the show is a success, we can then look at making a second season for the following year.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: It will be about science, all sorts of science.",
+          "9": "Will the show's format be like that of a documentary? W: Kind of.",
+          "10": "M: Okay, so it will be both educational and entertaining, and your audience will be anyone interested in science, right?",
+          "11": "Basically what we need from you is financial support."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: What's up with you? You don't look very happy. M: I feel like I'm a failure. I can't seem to do anything very well. W: I wouldn't say that. You do very well in a lot of things. That presentation you gave last week was excellent. M: Yes, but I have this urge to strive for perfection. I really want to push harder and progress further. W: Well, that's very admirable. But be careful. Over-concern with being perfect can damage our confidence if we never achieve it. M: Yes, I know. I feel awful whenever I make a mistake in whatever I'm trying to do. W: Well, think about it. You can't make progress without making mistakes and learning from them. Thomas Edison, the famous inventor, once said, \"I've not failed. I've just found 10,000 ways that won't work.\" M: You may well be right. I guess I should recognize my mistakes and learn the lesson they teach me and move forward. W: Also, remember a successful ending is not the only thing worthy of a celebration. You need to recognize each step of progress you take towards achieving your goals, and no matter how tiny it is, it's still good news. M: I always feel down when I see others accomplishing things, and I feel miserable about my own achievements. I'm always trying to be as good as others. But I never seem to get there. W: Listen, if you always compare yourself with others, you'll never feel good enough. You're the only person you should be comparing yourself with. When you compare your current status with the starting point, you'll find you've made progress, right? That's good enough. M: That's great advice. Thank you. I'm feeling better already.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "M: I feel like I'm a failure.",
+          "13": "W: Well, that's very admirable. But be careful.",
+          "14": "M: I always feel down when I see others accomplishing things, and I feel miserable about my own achievements.",
+          "15": "You're the only person you should be comparing yourself with."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Single-sex education can have enormous benefits for female students. Numerous studies have shown that women who attend single-sex schools tend to have stronger self-confidence, better study habits and more ambitious career goals than women who attend coeducational schools. Girls who graduate from single-sex schools are three times more likely to become engineers than those who attend coeducational schools. The reason is that all-girls schools encourage women to enter fields traditionally dominated by men, such as science, technology and engineering. In coeducational schools, girls are often expected to succeed only in humanities or the arts. Research has also shown that in coeducational settings, teachers are more likely to praise and give in-depth responses to a boy's comments in class. In contrast, they might only respond to a girl's comments with a nod. They are also more likely to encourage boys to work through problems on their own, while they tend to step in and help girls who struggle with a problem. In an all-girls setting, girls are more likely to speak up frequently and make significant contributions to class than in a coeducational setting. Girls studying in a single-sex setting also earn higher scores on their College Board and Advanced Placement exams than girls who study in coeducational settings. All-girls schools tend to be smaller than coeducational schools, which means teachers will be able to tailor the materials to girl students' personal learning styles and interest.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Girls who graduate from single-sex schools are three times more likely to become engineers than those who attend coeducational schools.",
+          "17": "Research has also shown that in coeducational settings, teachers are more likely to praise and give in-depth responses to a boy's comments in class.",
+          "18": "All-girls schools tend to be smaller than coeducational schools, which means teachers will be able to tailor the materials to girl students' personal learning styles and interest."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Today I found out that Seattle doesn't really get that much rain compared with most US cities. In fact, Seattle ranks 44th among major US cities in average annual rainfall. Cities that get more rainfall than Seattle include Houston, Memphis, Nashville, and pretty much every major city on the eastern coast, such as New York, Boston and Miami. So why does everyone think of Seattle as a rainy city? The primary root of this misconception lies in that Seattle has a relatively large number of days per year with rainfall compared with New York and Boston, which get an average of about $16\\%$ more rain per year than Seattle, but also average between them about 36 fewer days a year of rainfall. So it rains a lot less in Seattle, and the rain is spread out over more days than those cities. This is why few locals in Seattle carry an umbrella generally. When it does rain, it tends to be a very light rain. That isn't troublesome. It almost never really rains as most people think. On top of that, it never really storms in Seattle, either. Seattle gets an average of a mere seven days a year with thunder. So in short, if you like sunny but not too hot summers, mild winters but with lots of cloudy days, Seattle's the place to be. Anyway, if you visit Seattle, don't bring an umbrella. People will look at you, thinking you're funny.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Today I found out that Seattle doesn't really get that much rain compared with most US cities.",
+          "20": "So it rains a lot less in Seattle, and the rain is spread out over more days than those cities.",
+          "21": "On top of that, it never really storms in Seattle, either."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "After a tough workout or a day full of physical activity, it's common to find your muscles aching. But where do these pains come from? According to a German professor, the soreness comes from straining your muscles in an uncommon way, for example, jumping on a bicycle for a ride, because you haven't ridden in a long time. Soreness occurs since your leg muscles aren't used to that movement. When muscles perform an activity they aren't regularly exposed to, the tiny fibres that are inside them are being torn apart. As muscle soreness develops, the body has to work to repair the muscle tears. But this doesn't happen immediately. First, the body must realise the muscles are damaged. When the body realises the muscles are hurt, the response is to increase blood flow to the area and increase body heat. Damaged cells are then cleaned up and the body sends cells specially designed to break down the large muscle fibre fragments. Healing can take place after this. It takes about a day until these cells make it to your aching muscles. That's why there is most often a delay associated with muscle soreness. Repair of damaged cells takes about two days, and afterwards the soreness disappears. Unfortunately, there is little that can be done to relieve muscle soreness. Pain-relieving creams don't work, but a hot shower or warm bath can provide some relief.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "According to a German professor, the soreness comes from straining your muscles in an uncommon way, for example, jumping on a bicycle for a ride, because you haven't ridden in a long time.",
+          "23": "When the body realises the muscles are hurt, the response is to increase blood flow to the area and increase body heat.",
+          "24": "Repair of damaged cells takes about two days, and afterwards the soreness disappears.",
+          "25": "Pain-relieving creams don't work, but a hot shower or warm bath can provide some relief."
+        }
+      }
+    ]
   },
   {
     "id": 2019122,
@@ -2103,7 +2797,122 @@ const listeningData = [
       "24": "B",
       "25": "C"
     },
-    "source": "CET-4 2019.12 第2套"
+    "source": "CET-4 2019.12 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "The British government has called for more men to consider a career in nursing. Figures show the number of male nurses has fallen in the last three years. Now, the number of men working in the nursing sector has reached a seven-year low. Numbers of male nurses increased between 2011 and 2014, and reached a peak of 7,168. This figure has dropped to only 6,924 in 2017. The UK Health Secretary said, “This is clearly a cultural problem, and probably one that exists in many parts of the world. But we can make efforts to change that now. We want to persuade males to think about career options of going into nursing. There is absolutely no reason why men can’t go into this profession.” The Health Secretary said that the government already has plans to attract a more varied workforce into nursing. She stated, “We are leading the way on workforce planning. We will become the first nation in Europe to publish a national health and care workforce plan.”",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "The British government has called for more men to consider a career in nursing.",
+          "2": "The UK Health Secretary said, “This is clearly a cultural problem, and probably one that exists in many parts of the world."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "A man from Libya was enjoying a walk along the sands at Southport Beach. When he was about half a mile out from the dock, he felt a bit tired. So he lay down and fell asleep. But the tide swept in quickly at the beach. And the man was shocked to wake up and find the tide had come in and completely surrounded him, cutting him off from the shore. Fortunately for him, the beach lifeguards were quickly on the scene to stop him from drowning. They acted professionally to ensure the man was comfortable until an ambulance arrived. He was then taken to hospital. He is now in a stable condition. When interviewed, Keith Porter of the Southport Beach said, “Our beach is so flat that it’s very common for the tide to come around the back of people and cut them off from the beach. Thankfully the emergency services have again worked well together to ensure a positive outcome. And we wish the gentleman a speedy recovery.” 3. What does the news report say about the Libyan man?",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "A man from Libya was enjoying a walk along the sands at Southport Beach.",
+          "4": "When interviewed, Keith Porter of the Southport Beach said, “Our beach is so flat that it’s very common for the tide to come around the back of people and cut them off from the beach."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "What did Keith Porter say at an interview? It was captured after becoming an online star across the world. At a little before 3 a.m., the animal made it to the roof of the building after it took a long break on a 17th floor window edge. At the top of the building, animal control officers put cat food in traps and captured the raccoon. A private wildlife management company will release the animal into the wild. The raccoon's upward journey began on Monday. The brown animal was spotted stuck on a narrow window edge of the office tower. On Tuesday, the raccoon slowly climbed the building. It reached the 23rd floor, and its legend continued to grow on social media with every floor it climbed. As it went up, people gathered on the sidewalk below to take photos and cheer for its safety. Online office workers posted photos and videos of the raccoon resting on window edges and climbing up the building's concrete exterior. One online post said that the raccoon has succeeded in uniting the country the way no politician could.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "6": "A private wildlife management company will release the animal into the wild.",
+          "7": "One online post said that the raccoon has succeeded in uniting the country the way no politician could."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: I have really amazing news. I just got a text message from my bank, saying my salary has been deposited in my account. M: Getting paid is good. But I don't understand why you're so excited. It happens every month. W: Well, I've been working for a few years. In fact, I worked all through university, but I only had part-time jobs then. So this is the first time I've ever been paid for a month of full-time work. M: Wow, then you must feel great. I mean, it's been two decades, but I can still remember when I got my first real salary. I was happy for days. I felt like it was a small fortune, even though it wasn't. W: Yeah, I've never earned so much money before. And there're so many things I'd like to do with it. What did you do with your first pay? M: I bought a new suit for work and took my parents to a nice restaurant to celebrate. Maybe you could do the same. W: I have enough professional clothes. And my parents are across the country. So seeing them is impossible. But some people from the office are members of a gym I want to join. And my university classmates are arranging a trip to visit our old campus, and I'd love to go with them. But I can't afford both. M: If I were you, I'd join the gym, because it's a good way to stay healthy, and it might help you build a stronger relationship with your colleagues. And good relationships are key to a successful career. W: Hmm. You're right. Thanks for the advice. I'm taking it.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: I have really amazing news.",
+          "9": "I mean, it's been two decades, but I can still remember when I got my first real salary.",
+          "10": "M: I bought a new suit for work and took my parents to a nice restaurant to celebrate.",
+          "11": "M: If I were you, I'd join the gym, because it's a good way to stay healthy, and it might help you build a stronger relationship with your colleagues."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: What's going on with you lately? You seem so distracted, like you aren't really listening to anything I say. M: I know. I'm sorry. I can't seem to focus on anything, because I still haven't decided if I should accept the offer for that PhD program in London, or if I should take the job offer in New York. W: Look, it's a tough decision. But you're running out of time, aren't you? I thought you said the company expected an answer by the end of the month. M: Actually, it's the beginning of next month for the job, but the university needs a decision by the end of the week. So I have to act quickly. W: You definitely need advice for an important decision like this. So who have you talked to about it? What does your family think? And your advisor for your master's program? M: I've asked their advice and that's part of the problem. My parents want me to get the degree, but my advisor thinks it's time for me to get more work experience. W: What do you mean by part of the problem? Oh, wait. It's your girlfriend, isn't it? You've been dating since your first year of university, so that's six years now. She must have an opinion about all this. I mean, isn't it time for you to think about getting married? M: Well, I do want to get married, but she thinks we need to wait until we've launched our careers. Plus, she's not sure what she'll be doing next year. She's considering a job in England and one in Australia. And her parents are pushing for the latter.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "I can't seem to focus on anything, because I still haven't decided if I should accept the offer for that PhD program in London, or if I should take the job offer in New York.",
+          "13": "W: You definitely need advice for an important decision like this.",
+          "14": "M: I've asked their advice and that's part of the problem.",
+          "15": "M: Well, I do want to get married, but she thinks we need to wait until we've launched our careers."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Analytical skills are our ability to understand and solve problems using information we have available. These skills are extremely important for our professional, social, and intellectual lives. What are the best ways to improve them? One way is to expand your world view. Unfortunately, this takes time. Ultimately, it will help you better evaluate information and analyze different ideas and outcomes. Traveling is a great way to expand your world view, although it can be expensive. An entertaining way of enhancing your analytical skills is to engage them by playing brain games. These are games that challenge you to think deeply and to develop your analytical skills. These games will get you used to thinking in a certain way. As a result, they will help improve your ability to think. However, opinions vary on whether video games are effective. The general consensus is that the best ones avoid mindless violence, and instead focus on strategy and challenge us to solve problems and achieve broad goals. Joining a debate or reading club or group is also a good idea. This provides people with the opportunity to come together and discuss ideas, literature and problems. Groups like these will help you refine your analytical skills and enable you to express yourself better. Any social group that encourages free exchange of ideas and pursuit of knowledge is beneficial. It helps you to actively develop your analytical skills.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Analytical skills are our ability to understand and solve problems using information we have available.",
+          "17": "An entertaining way of enhancing your analytical skills is to engage them by playing brain games.",
+          "18": "Joining a debate or reading club or group is also a good idea."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "There's an endless amount of scientific data proving that dogs can develop strong bonds with their owners. People aren't kidding when they say they \"love\" their dog, or their dog \"loves\" them. But we're rather ignorant about the nature of the relationships that form between dogs. In an effort to understand the matter further, I spoke with Dr. Marc Bekoff, a researcher and former professor of animal behavior. The doctor's response to the question of whether or not dogs can fall in love like humans do was a straight \"Of course.\" He went on to say that if love is defined as a long-term commitment—meaning dogs seek one another out when they're apart, they're happy when they're reunited, they protect one another, they feed one another, they raise their children together—then of course dogs love each other. Now our furry friends don't really experience “romantic” love like in the movies, but they can form deep and lasting bonds with their fellow dogs as well as humans. In fact, evidence shows that most dogs stay with one partner their whole lives. In actuality, love between dogs can be even more intimate than human relationships. When they interact, they aren't afraid to smell each other and will express themselves clearly and honestly. Once again, it seems we have a lot to learn from dogs.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "People aren't kidding when they say they \"love\" their dog, or their dog \"loves\" them.",
+          "20": "In an effort to understand the matter further, I spoke with Dr.",
+          "21": "In fact, evidence shows that most dogs stay with one partner their whole lives."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "A piece of history has been found thanks to a boy tripping on a rare, 1.2-million-year-old animal fossil. In November 2016, Jude Sparks, now 10, was on an outing with his family near their New Mexico home when he tripped over what he thought was a cow bone. Now, researchers at New Mexico State University are preserving this discovery, which was identified as an ancient elephant-like animal. Kyle Sparks, father of Jude, said he let his son decide what to do with the fossil. So Jude reached out to Peter Houde, a professor at New Mexico State University, who had experience with the same type of fossil in the past. The next day, Houde came out to see the fossil for himself. Houde told ABC News that he was quite excited about the find. \"It was fortunate that the family didn't try to dig up the fossil because that could destroy the specimen. They did the right thing by calling someone who would know what to do. It's great for the community because now everybody can appreciate it,\" he added. Houde and his fellow faculty members dug up the fossil in late May. They hope to return to the site with geologists for an additional search as there could be more fossils near the site. Jude and his family had been invited by the researchers to see the fossil being preserved at the university.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "In November 2016, Jude Sparks, now 10, was on an outing with his family near their New Mexico home when he tripped over what he thought was a cow bone.",
+          "23": "Now, researchers at New Mexico State University are preserving this discovery, which was identified as an ancient elephant-like animal.",
+          "24": "Houde told ABC News that he was quite excited about the find.",
+          "25": "They hope to return to the site with geologists for an additional search as there could be more fossils near the site."
+        }
+      }
+    ]
   },
   {
     "id": 2020071,
@@ -2244,7 +3053,121 @@ const listeningData = [
       "24": "C",
       "25": "C"
     },
-    "source": "CET-4 2020.09 第1套"
+    "source": "CET-4 2020.09 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "A NASA satellite orbiting over Portugal took photographs that reveal the effects of pollution from ships. One of the photos shows a thin film of clouds above the brilliant blue of the North Atlantic, cut by white lines of thicker clouds that look like scars. NASA officials explained those thicker clouds are signs of ship traffic below. When ships power their way through the ocean, they pump exhaust into the atmosphere, just as cars do. And those massive amounts of particles can cause clouds to form. Get enough of those particles in one place, as from the exhaust of a ship, and they can lead to the creation of new clouds easily visible from space. “These clouds can be huge. Some of them stretch hundreds of kilometres from end to end,” NASA officials said. It’s likely that these sorts of clouds are having some effect on the global climate, according to NASA officials. But scientists aren’t yet sure what effect it has.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "NASA officials explained those thicker clouds are signs of ship traffic below.",
+          "2": "It’s likely that these sorts of clouds are having some effect on the global climate, according to NASA officials."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Staff at a suburban supermarket in Melbourne say they feel unsafe at work after security guards were removed. This came after a series of physical attacks and verbal abuse by customers. More than 50 workers at the store have signed a letter calling for a permanent security guard following a series of incidents, including a customer threatening to attack a supervisor with a knife. A security worker had guarded the store each night from 7 p.m. until 12 a.m., but that had stopped suddenly on Monday, employees said. One worker said an angry customer had thrown a chicken at his head after complaining about how long she had waited to be served. Another worker said the lack of protection at the store made her feel uncomfortable at work. However, the spokesman of the supermarket said the store had taken strong action in response to incidents. “We have found very few instances of bad customer behavior at our store in the past year. In the rare cases we have seen bad behavior, we have taken strong action in response, including banning a customer from the store.”",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "More than 50 workers at the store have signed a letter calling for a permanent security guard following a series of incidents, including a customer threatening to attack a supervisor with a knife.",
+          "4": "However, the spokesman of the supermarket said the store had taken strong action in response to incidents."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Drivers on their way to the Polish capital of Warsaw on Wednesday morning found the road blocked by an unusual obstacle: tons of liquid chocolate that spilled onto the motorway. A truck carrying the sweet load hit a road barrier and overturned, blocking two lanes. The cracked tank spilled a pool of rapidly-hardening chocolate, which quickly covered the width of the road. While the driver was taken to hospital with a broken arm, firefighters struggled to remove a reported twelve tons of solid chocolate from the road. A representative for the firefighters told the local TV that removing the chocolate was worse than dealing with snow. After contacting the chocolate manufacturer, the firefighters resorted to spraying hot, pressurized water to get rid of the sticky substance. The local TV also noted that the cleanup spanned more than a mile, because drivers simply drove through the chocolate after the crash, leaving a long chocolate trail. But despite the sticky situation, firefighters and police attending to the cleanup were reportedly cheerful about the long task ahead. After all, who could be mad about twelve tons of chocolate?",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Drivers on their way to the Polish capital of Warsaw on Wednesday morning found the road blocked by an unusual obstacle: tons of liquid chocolate that spilled onto the motorway.",
+          "6": "A truck carrying the sweet load hit a road barrier and overturned, blocking two lanes.",
+          "7": "A representative for the firefighters told the local TV that removing the chocolate was worse than dealing with snow."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: Lisa, why did you pay for your meal with cash instead of the payment apps on your phone? W: Well, I've gone back to cash. I'm only using payment apps if that's the only option. I'm trying to save money for a new phone, and I find that using cash rather than payment apps helps me to save. M: But how? Money is money, isn't it? I don't think it matters whether you take it out to the bank and put it in your wallet or simply transfer from your bank account to the seller's bank account using an app. W: No, I believe it does matter. It's a psychological phenomenon. I believe we have less connection with the value of our money when we just tap the “Approve” buttons on our phones. M: You might have a point. Since I stopped carrying cash around and started using my phone apps to pay, I may have developed a tendency to buy more small or non-essential items. W: That's highly possible. Think about the amount of time we spend with our phones in our hands, and all the things we do with our phones. It sometimes seems that our phone is buying the product for us, not ourselves. M: So cashless payment affects our ability to budget? W: I believe so. If we spend a hundred yuan in cash, we realize that we don't have that hundred yuan to spend on something else. But if we're spending electronically, we are less likely to make that mental calculation. M: I stopped using my credit card because I found I was spending excessively. Perhaps I should take the same approach of paying using my phone. W: It's worth considering.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "I'm trying to save money for a new phone, and I find that using cash rather than payment apps helps me to save.",
+          "9": "I believe we have less connection with the value of our money when we just tap the “Approve” buttons on our phones.",
+          "10": "Since I stopped carrying cash around and started using my phone apps to pay, I may have developed a tendency to buy more small or non-essential items.",
+          "11": "M: So cashless payment affects our ability to budget?"
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: Hello, Mr. Brown. I was expecting your call. My secretary told me you were having some problems with the wooden table. Is that right? M: No, no. The table is fine. The problem is the chairs. W: Oh, the chairs. So what exactly is the issue? M: Well, put simply, these are not the chairs my wife and I selected in your store last week. There must be some confusion with our order. W: Oh, I see. I'm looking through my files now, and I see that the delivery was this morning. Is that correct? M: Yes. W: Do you mind describing the chairs that were delivered to your apartment, Mr. Brown? M: Sure. These have a flat back with a rounded top and are very heavy. They are light brown and look kind of cheap. The ones we ordered were dark brown to match the table. W: Right, of course. It says here you purchased the Arlington table and four Milano chairs. As you said, there must have been some confusion with the order. I'm terribly sorry. We will send a van to collect those four and replace them with the Milano you purchased. Will tomorrow 9 a.m. be okay, Mr. Brown? M: Yes, that would be great. Thank you. W: Good. Did everything else you ordered from us arrive okay? M: Yes, I think so. Let me check. The mirror and two paintings are here. The two coffee tables are also here. And the sofa... Yes, we haven't noticed anything else wrong or missing. But if we do, we will certainly let you know. W: Okay, great. Once again, I'm sorry for the confusion and trouble caused.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: Hello, Mr.",
+          "13": "W: Do you mind describing the chairs that were delivered to your apartment, Mr.",
+          "14": "We will send a van to collect those four and replace them with the Milano you purchased.",
+          "15": "Once again, I'm sorry for the confusion and trouble caused."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Do you have too much stuff? Are you, dare we say it “untidy”? Say hello to a TV show called “Tidying Up with Marie Kondo”, a home improvement show based on her wildly popular book The Life-Changing Magic of Tidying Up. In the show, Marie Kondo acts as a tiny garbage fairy for messy people, visiting their houses to share the wisdom of the “KonMari” method. This method is simple in theory but can be endlessly complex in practice. You divide all the stuff in your house—all of it—into several categories, and then examine each item—all of them—to see if it sparks joy. If it does, you keep it. If it doesn’t, you thank it and neatly discard it. So, is the TV show inspiring people to tidy up? Firsthand accounts seem to indicate a small wave of people bringing piles of donation bags to used goods stores. One store received thousands of bags of used possessions in one day. January is usually the stores’ slow season for donations because it’s cold and people don’t want to bother, but not this January. People seemed determined to clean up their homes. One used bookstore received a month’s worth of books in donations in a week when a man gave over fifty boxes of books from his home. It seems Marie’s TV show is having a big impact after all.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Say hello to a TV show called “Tidying Up with Marie Kondo”, a home improvement show based on her wildly popular book The Life-Changing Magic of Tidying Up.",
+          "17": "You divide all the stuff in your house—all of it—into several categories, and then examine each item—all of them—to see if it sparks joy.",
+          "18": "One used bookstore received a month’s worth of books in donations in a week when a man gave over fifty boxes of books from his home."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "At just 12 years old, Mike Hannon is making a difference in his community—one lunch at a time. “Mike’s Lunches of Love” has fed more than 2,000 of the town’s most vulnerable residents. Mike delivers meals to the homeless. “It’s like a way to give people joy, maybe spark something in them that can change them,” Mike told WBZ-TV. The mayor of Mike’s town feels that Mike is a great community leader, especially in such times of so much negative news. While his father commented on how proud he was of his son, yet, Mike isn’t looking for praise, but kindness in return. He hopes his acts of charity will influence others to spread positive actions in their own towns. Mike includes a handwritten message of joy on each bag. His message and star power has spread all over the country. To date, his online page to raise funds has brought in more than \\$44,000 and counting, raising more than \\$17,000 in just one day, with the help of many famous actors and others. People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need. Many are hoping the simple act of kindness spreads. Mike is seen as hope for the future of the town, the country and the world.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "At just 12 years old, Mike Hannon is making a difference in his community—one lunch at a time.",
+          "20": "He hopes his acts of charity will influence others to spread positive actions in their own towns.",
+          "21": "People from all over the country are sending special handcrafted bags to help the young man with his mission to help those in need."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "In a recent study carried out by psychologists on the disruptive effects of smartphones, two groups of college students were given word search puzzles. The first group was told to complete the puzzles with its participants' smartphones in their line of sight. The second group, however, was told that the phones would interfere with the equipment in the experiment, and would need to be moved away from the testing area. Midway through the second group's solving of the puzzles, the experimenter called one of the phones and let it ring for a while before hanging up. Many of the students in that group were unable to focus from then on, becoming anxious and performing more poorly than the first group. Use of electronics has also been known to lead to a decline in human interactions. Rather than having real-life conversations, many express emotions and engage in deep conversations through social media sites. Many students use their phones and computers during class for non-academic activities, which leads to poor grades. Perhaps the most dramatic impact is the reduction in the amount of sleep, which leads to poor health and weight gain. Technology is a great tool; however, it's important to recognize its downsides. Lack of sleep, reduction of productivity and weight gain are only a few. If we're not careful about all these minor problems right now, the effect on the future generation is going to be much bigger.",
+        "questions": [
+          22,
+          23,
+          24
+        ],
+        "highlights": {
+          "22": "In a recent study carried out by psychologists on the disruptive effects of smartphones, two groups of college students were given word search puzzles.",
+          "23": "Many of the students in that group were unable to focus from then on, becoming anxious and performing more poorly than the first group.",
+          "24": "Perhaps the most dramatic impact is the reduction in the amount of sleep, which leads to poor health and weight gain."
+        }
+      }
+    ]
   },
   {
     "id": 2020121,
@@ -2574,7 +3497,123 @@ const listeningData = [
       "24": "D",
       "25": "B"
     },
-    "source": "CET-4 2021.06 第1套"
+    "source": "CET-4 2021.06 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "And finally in tonight's news, a 9-year-old boy named Joe, told not to draw in class, wins a job decorating a restaurant with his drawings. Rather than shutting down the habit of drawing in his school's workbook, Joe's parents decided to encourage his creativity by sending their son to an after-school art class. His teacher recognized Joe's talent and posted all his work online, which led to something pretty wonderful. A restaurant named “Number 4” in Newcastle contacted Joe’s teacher to ask if the 9-year-old could come and decorate its dining-room with his drawings. Every day after school, Joe’s dad drives him to the restaurant so he can put his ideas straight on the wall. Once he’s all done, the work will remain there permanently. Joe's dad said Joe is a really talented little boy. He's excellent at school. He's great at football. But drawing is definitely what he is most passionate about.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Rather than shutting down the habit of drawing in his school's workbook, Joe's parents decided to encourage his creativity by sending their son to an after-school art class.",
+          "2": "A restaurant named “Number 4” in Newcastle contacted Joe’s teacher to ask if the 9-year-old could come and decorate its dining-room with his drawings."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Kirsteen Marshall, a 34-year-old mum of one, posted a tearful video on social media Wednesday, begging for the safe return of her beloved pet dog. After combing through the security video outside a Gorbals shop, Kirsteen has now posted an image of a man suspected of stealing the dog. The image appears to show a man carrying the dog in his arms. Kirsteen also believes the video obtained from the shop shows the dog being stolen by a man before driving off in a car which had been waiting nearby. The family is now offering a £5,000 reward for the safe return of the dog after launching a social media campaign to find the thief. The dog is six and a half years old and was last seen wearing a red collar. Kirsteen said: “We’ll pay that to anyone who brings him home as long as they are not responsible for his disappearance.” Police are investigating the incident. 3. What is Kirsteen Marshall trying to do? What does the news report say about Kirsteen Marshall's family?",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Kirsteen Marshall, a 34-year-old mum of one, posted a tearful video on social media Wednesday, begging for the safe return of her beloved pet dog.",
+          "4": "The family is now offering a £5,000 reward for the safe return of the dog after launching a social media campaign to find the thief."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "London's Eggs & Bread café offers boiled eggs, toast, jam, and bacon, as well as tea, coffee and orange juice. But at the end of the meal, customers don't have to worry about the bill. Hungry customers can pay whatever amount they can afford to eat at the café, or nothing at all. Owner Guy Wilson says his café aims to build community, rather than profits. He wants to provide a bridge for people to connect in an area that has been divided by class and wealth by providing affordable breakfasts. The café is open in the mornings every day of the year and has two members of staff or supervisors on shift every day. The café doesn't use volunteers, but pays its staff to ensure consistency in its service. It doesn't take donations and doesn't want to be seen as a charity. Mr. Wilson says, when people start to know other people around them, they realize they're not that different. And whatever their financial background, or their educational background, most people will have something in common with each other. He says it's important that his café can offer his customers security and permanence.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Owner Guy Wilson says his café aims to build community, rather than profits.",
+          "6": "The café doesn't use volunteers, but pays its staff to ensure consistency in its service.",
+          "7": "Wilson says, when people start to know other people around them, they realize they're not that different."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: So what time do you think we should have the party on Saturday? W: How about inviting people to come at 6:00 p.m.? Then we'll have the afternoon to prepare food and drink, and stuff like that. M: Yes, I was thinking that around 6:00 would be good too. What food should we provide? W: Well, I had thought about baking a cake, and some biscuits. And now I think we should prepare some sandwiches and snacks, and some other kinds of food, so that people can just help themselves, rather than getting everyone to sit down at the table to eat a meal. I think that's a bit too formal. It's better to let people walk around and talk to each other, or sit where they like. M: Yes, that sounds good. I'll go to the supermarket to get some drinks. I think I might try that big new supermarket on the other side of town and see what they have. I've not been there before. I think we should get some beer and wine, and some fruit juice, and other soft drinks. What do you think? W: Sounds great. I think those drinks will be enough. And I heard that the new supermarket offers some big discounts to attract customers. So going there should be a great idea. What should we do about music? M: Maybe we should ask Paul to bring his computer and speakers, so that we can play some music. He has a great collection of different stuff. W: Yes. All right.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "M: So what time do you think we should have the party on Saturday?",
+          "9": "It's better to let people walk around and talk to each other, or sit where they like.",
+          "10": "And I heard that the new supermarket offers some big discounts to attract customers.",
+          "11": "M: Maybe we should ask Paul to bring his computer and speakers, so that we can play some music."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: I'm thinking of buying a car. I wouldn't need to use it every day, but I think it would be very convenient to have one for the weekends. M: That's exciting. Would this be your first car? W: No, I actually owned a car for a little while when I lived in Miami. You see in America, many cities don't have good public transport. So, most people need their own car to get around. M: I see. So have you got your mind set on a specific model? W: No, not really. I've heard that German cars are very reliable, but I haven't decided on a specific model yet. I'd also like it to be small, so that it's easy to drive in the city. M: I have a friend who sells second-hand cars. In fact, I think his family owns the business. He's a really nice guy, and he knows a lot about cars. I could give you his phone number if you want, and you could call him and ask him questions. W: Hmm, that's nice of you, but I don't want to feel obliged to buy one of his cars. M: Oh, no, he's not like that. He's a good friend of mine, and he would never try to pressure you or cheat you. W: Well, if you trust him, then, I guess it should be OK. To be honest, I could use some help in deciding what type of vehicle would best suit my needs. Speaking to an expert would be a good idea. M: Exactly. You have nothing to worry about. He's a lovely guy, and he'll be happy to help.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "I wouldn't need to use it every day, but I think it would be very convenient to have one for the weekends.",
+          "13": "I've heard that German cars are very reliable, but I haven't decided on a specific model yet.",
+          "14": "M: I have a friend who sells second-hand cars.",
+          "15": "M: Oh, no, he's not like that."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Pigs are not native to North America. They were first introduced to California by Spanish and Russian explorers and settlers many centuries ago. In the early times, pigs were allowed to wander freely in search of food. This practice also allowed many pigs to escape from farms and live in the wild, which became a problem. In fact, as one of the most damaging invasive species on the continent, wild pigs cause millions of dollars in crop damage yearly. They also harbor dozens of diseases that threaten both humans and farm animals. Forest patches with wild pigs have been found to have considerably reduced plant and animal diversity. In addition to either eating other animals or their food supply, wild pigs damage native habitats by rooting up grasses and rubbing on trees. Their activities may also create opportunities for invasive plants to colonize these areas. Wild pigs will eat almost anything containing calories. Mice, deer, birds, snakes and frogs are among their victims. They can also harm other wild species through indirect competition, rather than eating them or shrinking their food supply. On one particular United States island, wild pigs themselves became an attractive food source for a species of mainland eagle. The eagles began breeding on the island, and also feeding on a species of native fox. The foxes were almost wiped out completely.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Pigs are not native to North America.",
+          "17": "In fact, as one of the most damaging invasive species on the continent, wild pigs cause millions of dollars in crop damage yearly.",
+          "18": "The eagles began breeding on the island, and also feeding on a species of native fox."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "A pair of entrepreneurs are planning to build and launch a spacecraft that would carry and roast coffee beans in outer space. The craft will use the heat of re-entry to roast coffee beans as they float inside it in a pressurised tank. The effect would be to roast the beans all over, and produce perfect coffee. The businessmen say that on Earth, beans can easily break apart and get burned in the roaster. But if gravity is removed, the beans float around in a heated oven, received 360 degrees of evenly distributed heat and roast to near perfection. The spacecraft will reach a height of around 200 km. The beans would then be roasted in the heat generated by the craft's 20-minute re-entry into Earth's atmosphere. Temperatures in the pressurised tank will be kept to around 200°C. Once back on Earth, the planet's first space-roasted beans would be used to make coffee that would be sold for the first time in Dubai. This is where the pair's company is based. It is not clear how much they would charge for a cup. Surprisingly, the Space Roaster concept—should it go ahead—will not be the first attempt to take coffee into space. In 2015, two Italian companies, collaborated on the construction of a similar type of spacecraft, which was the first coffee machine designed for use in space.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "A pair of entrepreneurs are planning to build and launch a spacecraft that would carry and roast coffee beans in outer space.",
+          "20": "The businessmen say that on Earth, beans can easily break apart and get burned in the roaster.",
+          "21": "In 2015, two Italian companies, collaborated on the construction of a similar type of spacecraft, which was the first coffee machine designed for use in space."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "In cold and snowy Alaska, there's a village called Takotna. It has a population of a mere 49 souls. Each March, this tiny village swells up in numbers, because it is located in the middle of a race that takes place every year. It is a seven-day race, called the Iditarod Trail and participants stop at Takotna for their obligatory 24-hour rest. Lucky for them, Takotna is famous for its delicious fruit pies. Weeks before the competitors arrive, the residents of Takotna start preparing for what is without question their biggest event of the year. The whole village chips in to help, including the kids, who end up developing their baking skills at an early age. The exhausted and hungry racers are greeted with delightful pies of all kinds, such as apple, orange, lemon or banana. They consume the pies as stomach warming race fuel. The toughness of the race allows for racers to eat pretty much whatever they want. The more calories, the better. Takotna has gained a reputation for its dessert-based hospitality since the 1970s. It started with one person, Jan Newton. Jan moved from Idaho with her husband in 1972 and opened a restaurant. Her rich and filling-fruit pies quickly got the racers' attention, and the village gained some fame as a result. Proud residents then started to refer to Jan as Queen of Takotna.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Each March, this tiny village swells up in numbers, because it is located in the middle of a race that takes place every year.",
+          "23": "Lucky for them, Takotna is famous for its delicious fruit pies.",
+          "24": "The whole village chips in to help, including the kids, who end up developing their baking skills at an early age.",
+          "25": "Jan moved from Idaho with her husband in 1972 and opened a restaurant."
+        }
+      }
+    ]
   },
   {
     "id": 2021062,
@@ -2849,7 +3888,123 @@ const listeningData = [
       "24": "D",
       "25": "B"
     },
-    "source": "CET-4 2021.12 第1套"
+    "source": "CET-4 2021.12 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "United Airlines has apologised for mistakenly shipping an American family's pet dog thousands of miles in the wrong direction to Japan. The dog owner's beloved 10-year-old dog named Buddy took an unexpected 16-hour flight to Tokyo following a mix-up by the airline. The dog owner's family are currently in the process of moving. They were meant to be reunited with the pet in their new home city in Texas. But when they arrived at the United Airlines cargo facility in the southern U.S. state, they found a stranger's dog waiting in Buddy's place. Both of the dogs had been sent to the wrong destinations on connecting flights from Denver, with Buddy mistakenly being sent to Japan instead. Buddy was given a physical checkup when he arrived at Tokyo's International Airport. The dog was then sent back to the U.S. on a private charter jet. \"I'm so glad he's alive and coming home soon!\" said the relieved dog owner. “And an error occurred during the connections in Denver. We have notified our customers that their pets arrived safely. We will arrange to return the pets to them as soon as possible,” a spokesperson of United Airlines said.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "United Airlines has apologised for mistakenly shipping an American family's pet dog thousands of miles in the wrong direction to Japan.",
+          "2": "“And an error occurred during the connections in Denver."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Officials at Reid Park Zoo in Tucson Arizona are celebrating the birth of a baby elephant. Zoo officials say the baby was born on Monday. It is a female and she weighs nearly 130 kilograms. Semba, her mother, is a 30-year-old African elephant. The pregnancy lasted 22 months. Officials describe the baby elephant as “healthy, standing and nursing”. The baby hasn't been given a name yet. Semba has given birth before. Zoo officials said during this pregnancy, she was closely monitored through physical exams and blood tests. Dr. Sue Tygielski is the zoo's director of zoological operations. She said the elephant's birth went smoothly and that there were no complications. The new baby expands the zoo's elephant herd to six. That includes the baby's parents, a sister, a brother and an adult female.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Semba has given birth before.",
+          "4": "She said the elephant's birth went smoothly and that there were no complications."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Three years ago, a couple was enjoying a meal at a beach restaurant. The restaurant was built on a wooden structure above the sea-water. During the meal, the man's wedding ring slipped off his finger. It fell through the wooden floorboards, apparently lost forever. Recently, the restaurant manager Ryan Krivoy decided to replace the wooden deck and he found an old gold coin, some \\$100 bills and a silver wedding ring while replacing the deck. The restaurant waitress Sasha Formica posted a picture of the ring on Facebook. The post was shared about 5,000 times. Three days later, the happy wife called to claim the ring. She even texted pictures of her and her husband eating there in 2017 as proof. The restaurant mailed the ring back to the happy couple. Meanwhile, Krivoy discovered that the gold coin was very rare. It was from 1855 and worth as much as \\$2,000.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "The restaurant was built on a wooden structure above the sea-water.",
+          "6": "Recently, the restaurant manager Ryan Krivoy decided to replace the wooden deck and he found an old gold coin, some \\$100 bills and a silver wedding ring while replacing the deck.",
+          "7": "The restaurant waitress Sasha Formica posted a picture of the ring on Facebook."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: I can't believe that duck hunting is still legal in so many parts of the world. The scientific evidence from countries like Australia, Canada and the USA clearly indicates a decline in the birds' numbers. M: But can anyone be sure if the decline is really caused by the hunting or by climate change? W: It's caused by both in fact. We see more droughts in countries like Australia. Ducks are birds that feed and breed in areas where there is a lot of water, but their habitats have been shrinking in recent decades because of the droughts. M: And I guess with fewer places to inhabit, they concentrate in greater numbers in few areas, which surely makes them easier targets for the hunters. W: It does. My grandfather was a duck hunter. He told me hunting ducks and geese began in the 19th century. They were easily found and plentifully available food source in farming areas, especially for poor immigrants. M: What do they use for hunting during that period? W: They use new types of guns, and birds could easily be shot down in flight. And in such great numbers, their commercial hunting of ducks and geese became an industry. Yet, there's no commercial farming of these birds nowadays. Their meat is hardly eaten in Western countries. M: No, duck hunting seemingly exists as the continuation of a tradition. W: Well, ducks have never been popular with farmers like my grandfather anyway because they sometimes destroy crops. In fact, farmers used to poison them in large numbers. M: That somehow doesn't surprise me. Nobody places much value on the lives of these poor birds or on their meat.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "W: I can't believe that duck hunting is still legal in so many parts of the world.",
+          "9": "We see more droughts in countries like Australia.",
+          "10": "Yet, there's no commercial farming of these birds nowadays.",
+          "11": "W: Well, ducks have never been popular with farmers like my grandfather anyway because they sometimes destroy crops."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: Okay, Miss Bright. I've finished calculating. I estimate you have between 210 and 240 square meters of walls and ceiling. W: So, how much would the paint job cost? M: That would depend on the quality of paint you choose. We carry two brands. One costs 60 cents every square meter, and the other 90 cents. The second is guaranteed to look great for about 10 years, whereas the cheaper one will start to dull after around six or seven years. W: In that case, we would prefer the more expensive option. M: All right, then. So including labor costs, taxes, and everything, this job would come to \\$3,000. W: Um, to be perfectly honest, that's more than I expected. M: Please bear in mind that the price includes moving all the furniture, and the whole task would take two days. W: Really? Why? M: Well, we can't paint the walls without clearing all the furniture first. So every time we paint a room, we first have to move the furniture to another room. So that takes more time. Plus, it requires two people, which works out more expensive. W: I see. But does that mean I could not live here in my own house during those two days? M: That is correct. W: Oh well, that changes everything, I'm afraid. I would have to stay with a friend or check into a hotel. I hadn't considered any of that. I'm starting to realize that painting my house is far more troublesome than I had anticipated. M: This is usually the case. Most of our clients go through the same realization. W: I see. M: You have my number. Please feel free to call me for any further questions. W: Thank you. 12. What is the woman planning to do? What is the woman's chief concern? What does the woman have to do while the paint job is being done? What has the woman come to realize at the end of the conversation?",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: So, how much would the paint job cost?",
+          "13": "W: Um, to be perfectly honest, that's more than I expected.",
+          "14": "I would have to stay with a friend or check into a hotel.",
+          "15": "I'm starting to realize that painting my house is far more troublesome than I had anticipated."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Homework is an important part of schooling, but the purposes of giving children homework will change as they grow older. At the primary level, the main aim is to cultivate good habits, like learning to plan and exercising self-discipline. During the secondary school years, extending what is learned at school is positively related to academic achievement, so the content of homework becomes more important. So how can you help your child do their best? Creating an ideal working environment will make it easier for them to get down to their assignments quickly. Make sure it's free of distractions, and—for primary school children at least—somewhere near you, so you can answer questions and offer encouragement. You probably have to help younger children plan their session, but it's important that by the end of primary school it's second nature. Get them to tell you everything they have to do. Then encourage them to establish an order in which they do work. When there are several different assignments, make sure they begin with one they enjoy, so it seems easy to get started. It's best to take on the most difficult task second—once they're settled, but before they get tired. If older children have more than an hour of homework, encourage them to schedule a short break to stretch. If you encourage them to tell you what they've learned, they'll absorb the information more deeply and remember it more readily.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "At the primary level, the main aim is to cultivate good habits, like learning to plan and exercising self-discipline.",
+          "17": "Creating an ideal working environment will make it easier for them to get down to their assignments quickly.",
+          "18": "When there are several different assignments, make sure they begin with one they enjoy, so it seems easy to get started."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Workers at Mexican oil company will receive a healthy incentive of almost \\$300 a year if they meet certain body weight standards. To qualify for the bonus, they must maintain a healthy weight. For those who are overweight or obese, they could receive the bonus if they reduce their weight by 10% during the year. Some applaud the policy as fair, because it rewards both the individuals who maintain a healthy weight and those who are working towards achieving it. But critics say the policy contradicts recommendations by many health experts, who warn that a person's weight is influenced by genetic and environmental factors. That means weight can be hard for individuals to control, which makes the bonus unfair. Some experts say the policy is inconsistent with the science of what we know about body weight regulation. These experts argue that focusing on wage is the wrong approach. A more productive method of encouraging health among employees is to promote healthy behaviors. For example, companies can give workers gym memberships, or encourage participation in lectures on healthy eating and living. They can also reduce sweets and provide healthier snacks in the office and healthier meals at the company canteen. Or they can give employees more time during their lunch break to exercise. These are much better and much more productive ways for companies to move forward on their employees' wellbeing.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Workers at Mexican oil company will receive a healthy incentive of almost \\$300 a year if they meet certain body weight standards.",
+          "20": "But critics say the policy contradicts recommendations by many health experts, who warn that a person's weight is influenced by genetic and environmental factors.",
+          "21": "A more productive method of encouraging health among employees is to promote healthy behaviors."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Campaigners have warned that the British government is not doing enough to prevent left-handed pupils from falling behind their peers. They claim that thousands of children are still being “penalized” for being left-handed. This is due to a lack of action from ministers, who’ve failed to take any meaningful action for years. It is feared that a failure to address early-year challenges, such as poor handwriting, leads to much more serious problems down the line—with these pupils facing reduced career prospects. Studies in recent years show that left-handed children are more likely to suffer with learning difficulties and their scores are lower on IQ tests. Campaigners feel it's strange that children in British schools are penalized because they happen to be left-handed. They don't understand why successive governments have failed to act on this. They want the department of education to record which children are left-handed and what their educational attainments are, since they make up some $10\\%$ of the population. In early-year education, left-handed children are struggling and making a mess of their handwriting. Educators don't know how to deal with this. In many cases, there is no active help and a lack of teacher training. Campaigners point out that a high percentage of the prison population is left-handed. They say that these prison numbers are unusually high and ask why it is the case. 22. Why are some people criticizing the British government? What do studies in recent years show about left-handed children? What do the campaigners demand the department of education do? What do the campaigners want to know about left-handed prisoners?",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Campaigners have warned that the British government is not doing enough to prevent left-handed pupils from falling behind their peers.",
+          "23": "Studies in recent years show that left-handed children are more likely to suffer with learning difficulties and their scores are lower on IQ tests.",
+          "24": "They want the department of education to record which children are left-handed and what their educational attainments are, since they make up some $10\\%$ of the population.",
+          "25": "Campaigners point out that a high percentage of the prison population is left-handed."
+        }
+      }
+    ]
   },
   {
     "id": 2021122,
@@ -3127,7 +4282,123 @@ const listeningData = [
       "24": "B",
       "25": "D"
     },
-    "source": "CET-4 2022.06 第1套"
+    "source": "CET-4 2022.06 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "A new study finds that beverages containing added sugar might be harmful. In the study, researchers analyzed information from over 80,000 women and 37,000 men. Participants worked in the health profession. They were followed for approximately three decades. They completed surveys about their diet every four years. They also answered questions about sleep and exercise and health every two years. The more beverages containing added sugar that people drank, the greater their risk of death was during the study period. These beverages included soda, energy drinks and sports drinks. Beverages like pure fruit juice which are sweet but do not contain added sugar were not part of the study. The findings held even after the researchers considered other factors that could affect people's health. These factors included lack of exercise and not eating enough vegetables. They also included consuming too much meat. The scientists say that their results support limiting beverages with added sugar. They argue we should replace them with other drinks, with water being the best choice. However, the researchers admit this is simply their recommendation. The study found only an association: It did not prove that drinks with added sugar cause early death.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "They were followed for approximately three decades.",
+          "2": "The scientists say that their results support limiting beverages with added sugar."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "German police appealed Friday for information about the possible owners of two 17th-century oil paintings. Police said a 64-year-old man found the paintings in a garbage pile at a highway rest stop last month. He later handed them in to the Cologne police. An initial assessment by an art expert concluded the two framed paintings were originals, police said. One is a landscape painted by the Italian artist Pietro Bellotti dating to 1665. The other is a painting of a boy by the 17th-century Dutch artist Samuel van Hoogstraten, date unknown. Their combined worth is estimated to be around one million euros. Authorities have not yet confirmed what will happen if the rightful owner is not found. Nevertheless, it is speculated that they could either be handed over to the National Art Museum of Cologne or sold to the public by the local government.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "German police appealed Friday for information about the possible owners of two 17th-century oil paintings.",
+          "4": "An initial assessment by an art expert concluded the two framed paintings were originals, police said."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother who later died of a heart attack. The young girl braved the threat of bears, wolves and temperatures far below freezing. She made the journey through a remote region in Siberia after waking up to find her grandmother motionless. Named locally as Karla, she lives alone with her elderly grandmother and her blind grandfather. As a result, the girl's mother is facing a criminal case. She stands accused of leaving a minor in danger in the care of the elderly. She also faces investigation from childcare services, who will also be asking why Karla was left alone with her vulnerable relatives. The journey took place in February when temperatures average negative 26 degrees Celsius. Russian reports on social media suggest the forest may have been as cold as negative 34 degrees Celsius. The journey was only recently confirmed by authorities. But though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects. Last year, a three-year-old boy survived alone for three days in a remote forest in the same region.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "A four-year-old girl has walked eight kilometers through a snowy forest to seek help for her sick grandmother who later died of a heart attack.",
+          "6": "As a result, the girl's mother is facing a criminal case.",
+          "7": "But though she was suffering from the effects of extreme cold, the child reportedly suffered no life-threatening effects."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: I've made a new friend recently. Her name is Susan and she's from South Africa. M: How did you meet her? W: We met over WeChat. She has very cool photos on her social media. The photos of her hometown look amazing. M: What's her hometown called? W: It's called Cape Town. It's in the southwest of South Africa. She says it's very green and windy. The city was built by European settlers. And there's a big mountain that overlooks the city. The mountain is called Table Mountain because it's flat at the top. M: That sounds interesting. What are the people there like? W: Well, Susan says South Africa is very mixed. There are black people and white people and Indian people. Susan is white. She says her ancestors were from Britain. Many languages are spoken in South Africa, but she only speaks English. M: Didn't South Africa host the Football World Cup a few years ago? They must play football a lot then, right? W: I think they play football, but it's not as popular as rugby. M: Rugby? What's rugby? W: Rugby is a sport with two teams and the players carry the ball in their arms and throw it at each other. The ball is not round and the players push each other. I don't really understand the rules. I think it's very complicated. M: That sounds like a very strange sport indeed. Is it only South Africa that plays it? W: No, it's also popular in Britain and in other former British colonies like Australia and New Zealand.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "M: What's her hometown called?",
+          "9": "The mountain is called Table Mountain because it's flat at the top.",
+          "10": "There are black people and white people and Indian people. Susan is white.",
+          "11": "W: I think they play football, but it's not as popular as rugby."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: Hi, Jennifer. I'm really struggling with this semester's workload. Do you have any advice? W: Have you considered making a study guide? It's a tool you can make yourself to take the stress out of studying. I've been using one since the start of last semester, and it has really helped relieve a lot of study pressure. M: Sounds like just what I need. My main problem is that my study folder is full of notes and worksheets, and is badly disorganized. I don't know where to start. W: Okay. Well, the main thing is to have everything in the right place. Whatever you're reviewing, it's important that it's arranged for your particular needs of that subject, and in the most user-friendly way you can. What kind of learner are you? M: Um, I'm not sure. W: Well, visual learners prefer using images, pictures, colors, and maps to organize information. Logical learners have a linear mind and would rather use logic, reasoning and systems. I'm an emotional learner, which means I need to connect to information emotionally to understand it. M: Oh! I'm very much dependent on vision as a way of taking in information. W: Well, I suggest reorganizing your notes using color-coded sections in your study guides, or using idea mapping to lay out the information and make it more quickly accessible. M: So you think I should arrange my notes using color and pictures in place of text. W: Yes, you'll probably start to grasp information a lot quicker that way. As an emotional learner, I organize my notes into a story that I can connect to and recite to myself. M: That's amazing. I didn't know there were so many different ways to learn.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: Have you considered making a study guide?",
+          "13": "My main problem is that my study folder is full of notes and worksheets, and is badly disorganized.",
+          "14": "I'm an emotional learner, which means I need to connect to information emotionally to understand it.",
+          "15": "W: Well, I suggest reorganizing your notes using color-coded sections in your study guides, or using idea mapping to lay out the information and make it more quickly accessible."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself. For example, if you want people to treat you with respect, you should treat them with respect. Different people tend to be exposed to different forms of the golden rule, based on factors such as the religion in their society. However, all forms of the golden rule revolve around the same concept. Namely, they help you treat others better, by using the way you yourself would want to be treated as a guide of how to behave. A notable criticism of the golden rule is that its application can lead to undesirable outcomes, when it conflicts with laws and ethical principles. For example, if someone breaks the law, the golden rule would suggest that we should let them go, because we would not want to be punished ourselves. However, this issue with the golden rule can be dealt with in a general manner, by viewing this principle as one of several principles that we use to guide our behavior as individuals and as a society. Specifically, in the example described above, most individuals and societies choose to place laws and ethical principles above the golden rule. This means that they strive to implement the golden rule whenever possible, as long as it doesn't clash with a more important concept.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "The golden rule is a moral principle which states that you should treat others the way you want to be treated yourself.",
+          "17": "A notable criticism of the golden rule is that its application can lead to undesirable outcomes, when it conflicts with laws and ethical principles.",
+          "18": "Specifically, in the example described above, most individuals and societies choose to place laws and ethical principles above the golden rule."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Today, many large corporations stress the importance of diversity on their websites, but current statistics show that the typical manager in America still tends to be white and male. Obviously, the desire to bring about diversity has not translated into corporate reality. Why useless? A team of researchers from the University of Basel published their new study about people's attitudes towards diversity at work. They found that people have a wide range of opinions concerning diversity. On the one hand, many see value in diversity, which can contribute a variety of perspectives, encourage new ideas, and generate innovative solutions. On the other hand, they assume that it might be difficult to work with someone who has completely different views, speaks a different language, or has a different style of work. The actual value they attribute to diversity depends on the decision-making perspective. Doubts about the practicability of diversity have a greater weight if a person is directly affected. In other words, when a person's own work group is involved, they tend to prefer team members who are similar to themselves. But when people make decisions for others, they typically put together a more diverse team. These findings could help organizations become more diverse. Companies need to pay attention to who makes hiring and team decisions. These decisions should not only be made by those directly affected. People who are not directly involved in the group's daily work should also take part.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Today, many large corporations stress the importance of diversity on their websites, but current statistics show that the typical manager in America still tends to be white and male.",
+          "20": "A team of researchers from the University of Basel published their new study about people's attitudes towards diversity at work.",
+          "21": "In other words, when a person's own work group is involved, they tend to prefer team members who are similar to themselves."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Communication can essentially be divided into two categories: the written and the spoken. How the balance is struck between these two forms of communication—the point at which one needs to be exchanged for another—really depends on individual cultures. Understanding when it's appropriate to exchange one form for another can be a major key to success in international business. Many cultures place a much greater value on the spoken word than the American working culture does. In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding. A person's word is linked to their honor, so verbal agreements are seen as important, whereas written contracts are taken as memos of understanding. Western working culture tends to place a high value on the written word, and this reaches its highest level of intensity when it comes to contracts. In the US, France and Germany, written contracts tend to be seen as something that must be strictly carried out. By contrast, other cultures may not see written contracts as quite so binding. It can prove a challenge to Western businesses if your business partner wants to renegotiate terms that you thought were already agreed on. For example, a Japanese firm may have signed a contract, but they may not feel bound by every detail of it—particularly if circumstances later change. Such differences in value that different working cultures place on the written word tend to cause many problems when it comes to business relationships.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "How the balance is struck between these two forms of communication—the point at which one needs to be exchanged for another—really depends on individual cultures.",
+          "23": "In parts of the Middle East, you'll find spoken word agreements are seen as seriously binding.",
+          "24": "Western working culture tends to place a high value on the written word, and this reaches its highest level of intensity when it comes to contracts.",
+          "25": "By contrast, other cultures may not see written contracts as quite so binding."
+        }
+      }
+    ]
   },
   {
     "id": 2022121,
@@ -3236,7 +4507,123 @@ const listeningData = [
       "24": "B",
       "25": "C"
     },
-    "source": "CET-4 2022.12 第1套"
+    "source": "CET-4 2022.12 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "Operations at one of Australia's largest gold mines had to be temporarily suspended on Friday after a partial wall collapse at one of the mine's dams. The wall collapse at the Cadia mine came just a few days after two earthquakes hit the area. The damage to the dam wall was noticed in the late afternoon on Friday when workers found a section of the northern dam wall had collapsed into the southern dam. The dams contain waste products of mining and can contain materials which are harmful to the environment and human health. The dams are generally constructed using earth-fill and are gradually raised over time. The company was unable to confirm whether the recent earthquakes had contributed to the dam's wall collapse, but said it was conducting a thorough investigation. A company spokesperson said the operations at the site had been halted while the investigation is ongoing and that the break had posed no safety threat to workers.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Operations at one of Australia's largest gold mines had to be temporarily suspended on Friday after a partial wall collapse at one of the mine's dams.",
+          "2": "A company spokesperson said the operations at the site had been halted while the investigation is ongoing and that the break had posed no safety threat to workers."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Two boys and four girls were born on Monday to the surprise of a young couple and doctors who had expected five babies. This was the first record of six babies being born at the same time in that region. The doctors prepared from early in the morning to help deliver five tiny citizens. They were in the operating room with five teams of doctors, one for each baby. The first five babies were delivered successfully, and all baby beds were occupied. And then all of a sudden, it turned out there was another waiting to come out. The doctor said the babies were in healthy condition, but could not go home immediately. They needed to stay in the hospital for two to three months for medical supervision. The mother who is in stable condition could return home a day later if all physical tests came back normal. The babies' mother commented that they had already prepared room for five babies at home, so they will have to rearrange things for their happy surprise. The new parents have yet to name the sixth baby but are considering either Lily or Rose.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "The doctors prepared from early in the morning to help deliver five tiny citizens.",
+          "4": "The doctor said the babies were in healthy condition, but could not go home immediately."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "A Spanish island called Palmador has been bought by a family from Europe for 18 million euros. The island is often described as heaven on earth by holidaymakers. For decades tourists have been flocking to Palmador, which is located off the southeast coast of Spain. They come to enjoy its unspoiled beaches and crystal clear waters. Its natural beauty is protected as it lies inside a natural park. Although Palmador is one of the most famous private islands in the world, its seafront is public land and is a favorite destination for famous people. When the island was put up for sale, it was offered to the local government but proved too expensive for the local authorities. It is unclear whether the new owners have the power to ban tourists from the island. But with their newfound luxury comes the responsibility for its protection and maintenance. The island is less than two miles long and half a mile wide. It is said to have a remarkable location that few other private islands of this size can match, according to estate agents. Palmador is the perfect place to retreat to, somewhere to get away from the city noise and relax in beautiful surroundings with zero stress.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "A Spanish island called Palmador has been bought by a family from Europe for 18 million euros.",
+          "6": "For decades tourists have been flocking to Palmador, which is located off the southeast coast of Spain.",
+          "7": "It is said to have a remarkable location that few other private islands of this size can match, according to estate agents."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "M: Hi, Christie's Gym Center. How can I help you? W: Hi, I'm calling to ask about the newly scheduled gym classes. I'm just wondering if I can get a discount on them. M: Are you already a member? W: Yes, I signed up two months ago, but I haven't been to any of the group classes yet. M: Can I take your name please? W: Yes. My name is Carol Friedman. M: Carol Friedman. That's right. And you signed up two months ago. Currently we are offering existing members discounts off two of our brand new classes, hot yoga, and advanced spinning, but the discount doesn't apply to any of our regular classes I'm afraid. W: I'm only interested in the new classes. So how much of a discount is there on these two new classes? M: The same discount of 20% is being offered to everyone at the door on a “first come, first served” basis for the first month. It’s a shame you missed out on the general discount. W: I see. M: But you can get 25% off if you sign up in advance. Which of the two classes are you thinking about? W: Well, I guess I am only really interested in hot yoga. Can you sign me up for the 10-week course on Thursday evenings? M: Sure. Would you prefer to pay in advance? W: No, I don't like giving my card details over the phone anyway. M: Okay, then. As you are already a member, the fee of the class will just be added to your monthly bill. W: That's perfect. Thanks for your help. M: See you Thursday.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "M: Are you already a member?",
+          "9": "Currently we are offering existing members discounts off two of our brand new classes, hot yoga, and advanced spinning, but the discount doesn't apply to any of our regular classes I'm afraid.",
+          "10": "M: The same discount of 20% is being offered to everyone at the door on a “first come, first served” basis for the first month.",
+          "11": "Would you prefer to pay in advance?"
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: Well, I think that was quite a successful trip in the end. Don't you think, Jenny? W: Absolutely. There are lots of great potential markets here in China. So I'm sure that the head office in London will be pleased once we get back and present our research. M: Okay. We've got a bit of spare time now. Can we discuss the return trip to the head office? W: Sure. I've checked the availability of flights from Beijing to London on the 22nd and you have a choice. There's a flight arriving the following morning, with a two-hour stopover in Dubai, or a flight arriving at 11:30 in the evening, with a five-hour stopover in Amsterdam. M: Right. Well, that's obvious then, isn't it? W: Okay, so that's Dubai. I've booked a room in a hotel about a mile from the office. The nearest metro station is Earl's Court. M: Great. Can you find a map that shows where the hotel is and send it to me online? I've never been to the head office, you know. I want to see if I can get one of those rental bicycles and ride to the office just for fun. For the presentation, I'll bring my own laptop and hook it up to their projector. Do you remember the capacity of their meeting room? W: No, but I'll check. M: Just one more thing. I'll pay everything with my own card, right? And I'll submit my claims form afterwards. W: No problem. Just remember to keep all your receipts. You remember the trouble you had last time. M: Oh, don't remind me.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "There are lots of great potential markets here in China.",
+          "13": "There's a flight arriving the following morning, with a two-hour stopover in Dubai, or a flight arriving at 11:30 in the evening, with a five-hour stopover in Amsterdam.",
+          "14": "Can you find a map that shows where the hotel is and send it to me online?",
+          "15": "Just remember to keep all your receipts."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "A new study has demonstrated the importance of women's rights. The researchers behind the study state that many parts of the world have made good economic progress, but women's rights are often overlooked. Thus, they wanted to determine if there was a link between protection of women's rights and public health. The researchers analyzed databases which held information from 162 countries for the period 2004 to 2010. Countries were classified according to the respect they gave to women's economic and social rights. There were three categories. They were high, moderate, and poor. Analysis of the data showed that countries with strong women's rights had better health than those where women's rights were not as respected. The health indicators studied included disease prevention, reproductive health, death rates, and life expectancy. Furthermore, in countries where women's rights were most respected, but where access to hospitals and doctors was below average, health outcomes were still better than in countries rated as moderate or poor. This confirms that even with a lack of resources, if a country has strong women's rights, the health outcomes are better. Thus, the researchers argued that gender equality is not just a women's rights issue. It is also a development issue. This is because better health aids economic development. They note that the value of women's rights has often been questioned from an economic standpoint. Some have argued that ensuring those rights would limit progress, but this study indicates the opposite.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Thus, they wanted to determine if there was a link between protection of women's rights and public health.",
+          "17": "This confirms that even with a lack of resources, if a country has strong women's rights, the health outcomes are better.",
+          "18": "They note that the value of women's rights has often been questioned from an economic standpoint."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Sunshine and high temperatures can mean picnics and parks and trips to beaches, but they can make your body react in some strange ways. First, sunshine can actually affect your breath. You may think that summer is the perfect time to go on a date or chat with an attractive boy or girl. But excessive heat can cause you to lose water, which has been proven to have a pretty unattractive side effect—bad breath. When you are lacking water, your mouth becomes dry. Bacteria accumulate because there isn't enough water in your mouth to wash it away. Sunshine can stop you from sweating, too. The body's normal temperature is 36 to 37 degrees centigrade. But if it heats up to 40 to 41 degrees, you may find yourself getting heatstroke. At that point, your heat regulatory system can essentially quit, which stops you from sweating as your body tries to keep water around your vital organs. However, the sun can have a positive influence on your body by raising your energy levels. You might feel like the sun is giving you extra energy for your day, which is actually happening. And vitamin D from sunshine can help your body to absorb certain minerals, which are linked to building stronger bones. Therefore, I suggest you spend more time in the park with your friends, but make sure you apply lots of skin protection and fill up those water bottles, too.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Sunshine and high temperatures can mean picnics and parks and trips to beaches, but they can make your body react in some strange ways.",
+          "20": "But excessive heat can cause you to lose water, which has been proven to have a pretty unattractive side effect—bad breath.",
+          "21": "However, the sun can have a positive influence on your body by raising your energy levels."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Left-handed people can find it inconvenient to do certain things, writing in a notebook for example, but there are a number of advantages of being left-handed. Research found that they were overrepresented among fighters in combat sports. Left-handed fighters also had higher chances to win. This confirms the fighter theory. Left-handers may also be better at remembering events. The explanation is that the two brain spheres of left-handers are more strongly connected. Being left-handed might be a factor in mathematical ability. An Italian study found that for simple arithmetic there was little difference between right- and left-handed performance, but for more difficult problem-solving, left-handers won out. No one understands the reason for this. Left-handed people may think differently. In one study, researchers showed the participants columns of abstract illustrations and asked them which ones they would prefer. Left-handed people were more likely to prefer the images on the left. Right-handed people preferred the ones on the right. Both groups disliked stuff on their opposite side. Left-handers are also overrepresented in professional, interactive sports. Researchers have looked at the influence of being left-handed on performance and interactive sports. Those that require the fastest reaction give left-handers the biggest advantage. So if you have a left-handed child, you should encourage them to play table tennis, baseball and tennis. Being left-handed maximizes their chances of success in these sports.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Research found that they were overrepresented among fighters in combat sports.",
+          "23": "Left-handers may also be better at remembering events.",
+          "24": "An Italian study found that for simple arithmetic there was little difference between right- and left-handed performance, but for more difficult problem-solving, left-handers won out.",
+          "25": "Those that require the fastest reaction give left-handers the biggest advantage."
+        }
+      }
+    ]
   },
   {
     "id": 2022122,
@@ -3345,7 +4732,123 @@ const listeningData = [
       "24": "A",
       "25": "B"
     },
-    "source": "CET-4 2022.12 第2套"
+    "source": "CET-4 2022.12 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "The World Pipe Band Championships will take place in Glasgow on Saturday. Over 120 of the world's best pipe bands will compete at the championships. Over 4,000 pipers and drummers are expected to descend on the city for the annual event. It will take place at the St. James Playing Fields in Glasgow on Saturday, 18 May from 10:00 am until 7:00 pm. The event is free. Also, a free shuttle bus will run between the event car parks and the competition site. Shuttle buses will run every 15 minutes from 8:00 am until 8:00 pm. Glasgow City Council says it is estimated to bring £ 300,000 to the local economy. The first World Pipe Band Championships were held in Edinburgh in 1947. The event first took place in Glasgow in 1948. It has been held regularly in Glasgow since 1986.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "The World Pipe Band Championships will take place in Glasgow on Saturday.",
+          "2": "Glasgow City Council says it is estimated to bring £ 300,000 to the local economy."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Summer doesn't begin for two more days, but scientists are already sounding the alarm about dangerous ice melts going on right now in Greenland. The vast island usually locks away enough fresh water in its ice sheet, which if melted can raise global sea levels by six meters. And research shows that in recent years its ice has melted faster than ever before. This month, as temperatures in northwestern Greenland approach all-time highs, researchers are encountering unusual, surprising levels of melting ice in the region. The most significant concern here is how early this is all happening. Greenland experiences annual ice melt and growth cycles. But this year, the melting season began in early May. That's a month earlier than normal and something that's happened only once before in the historical record in 2016. That means that not only is the ice melting very fast, it has more time to melt this summer than it would in a normal climate system. Longer melt seasons like this one seem to lead to much greater contributions to sea-level rise than in previous decades.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Summer doesn't begin for two more days, but scientists are already sounding the alarm about dangerous ice melts going on right now in Greenland.",
+          "4": "But this year, the melting season began in early May."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "Bundles containing thousands of pounds in cash keep turning up on the streets of Blackhall Colliery in northern England, according to police. Residents of the village have been coming across bundles of £20 notes—usually worth £2,000—in the former mining village in County Durham. The latest discovery was on Monday, meaning four of these cash bundles have been handed in this year and 13 since 2014. The bundles are usually left in plain sight and have been scattered across the small coastal village. The owner has two weeks to collect the cash, which is then returned to the finder if not claimed, according to Peterlee Police. A Durham Police spokesperson said the money has been returned to the lucky finders in all cases except yesterday. Policeman John Forster said in a statement: \"The circumstances remain a mystery so we would welcome any information that will help us get to the bottom of these random incidents.\" He told The Northern Echo: “ It isn’t an affluent part of the world, so for them to find cash of that amount and instantly think about taking it to the police stations shows the community spirit there is.”",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Bundles containing thousands of pounds in cash keep turning up on the streets of Blackhall Colliery in northern England, according to police.",
+          "6": "The owner has two weeks to collect the cash, which is then returned to the finder if not claimed, according to Peterlee Police.",
+          "7": "Policeman John Forster said in a statement: \"The circumstances remain a mystery so we would welcome any information that will help us get to the bottom of these random incidents.\" He told The Northern Echo: “ It isn’t an affluent part of the world, so for them to find cash of that amount and instantly think about taking it to the police stations shows the community spirit there is.”"
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: It's your birthday next week. What have you got planned? M: I'm not sure. I often feel strange on my birthday. It's like my brain decides to have a crisis. W: It's not entirely unusual to feel anxious or sad around your birthday. Birthdays can tap into a lot of things people worry about, including their achievements in life in the past decade, or their accomplishments of the past year. Many begin to search for the meaning of their existence, leading to behaviors such as ending or starting a relationship, or plans, like starting a vigorous diet or fitness program. M: I have wonderful friends and I love celebrating their birthdays. But I don't like being the center of attention, receiving gifts and having a fuss made. It seems to trigger a type of social anxiety. I think social media too can intensify things as birthdays now play out more publicly. Birthday reminders can be helpful, but I kind of worry I won't be able to drum up my own day and show it to look as exciting as it is supposed to be. W: Well, to deal with the birthday blues, you should not isolate yourself. It's best to gradually face your birthday with people you trust. That would help you learn self-acceptance, or that it's okay to be the focus. M: Perhaps. Or I could perceive my birthday as an opportunity to do something for others like asking people to make a donation instead of buying a gift. W: Exactly. Or even simply see your birthday as an opportunity to bring people together for them to have fun.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "I often feel strange on my birthday.",
+          "9": "Many begin to search for the meaning of their existence, leading to behaviors such as ending or starting a relationship, or plans, like starting a vigorous diet or fitness program.",
+          "10": "M: I have wonderful friends and I love celebrating their birthdays.",
+          "11": "Or even simply see your birthday as an opportunity to bring people together for them to have fun."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "W: The metro was absolutely terrible this morning. M: Oh, was there a delay? W: No, but the train was so packed that I could barely move, and it was difficult to breathe too. At every station, more people squeezed in and I got pushed further and further inside. When I got to my station, I could hardly get out. Once I did get out, I was totally exhausted. M: That sounds like a nightmare. Why didn't you take the bus? W: The bus takes twice as long and it's just as crowded. M: Well, what's the alternative? Haven't you got a car? W: I've got a driver's license, but that's all. I'm saving up to buy something reasonably small and cute, but it's still a bit expensive for me, and it'll take a while before I have enough money. M: Have you thought about getting an electric motorbike? W: I consider that for maybe a minute. But honestly, I've just seen too many horrible accidents involving those dangerous monsters. M: What about those popular shared bikes? You could register to use one. W: Yeah, that's a possibility. There are always several of those bikes out in front of our apartment complex. M: Or you could just walk to work. W: Well, it's five kilometers from home to the office. But you've given me a thought. I could take a change of clothes and jog to work. But at this time of year, the air pollution is a real problem. M: Oh, yeah. I didn't think of that. You take a taxi if you really have to. W: Well, that's an expensive way to get to work. M: Not if you use a ride sharing app. W: Good idea. I'll download one immediately. Thank you.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: No, but the train was so packed that I could barely move, and it was difficult to breathe too.",
+          "13": "Haven't you got a car?",
+          "14": "M: Have you thought about getting an electric motorbike?",
+          "15": "M: Not if you use a ride sharing app."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Steve Miller began his career in IT back in the late 1980s. Being a deaf person in tech required a huge amount of effort in organization. Because there was no email or text message service, everything had to be done face to face, or by telephone. Communicating in meetings was very difficult. He needed a sign language interpreter for every meeting, but it was a huge effort to coordinate. These days, although challenges still remain, it's a good time to be a deaf person in tech, says Miller. Big advances in speech recognition technology have enabled communication tools to turn live speech into text in real time on your smartphone or laptop, and sign language into text as well. New Tech coupled with improvements in hearing aid technology and medical advances means that Miller is able to focus far more on his work. He has benefited to a great extent from a tiny hearing device in his ear. It gives him a degree of hearing, and he can use a variety of communication methods depending on the situation. He can employ lip-reading and have meetings via video instead of on the phone. These things have made a huge difference. He no longer has to worry about whether or not he can understand. He can just concentrate on how interesting the meeting might be and what he needs to get out of it in order to progress.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Steve Miller began his career in IT back in the late 1980s.",
+          "17": "Big advances in speech recognition technology have enabled communication tools to turn live speech into text in real time on your smartphone or laptop, and sign language into text as well.",
+          "18": "He can employ lip-reading and have meetings via video instead of on the phone."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Colour is now spreading through our homes, up staircases, across wood frames and ceilings, filling in neutral spaces. According to one interior designer, when people return home, they want to see colours that cheer them up and give them a hug. Pure white walls simply don't do that. They don't look after you. Another interior designer commented that certain combinations can key into something on a deeper level, transporting you to a different moment in time. That's the power of colour. If you are thinking to try colour on some of your neutral walls, the advice is refreshingly simple: Choose a colour you actually like. Don't go for a colour because it's in fashion, or you've seen it in a magazine. If you're weary of full colour, test your tolerance with smaller spaces, such as the inside of a cupboard or a bright window frame. If it gives you joy every time you open the cupboard, you can start to take it further. One can also paint the wooden frameworks the same colour as the walls, helping the rooms look bigger. In the kitchen, painting the overhead cupboards and the walls in the same colour can make it feel more spacious. While painting the kitchen counters, a bold colour can make everything feel more open and lighter. Additionally, a painted ceiling is a magical thing without being too obvious and can affect how the space feels as well.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "According to one interior designer, when people return home, they want to see colours that cheer them up and give them a hug.",
+          "20": "Don't go for a colour because it's in fashion, or you've seen it in a magazine.",
+          "21": "One can also paint the wooden frameworks the same colour as the walls, helping the rooms look bigger."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Parents often hear that reading to their children is critical for supporting development, and the message is getting through to them. In fact, in the United States, a little over half of children between the ages of three and five were read to every day in 2007, and $83\\%$ of children in that age group in the same country were read to three or more times per week in 2012. This is good news, because reading to young children helps their language and brain development. In fact, recent research has found that both the quality and quantity of shared book reading in infancy predicted later childhood vocabulary and reading skills. In other words, the more time parents spend reading, the greater the developmental benefits in their four-year-old children. This is an important finding. But does it matter what books parents read? A new study has investigated this question. It followed infants across the second six months of life and found that when parents showed babies books that had faces or objects with specific labels, they learned more. This is in contrast to books that did not name images, or books that had the same label under each image. Books that named different characters also promoted greater learning. So what does this mean for parents? Not all books are created equal, so parents need to choose the books they share with their children with great care.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "Parents often hear that reading to their children is critical for supporting development, and the message is getting through to them.",
+          "23": "In fact, recent research has found that both the quality and quantity of shared book reading in infancy predicted later childhood vocabulary and reading skills.",
+          "24": "It followed infants across the second six months of life and found that when parents showed babies books that had faces or objects with specific labels, they learned more.",
+          "25": "Not all books are created equal, so parents need to choose the books they share with their children with great care."
+        }
+      }
+    ]
   },
   {
     "id": 2023031,
@@ -3454,7 +4957,123 @@ const listeningData = [
       "24": "D",
       "25": "C"
     },
-    "source": "CET-4 2023.03 第1套"
+    "source": "CET-4 2023.03 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "African leaders plan to turn the continent into a continent without borders. They will introduce a single passport policy, allowing free movement between countries. The idea from the African Union has been modelled on the EU Schengen free movement deal. Europe has abolished many internal borders. This enables visa-free movement across the continent. Currently, 13 African countries have visa-free deals in place with each other. These allow citizens to visit another country without a visa. Some countries offer visas on arrival. In contrast, Americans are able to travel to 20 of the continent's countries without a visa, or secure a visa on arrival. The African Union, which represents 54 states, wants to abolish the requirement of a visa for Africans visiting other African countries. It also wants to establish a free-trade deal across the continent in the near future, as trade within the African continent costs more than any other region.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "African leaders plan to turn the continent into a continent without borders.",
+          "2": "It also wants to establish a free-trade deal across the continent in the near future, as trade within the African continent costs more than any other region."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Researchers in Iceland found a new way of tackling climate change by pumping carbon dioxide underground and turning it into stone. Other carbon capture and storage methods store carbon dioxide as a gas, but problems include a high cost and concern about leaks. This new method of burying carbon dioxide and turning it into stone is cheaper and more secure, the Guardian reports. To turn carbon dioxide into stone, researchers with the Carbfix project pumped the gas into volcanic rock and sped up the natural process in which the volcanic rock reacts with gas and forms carbon minerals. The gas turned into solid in just two years, much faster than the hundreds or thousands of years researchers had predicted. The research took place at Iceland's Hellisheidi power plant. Already, the project in Iceland has been increased in scale to bury 10,000 tons of carbon dioxide each year. One potential difficulty is that for each ton of carbon dioxide buried, the technique requires 25 tons of water. However, the lead researcher said sea water could be used.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Researchers in Iceland found a new way of tackling climate change by pumping carbon dioxide underground and turning it into stone.",
+          "4": "One potential difficulty is that for each ton of carbon dioxide buried, the technique requires 25 tons of water."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "People in France are keeping away from the narrow French stick loaf in favor of healthier, cheaper options, a millers association has said. The National Association of French Millers says bread consumption is on the decline, with French people eating nine grams less than in the previous year. The association is concerned about the effects this trend will have on their trade, and suggests three reasons why this happening. Firstly, the association cited changing diets, in particular the switch to those low in calories, as a factor in the reduction of bread consumption. This could explain why the difference in consumption between genders is so big. Nowadays, men eat an approximate average of 140 grams of bread daily, whereas women eat 80 to 90 grams. The second reason, they say, is lifestyle changes in the country, with people dedicating less time to breakfast when bread would traditionally be eaten with butter and jam. Finally, the rising cost of bread is considered to be a factor, with the price of a French stick loaf increasing by nearly 25% in the last 10 years.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "The National Association of French Millers says bread consumption is on the decline, with French people eating nine grams less than in the previous year.",
+          "6": "Firstly, the association cited changing diets, in particular the switch to those low in calories, as a factor in the reduction of bread consumption.",
+          "7": "The second reason, they say, is lifestyle changes in the country, with people dedicating less time to breakfast when bread would traditionally be eaten with butter and jam."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: Next, please. M: Yes, I'd like to book two train tickets to London tomorrow morning, please. W: Okay. What time would you like to go? M: Well, after the rush hour, I think. We'd like to avoid the crowds if possible. So probably sometime around 10 o'clock. W: No problem. Just give me a minute. There's one here at 9:47, then one at 10:12 and then a third at 10:26. M: The one at 12 minutes past 10 sounds good. W: All right. Would you like to sit in first or second class? M: Second class is fine. Thanks. Is there any chance we could have a window seat for one of those? W: No problem. And I've booked those seats next to each other for you. The total price is 36 pounds 50 cents. Is there anything else? M: Yes, actually, we'll be taking our bicycles with us. What is the arrangement for that? And will it cost extra? W: It's no extra cost. The price will be the same. All you need to do is wait at the far end of the platform. When the train arrives, tell the train guard where you're going, and he will help you secure the bicycles in the last carriage and give you a ticket. Then you can walk down through the train to your carriage and take your seats. When you arrive in London, hand the ticket to the guard and he will return the bicycles to you. M: Thank you for the information. That's very helpful.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "What time would you like to go?",
+          "9": "Is there any chance we could have a window seat for one of those?",
+          "10": "All you need to do is wait at the far end of the platform.",
+          "11": "When you arrive in London, hand the ticket to the guard and he will return the bicycles to you."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: Good morning. Our guest today is Karen Brooke. Karen is the managing director of Cube Movie Theatre located on Underhill Road. Thank you for coming, Karen. W: Thank you for having me. M: So tell us about your cinema, Cube Movie Theatre. W: Sure. Cube Movie Theatre has been around now for 11 years. It's located in what used to be a hat factory. M: Oh, really? W: Yeah. There used to be many hat factories in Britain until around the 1950s. But fashion changed and most people stopped wearing hats. So practically all of those factories had to close down. This one in particular was closed for 47 years before we transformed it into a movie theatre. M: I see. I hear there's something else that makes your theatre special. What is it that sets you apart from other theatres? W: We're the only movie theatre in the whole country that only shows foreign movies. M: Is there enough demand for that? I would have thought that in London most people don't speak foreign languages. W: Sure, there's enough demand. The fact that we have been open and in business for all these years proves that. London is a very large and international city. There are lots of people interested in watching such movies. Furthermore, I might add, all movies come with English text at the bottom of the screen. So even if you don't understand what the actors say, you can still read it. M: Of course. What movie are you showing right now? W: This week, we're showing a musical from Pakistan. It's very popular.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "There used to be many hat factories in Britain until around the 1950s.",
+          "13": "W: We're the only movie theatre in the whole country that only shows foreign movies.",
+          "14": "I would have thought that in London most people don't speak foreign languages.",
+          "15": "There are lots of people interested in watching such movies."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Love them or hate them, smartphones have become an integral part of our daily lives. But should they be left outside the classroom? Nick Gibb, minister for school standards in England, believes schools should ban their pupils from bringing in smartphones. Astrid Natley, a secondary school math teacher, incorporates phones into her classroom. \"My school doesn't have money for tablets,\" she says. \"When students use their phones for research, they learn they have a powerful tool in their hands. If we stop children using phones, we are rejecting something they care about.\" Meanwhile, Helen Lockhart, a registered nurse working for community education, supports a complete ban. \"I'm banned from mobile use at work, and my phone must be handed in. If I am caught with it in my pocket, I will be subject to disciplinary procedure, which will impact my career. We need to teach children how to behave like the professionals they are striving to become.\" Richard Stone, an English teacher, thinks there should be a clear separation between school and home. “Students should do things differently in the two environments. Children are getting more than enough screen time in their lives without the need to bring their phone into the classroom. The internet is too easy and too unreliable a research tool, so let’s leave phones and laptops at home, and show them a different world in their lessons—one of books and pens,” he says.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Astrid Natley, a secondary school math teacher, incorporates phones into her classroom.",
+          "17": "We need to teach children how to behave like the professionals they are striving to become.\" Richard Stone, an English teacher, thinks there should be a clear separation between school and home.",
+          "18": "We need to teach children how to behave like the professionals they are striving to become.\" Richard Stone, an English teacher, thinks there should be a clear separation between school and home."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Kate, a six-year-old girl, helped her brother wash windows to get a reward promised by her mother, a purple doll that she wanted. She watched her mother order the doll online. The next day, Kate asked if she could check the shipping status, so her mom clicked on the web page and then walked out of the room. Kate saw that her doll would be arriving the next afternoon, but then she noticed something else: suggestions about other dolls and toys she could order. Fifteen minutes and a few clicks later, with more than \\$350 worth of dolls in her cart, Kate placed the order and ran off to play. The next day, while checking on another online order, her mother noticed the long list of dolls on the way. She was able to cancel two of them, but it was too late to cancel the rest. She told her daughter that they were going to be returned. When the packages arrived, Kate wanted to open them, but her parents said no. Instead of sending back the dolls, her father suggested giving them to the local children's hospital. So the next week, Kate's family loaded up their car and took all the dolls to the playroom at the children's hospital. Kate was depressed at first, but then she sat with some girl patients and they opened up all the boxes together, laughing and playing. She had a lot of fun and learned a really good lesson.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Kate, a six-year-old girl, helped her brother wash windows to get a reward promised by her mother, a purple doll that she wanted.",
+          "20": "Fifteen minutes and a few clicks later, with more than \\$350 worth of dolls in her cart, Kate placed the order and ran off to play.",
+          "21": "Instead of sending back the dolls, her father suggested giving them to the local children's hospital."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "Can the date you were born affect how successful your life is? According to recent research done in Australia, the answer is yes. The researchers found that the time when a person starts school has an enduring impact on their lives. Those who are relatively old compared to their classmates have certain advantages over them. Previous research has found older students achieve better results. They are also more likely to attend university and become professional athletes, chief executives and even important politicians. But the Australian researchers wanted to discover what was driving these differences. They suspected older, more mature students obtained more self-confidence than their peers because they achieved better grades. To test this out, they conducted two studies. One was with high-school students and the other with more than 1,000 Australian adults aged between 24 and 60 years old. In the first study, more than 600 high-school students were surveyed about their tendency to take risks and feel confident. In the second study, those born on both sides of the cutoff date for starting school, were asked to complete online math questions and rate their performance. They were also asked about the risks they took while riding bicycles and managing their finances. The researchers found that older students displayed greater risk-taking tendencies. While risk-taking can be considered a negative attribute, it's also a characteristic of successful people, including athletes, political leaders and entrepreneurs.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "The researchers found that the time when a person starts school has an enduring impact on their lives.",
+          "23": "But the Australian researchers wanted to discover what was driving these differences.",
+          "24": "In the first study, more than 600 high-school students were surveyed about their tendency to take risks and feel confident.",
+          "25": "While risk-taking can be considered a negative attribute, it's also a characteristic of successful people, including athletes, political leaders and entrepreneurs."
+        }
+      }
+    ]
   },
   {
     "id": 2023061,
@@ -3672,7 +5291,123 @@ const listeningData = [
       "24": "C",
       "25": "A"
     },
-    "source": "CET-4 2023.06 第2套"
+    "source": "CET-4 2023.06 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "text": "Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat on Sunday morning. The snake was not poisonous, so the man did not have to go to the hospital, but his arm was medically treated at the scene. The police officer interviewed told news reporters the snake didn't belong to the man and it was unclear how it got into the apartment. The snake was eventually captured by the local animal handlers and taken to an animal hospital afterward. It was being treated for an outer skin infection. It was unclear who the owner was. The snake may be taken to a local zoo for care if the owner does not come forward. Over the years, other creatures like frogs and fish have found their way into toilets. But this was the first instance of a snake in recent years.",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Police have reported a man being bitten by a 4-foot snake when he lifted his toilet seat on Sunday morning.",
+          "2": "The police officer interviewed told news reporters the snake didn't belong to the man and it was unclear how it got into the apartment."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "text": "Every week since last April, Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash. It all started off when a movie star shared a photo of herself putting her trash bins out in a ball gown. This inspired Andrea to get dressed up to take out the trash. She was too embarrassed to do it during the day. So one dark evening, she put on her black off-the-shoulder gown and put her trash bin out. Her daughter filmed it and the whole family laughed, but it seemed to go down well. The following weeks, she found other outfits in her dressing-up box, and dressed up as different characters and famous people, sharing her exploits on social media. Before long, people started offering up their own fancy dresses for her to wear. And before she knew it, she had done 20 weeks. Explaining why she has kept up the videos, Andrea explained how nice it was to have a little bit of fun and craziness that made people smile. Besides, it also helps to remind people in the community to put out their trash bins each week.",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Every week since last April, Andrea Belcher has been doing something slightly unusual and amusing when she takes out her trash.",
+          "4": "Explaining why she has kept up the videos, Andrea explained how nice it was to have a little bit of fun and craziness that made people smile."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "text": "No money but still hungry? No problem! Welcome to Frank's restaurant where customers are paying for meals and leaving receipts on a board. Anyone who is hungry and wants something to eat can take one, no questions asked and hand it to the staff for some food. The idea for the board of free meals started after a donor came in with \\$100 for each member of its staff. After two staffers returned to their share, there was \\$700 leftover according to Tarah Morris, the owner of the restaurant, so they decided to do something more by creating the board. The board of free meals inside the restaurant shows a host of potential meals already paid for by customers, each costing about \\$10. The board has messages of kindness like, \"If you want more kindness in the world, put it here.\" The drive has been going on for two weeks and Morris said just under 50 customers have picked up a free meal. There have been no reports of anyone taking advantage of the situation. In fact, there are a lot more people giving tickets than receiving. It seems people want to help and are driven by helping others.",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "No money but still hungry?",
+          "6": "The idea for the board of free meals started after a donor came in with \\$100 for each member of its staff.",
+          "7": "The board has messages of kindness like, \"If you want more kindness in the world, put it here.\" The drive has been going on for two weeks and Morris said just under 50 customers have picked up a free meal."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "text": "W: Welcome to our program, Friends and Relationships. Our guest today is psychologist Steve Pinker from McGill University. M: Glad to be here, Jane. W: Hi, Steve. Our question today is why friends suddenly disappear. They may block us on their social media accounts and stop responding to our emails. They simply vanish without a trace. M: The answer may lie in childhood, the way the person related to their mom and dad. It's related to their attachment styles. W: Attachment styles? M: Yeah. There are two different attachment styles: an anxious attachment style and an avoidant attachment style. When there is a relationship breakdown with their parents, children with an anxious attachment style scream and cry to get their parents to come back. But other children simply shut down and try to deal with their emotions by ignoring the situation. And these attachment styles carry on into adulthood. W: Does avoidance reduce their stress levels? M: Not really. Their stress levels are actually the same as those experienced by the children who yell and scream. W: And I assume both might be termed insecure. M: Exactly. And it's a very insecure attachment. W: How does an insecure attachment affect relationships between friends, co-workers and romantic relationships? M: It's the same as conflicts. So if you have a disagreement with a securely attached person, they're not going to panic. They're able to hear what the other person is saying and express their own feelings and thoughts effectively. However, an insecurely attached person won't. They might either attack you, get defensive, or just disappear from your life. To them, a difference, no matter how small in your eyes, signals the end of the relationship. W: That explains why they suddenly disappear.",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "Our guest today is psychologist Steve Pinker from McGill University.",
+          "9": "Our question today is why friends suddenly disappear.",
+          "10": "When there is a relationship breakdown with their parents, children with an anxious attachment style scream and cry to get their parents to come back.",
+          "11": "However, an insecurely attached person won't."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "text": "M: I hear you're going to Japan soon. W: Yes, that's right. M: Could I ask you a favor? W: Sure. What is it? M: I was wondering if you could get me some jeans while you're there. I'll pay you back, of course. W: A pair of jeans? Okay. I don't see why not. But what's wrong with jeans here? M: Well, I just love good jeans and Japan happens to make the best in the world. My friend brought me a pair from there five years ago, and they still look new. W: Really? I had no idea Japan made jeans. I would have thought America made the best jeans because it's a typical American garment. M: Yeah, I thought so too. But it turns out Japan still has some very old mills with the traditional weaving tools used to make jeans the original way. It's a slower process of making clothing. But the end result is surely superior. Also, the fabric they use is of a higher quality and the dyes are natural. They have a denser weave, and are more durable than any other jeans in the world. W: That sounds cool. What size do you want and how much are they? M: I have a 34 waist and size 30 or 32 in length. Either is fine. They should be around \\$500. But make double certain they are made in Japan. W: \\$500? Boy, that's expensive. Do you typically spend that much on a pair of casual trousers? M: They are a little pricey, yes. But they are very special. Bear in mind, they will last me several years and they're very fashionable too. I think they're totally worth it.",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "M: Well, I just love good jeans and Japan happens to make the best in the world.",
+          "13": "I would have thought America made the best jeans because it's a typical American garment.",
+          "14": "Also, the fabric they use is of a higher quality and the dyes are natural.",
+          "15": "Bear in mind, they will last me several years and they're very fashionable too."
+        }
+      },
+      {
+        "name": "Passage One",
+        "text": "Every time I walk out of a superhero movie, I feel the same way. I experience a sense of longing, realizing that there should be more in life. The desire for adventure is a human one. Superhero films capture this desire perfectly. The plot of each superhero film has become relatively predictable: the world is in peril, the world needs a hero, the hero is in peril, the hero resolves the peril, the hero saves the world. Each film has an attractive lead, several expensive explosions, a few jokes to lighten the mood, and numerous punches that land unrealistically well. Even though we basically know what will happen, we keep coming back for more. The elites of our society have rejected superhero films. They say the films lack any form of artistry. These movies are criticized as being too simple. But they give the fans what they want—entertainment. No matter the form in which they reveal themselves, hero stories will always be present in life. It's not just about being entertained, but also being inspired. One author has mentioned that women desire to play an irreplaceable role in a great adventure. \"Most young women want to be a part of something grand, something important.\" It seems clear that this principle applies to men, as well. So next time you see your favorite superhero film, be entertained, but also be inspired. Let that small longing you feel motivate you to make a difference.",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Every time I walk out of a superhero movie, I feel the same way.",
+          "17": "The plot of each superhero film has become relatively predictable: the world is in peril, the world needs a hero, the hero is in peril, the hero resolves the peril, the hero saves the world.",
+          "18": "The elites of our society have rejected superhero films."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "text": "Telling stories is one of the most powerful means leaders have to influence, teach and inspire. Storytelling forges connections among people. When it comes to our countries, our communities, and our families, we understand instinctively that the stories we hold in common are an important part of the ties that bind. This understanding also holds true in the business world, where an organization's stories, and the stories its leaders tell, help solidify relationships in a way that factual statements don't. Good stories do more than create a sense of connection. They build familiarity and trust. They allow the listener to enter the story, making them more open to learning. Good stories can contain multiple meanings, so they're surprisingly economical in conveying complex ideas in graspable ways. And stories are more engaging than the recital of data points or a discussion of abstract ideas. Stories about professional mistakes and what leaders learned from them are another great avenue for learning. Because people identify so closely with stories, they can imagine how they would have acted in similar circumstances. They're able to work through situations in a way that's risk free. There are extra benefits for leaders: with a simple personal story, they can convey fundamental values. They can offer insight into the evolution of their own experience and knowledge, presenting themselves as more approachable and then they are more likely to inspire others to want to know more.",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "Storytelling forges connections among people.",
+          "20": "They allow the listener to enter the story, making them more open to learning.",
+          "21": "There are extra benefits for leaders: with a simple personal story, they can convey fundamental values."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "text": "The U.S. was founded by successive waves of immigrants, and immigrants are still contributing to America today—statistics prove it. On two key measures of financial performance, immigrants outperform native-born Americans. First, they are more likely to be entrepreneurs. From 1996 to 2016, the pace at which immigrants started businesses was double that of U.S.-born individuals. Immigrants aren't just becoming entrepreneurs more frequently. They're often succeeding. Over $40\\%$ of Fortune 500 companies had a founder who was either an immigrant or the child of one. Another key measure of financial strength is debt level. Immigrants do better in this area too. Immigrants use credit less often for purchasing cars, homes or starting businesses. This results in significantly lower levels of debt than native-born Americans. For example, $34\\%$ of Americans born in Latin America report no credit card or installment loan debt. This can be compared to just $19\\%$ of the general population. Why are immigrants doing so well? The values and habits they bring from their own homelands help explain some of the success. Unemployment tends to be higher in developing countries. That means more people must become entrepreneurs. Credit is also scarcer in most developing countries. This means individuals must save more in order to achieve their goals, or they borrow money from friends and family rather than a bank. That means less debt and potentially better credit outcomes when they reach the U.S.",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "The U.S.",
+          "23": "First, they are more likely to be entrepreneurs.",
+          "24": "Another key measure of financial strength is debt level.",
+          "25": "Why are immigrants doing so well?"
+        }
+      }
+    ]
   }
 ];
 export default listeningData
