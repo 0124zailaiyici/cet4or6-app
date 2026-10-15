@@ -8,6 +8,9 @@ interface IVocabWord {
   definition: string
   chn: string
   source: string
+  /** 首个来源（source 会被追加成 "a / b / c"，这里只存第一段）。
+   *  WXML 不支持 .split()，所以必须在 TS 侧预计算。 */
+  sourceShort?: string
   context: string
   contextCn: string
   audioUrl: string
@@ -797,6 +800,7 @@ function extractWords(): IVocabWord[] {
         definition: '',
         chn: known.definition || '',
         source,
+        sourceShort: source,
         context: ctx.trim(),
         contextCn: '',
         audioUrl: '',

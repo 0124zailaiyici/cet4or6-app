@@ -4,8 +4,6 @@ import { applyTheme, getDarkMode } from '../../utils/theme'
 
 interface ISentence {
   text: string
-  start: number
-  end: number
   transcript?: string
   highlights?: string[]
   answerKey?: string
@@ -21,9 +19,7 @@ interface IListeningMaterial {
 interface IListeningItem {
   id: number
   title: string
-  audioUrl: string
   sentences: ISentence[]
-  fullText: string
   correctAnswers?: Record<string, string>
   /**
    * 听力材料原文，按 News Report / Conversation / Passage 分块。

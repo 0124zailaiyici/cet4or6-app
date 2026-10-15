@@ -208,7 +208,7 @@
             <text class="gbadge"><text wx:if="{{gameWord.stars <= 0}}">🃏</text><text wx:elif="{{gameWord.stars <= 1}}">🎴</text><text wx:elif="{{gameWord.stars <= 2}}">💎</text><text wx:else>🌟</text></text>
             <text class="grarity {{gameWord.stars <= 0 ? 'N' : gameWord.stars <= 1 ? 'R' : gameWord.stars <= 2 ? 'SR' : 'SSR'}}"><text wx:if="{{gameWord.stars <= 0}}">N</text><text wx:elif="{{gameWord.stars <= 1}}">R</text><text wx:elif="{{gameWord.stars <= 2}}">SR</text><text wx:else>SSR</text></text>
           </view>
-          <text class="gq" wx:if="{{gameWord.source}}">📖 {{gameWord.source.split('/')[0].trim()}}</text>
+          <text class="gq" wx:if="{{gameWord.source}}">📖 {{gameWord.sourceShort || gameWord.source}}</text>
           <text class="gw">{{gameWord.word}}</text>
           <text class="gp" wx:if="{{gameWord.phonetic}}">{{gameWord.phonetic}}</text>
           <text class="gctx" wx:if="{{gameWord.context}}">{{gameWord.context}}</text>
