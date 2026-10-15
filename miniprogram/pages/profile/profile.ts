@@ -2,6 +2,7 @@ import readingsIndex from '../../data/readings_index'
 import listeningData from '../../data/listening'
 import { calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
+import { countReading, countListening } from '../../utils/stats'
 
 Page({
   data: {
@@ -24,37 +25,12 @@ Page({
     const streak = calcStreak(sd.checkInDates)
 
     // Correct/wrong from reading & listening
+    // 口径统一在 utils/stats.ts：A/B/C 三节都算，听力两种答案形态都认。
+    // 原先这里只认顶层 correctAnswers + ans.cAnswers，导致 24 套重建听力被整段跳过。
     const getStats = () => {
-      let correct = 0, total = 0
-      if (sd.readingAnswers) {
-        for (const pidStr of Object.keys(sd.readingAnswers)) {
-          const ans = sd.readingAnswers[Number(pidStr)]
-          const p = (readingsIndex as any[]).find((r: any) => r.id === Number(pidStr))
-          if (!p || !p.correctAnswers || !ans || !ans.cAnswers) continue
-          for (const qi of Object.keys(p.correctAnswers)) {
-            if (p.correctAnswers[qi] === (ans.cAnswers as any)[Number(qi)]) correct++
-            total++
-          }
-        }
-      }
-      if (sd.listeningAnswers) {
-        for (const pidStr of Object.keys(sd.listeningAnswers)) {
-          const ans = sd.listeningAnswers[Number(pidStr)]
-          if (!ans) continue
-          const p = (listeningData as any[]).find((l: any) => l.id === Number(pidStr))
-          // 注意：必须是 ||，用 && 会在 p 存在但 correctAnswers 缺失时继续往下走，
-          // 触发 Object.keys(undefined) 崩溃（2019062 就没有 correctAnswers）
-          if (!p || !p.correctAnswers) continue
-          for (const qi of Object.keys(p.correctAnswers)) {
-            for (const piStr of Object.keys(ans)) {
-              const sentText = p.sentences && p.sentences[Number(piStr)] && p.sentences[Number(piStr)].text || ''
-              if ((sentText.match(/^Q(\d+)\./) || [])[1] === qi && ['A','B','C','D'][ans[Number(piStr)]] === p.correctAnswers[qi]) correct++
-            }
-            total++
-          }
-        }
-      }
-      return { correct, total }
+      const r = countReading(readingsIndex as any[], sd.readingAnswers)
+      const l = countListening(listeningData as any[], sd.listeningAnswers)
+      return { correct: r.correct + l.correct, total: r.total + l.total }
     }
     const stats = getStats()
     const totalItems = stats.total

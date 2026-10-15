@@ -2,6 +2,7 @@ import readingsData from '../../data/readings'
 import readingAnnotations from './reading_annotations'
 import { applyTheme, getDarkMode } from '../../../utils/theme'
 import { doCheckIn } from '../../../utils/checkin'
+import { isAnswerableReading } from '../../../utils/stats'
 
 interface IReadingItem {
   id: number
@@ -184,13 +185,10 @@ Page<IReadingData, IReadingMethods>({
   },
 
   /** 只有答案键完整的篇目才可作答。少部分老真题（2015 年等）没有权威答案源，
-   *  留在列表里只会让用户点进去看到"暂无题目可答"，或做了全对却判 0 分。 */
+   *  留在列表里只会让用户点进去看到"暂无题目可答"，或做了全对却判 0 分。
+   *  判据统一放在 utils/stats.ts，模拟考和统计页共用同一份，避免三处口径不一致。 */
   isAnswerable(r: IReadingItem): boolean {
-    const n = Object.keys(r.correctAnswers || {}).length
-    if (r.sectionType === 'A') return n === 10 && /(2[6-9]|3[0-5])/.test(String(r.passage || ''))
-    if (r.sectionType === 'B') return n === 10 && (r.questions || []).length === 10
-    if (r.sectionType === 'C') return n === 5 && (r.questions || []).length === 5 && (r.choices || []).length === 5
-    return false
+    return isAnswerableReading(r)
   },
 
   onLoad(options?: { examMode?: string }) {

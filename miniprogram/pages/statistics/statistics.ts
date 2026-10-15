@@ -2,6 +2,7 @@ import readingsIndex from '../../data/readings_index'
 import listeningData from '../../data/listening'
 import { calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
+import { countReading, countListening } from '../../utils/stats'
 
 interface IStatData {
   streak: number
@@ -60,36 +61,10 @@ Page<IStatData, IStatMethods>({
       weekBars.push({ h: checked ? Math.max(20, Math.min(100, count * 25)) : 0, label: weekLabels[i], today: i === 0 })
     }
 
-    // Module accuracy
+    // Module accuracy —— 口径统一在 utils/stats.ts，A/B/C 三节和两种听力答案形态都算
     const getModuleStats = (type: 'reading' | 'listening') => {
-      let correct = 0, total = 0
-      if (type === 'reading' && sd.readingAnswers) {
-        for (const pidStr of Object.keys(sd.readingAnswers)) {
-          const ans = sd.readingAnswers[Number(pidStr)]
-          const passage = (readingsIndex as any[]).find((r: any) => r.id === Number(pidStr))
-          if (!passage || !passage.correctAnswers || !ans || !ans.cAnswers) continue
-          for (const qi of Object.keys(passage.correctAnswers)) {
-            if (passage.correctAnswers[qi] === (ans.cAnswers as any)[Number(qi)]) correct++
-            total++
-          }
-        }
-      }
-      if (type === 'listening' && sd.listeningAnswers) {
-        for (const pidStr of Object.keys(sd.listeningAnswers)) {
-          const ans = sd.listeningAnswers[Number(pidStr)]
-          const passage = (listeningData as any[]).find((l: any) => l.id === Number(pidStr))
-          if (!passage || !passage.correctAnswers) continue
-          for (const qi of Object.keys(passage.correctAnswers)) {
-            for (const piStr of Object.keys(ans)) {
-              const pi = Number(piStr)
-              const sentText = passage.sentences && passage.sentences[pi] && passage.sentences[pi].text || ''
-              if ((sentText.match(/^Q(\d+)\./) || [])[1] === qi && optionLetter(ans[pi]) === passage.correctAnswers[qi]) correct++
-            }
-            total++
-          }
-        }
-      }
-      return { correct, total }
+      if (type === 'reading') return countReading(readingsIndex as any[], sd.readingAnswers)
+      return countListening(listeningData as any[], sd.listeningAnswers)
     }
 
     const readStats = getModuleStats('reading')
@@ -130,8 +105,14 @@ Page<IStatData, IStatMethods>({
     }
 
     // Achievements
-    const totalQ = Object.values(sd.readingAnswers || {}).reduce((a: number, r: any) => a + (r.cAnswers ? Object.keys(r.cAnswers).length : 0), 0)
-      + Object.values(sd.listeningAnswers || {}).reduce((a: number, r: any) => a + Object.keys(r).length, 0)
+    // 阅读三节的作答存储形状不同，必须分别数；原先只数 cAnswers，A/B 节做了也不算。
+    // 听力作答对象里还混着 submitted/score/totalScore，只数数字题号。
+    const totalQ = Object.values(sd.readingAnswers || {}).reduce((a: number, r: any) => a
+      + Object.keys(r.blankAnswers || {}).length
+      + Object.keys(r.matchAnswers || {}).length
+      + Object.keys(r.cAnswers || {}).length, 0)
+      + Object.values(sd.listeningAnswers || {}).reduce((a: number, r: any) =>
+        a + Object.keys(r).filter((k: string) => /^\d+$/.test(k)).length, 0)
     const totalUnits = sd.completedListens.length + sd.masteredSentences.length + sd.translationRecords.length + sd.writingRecords.length
     const achievements = [
       { emoji: '🔥', name: '连续 7 天', unlocked: streak >= 7 },
@@ -177,5 +158,3 @@ Page<IStatData, IStatMethods>({
     })
   },
 })
-
-function optionLetter(i: number): string { return ['A', 'B', 'C', 'D'][i] || '?' }

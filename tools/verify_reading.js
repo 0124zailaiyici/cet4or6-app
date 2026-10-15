@@ -44,12 +44,15 @@ function loadPage(tsPath, requireMap) {
 const readings = loadDefault(path.join(root, 'miniprogram/packageReading/data/readings.ts'));
 const annotations = loadDefault(path.join(root, 'miniprogram/packageReading/pages/reading/reading_annotations.ts'));
 const readingsIndex = loadDefault(path.join(root, 'miniprogram/data/readings_index.ts'));
+// the page now imports the shared stats helpers instead of defining isAnswerable inline
+const statsUtil = loadDefault(path.join(root, 'miniprogram/utils/stats.ts'));
 
 const page = loadPage(path.join(root, 'miniprogram/packageReading/pages/reading/reading.ts'), {
   'data/readings': readings,
   './reading_annotations': annotations,
   'utils/theme': { applyTheme: () => {}, getDarkMode: () => false },
   'utils/checkin': { doCheckIn: () => {} },
+  'utils/stats': statsUtil,
 });
 
 // sets with no authoritative source on guojiya (HTTP 404) - deliberately left untouched

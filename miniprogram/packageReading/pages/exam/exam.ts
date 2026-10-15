@@ -4,6 +4,7 @@ import writingsData from '../../../data/writings'
 import translationsData from '../../../data/translations'
 import { scoreWriting, scoreTranslation } from '../../../utils/scorer'
 import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { listeningAnswerMap, LETTER_IDX, isAnswerableReading } from '../../../utils/stats'
 
 interface IExamSet {
   id: string
@@ -446,35 +447,9 @@ Page<IExamData, IExamMethods>({
  * 听力答案有两种形态，必须都认：
  *   - 老数据：顶层 correctAnswers = { 题号: 'A' }
  *   - 重建后的 24 套：答案在 sentences[].answerKey，题号从 text 的 "Q5." 里取
- * 与 exam-listening.ts 的取值顺序保持一致（句子级覆盖顶层）。
- * 返回 { 题号: 选项字母 }。
+ * 取值顺序与 exam-listening.ts 一致（句子级覆盖顶层），实现放在 utils/stats.ts，
+ * 统计页与模拟考共用同一份，避免口径不一致。
  */
-function listeningAnswerMap(l: any): Record<number, string> {
-  const out: Record<number, string> = {}
-  const ca = (l && l.correctAnswers) || {}
-  for (const k of Object.keys(ca)) out[Number(k)] = ca[k]
-  for (const s of ((l && l.sentences) || [])) {
-    const m = /^Q(\d+)\./.exec(String(s.text || ''))
-    if (!m) continue
-    if (s.answerKey) out[Number(m[1])] = s.answerKey
-  }
-  return out
-}
-
-const LETTER_IDX: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 }
-
-/**
- * 与 reading.ts 的 isAnswerable 保持一致：答案键不完整的篇目不可作答。
- * exam 页原先不过滤，会把 2015 年那批没有权威答案的篇目也算进套题里，
- * 用户做完 10 个空却永远判 0 分。
- */
-function isAnswerableReading(r: any): boolean {
-  const n = Object.keys(r.correctAnswers || {}).length
-  if (r.sectionType === 'A') return n === 10 && /(2[6-9]|3[0-5])/.test(String(r.passage || ''))
-  if (r.sectionType === 'B') return n === 10 && (r.questions || []).length === 10
-  if (r.sectionType === 'C') return n === 5 && (r.questions || []).length === 5 && (r.choices || []).length === 5
-  return false
-}
 
 function fmtTime(sec: number): string {
   const m = Math.floor(sec / 60)

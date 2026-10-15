@@ -26,6 +26,8 @@ const readings = loadDefault(path.join(root, 'miniprogram/packageReading/data/re
 const listening = loadDefault(path.join(root, 'miniprogram/data/listening.ts'));
 const writings = loadDefault(path.join(root, 'miniprogram/data/writings.ts'));
 const translations = loadDefault(path.join(root, 'miniprogram/data/translations.ts'));
+// the page imports the shared stats helpers (listeningAnswerMap / LETTER_IDX / isAnswerableReading)
+const statsUtil = loadDefault(path.join(root, 'miniprogram/utils/stats.ts'));
 
 const studyData = { readingAnswers: {}, listeningAnswers: {}, writingAnswers: {}, translationAnswers: {} };
 const app = { globalData: { studyData, examDeadline: 0, examSet: '' } };
@@ -42,6 +44,7 @@ let captured = null;
     'data/translations': translations,
     'utils/scorer': { scoreWriting: () => ({ score: 0, total: 100 }), scoreTranslation: () => ({ total: 0 }) },
     'utils/theme': { applyTheme: () => {}, getDarkMode: () => false },
+    'utils/stats': statsUtil,
   };
   const req = (spec) => {
     for (const k of Object.keys(map)) if (spec.endsWith(k)) return map[k];
