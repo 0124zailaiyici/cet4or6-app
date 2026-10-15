@@ -1264,7 +1264,121 @@ const listeningData = [
       "24": "C",
       "25": "D"
     },
-    "source": "CET-4 2015.12 第2套"
+    "source": "CET-4 2015.12 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "text": "Facebook founder Mark Zuckerberg wrote a letter to his baby girl, Max, on Tuesday. He wants her\"to grow up in a world better than ours today.\"Zuckerberg wrote that he and his wife, Priscilla Chan, would donate 99? his Facebook stock shares, worth about $45 billion, to do just that. Even with the large donation, Zuckerberg will remain extremely rich. After the news came out, Zuckerberg was one of the most searched names on Google. His Facebook post received more than one million likes. Well- known people like Shakira and Arnold Schwarzenegger also gave the thumbs-up. Financial analysts say itis a good move to prevent the shares from being taxed when they are sold. The shares will be donated to the Chan Zuckerberg Initiative over Zuckerberg'slifetime. Zuckerberg and his wife, Chan, head the organization, of course.",
+        "highlights": {
+          "1": "Zuckerberg wrote that he and his wife, Priscilla Chan, would donate 99?",
+          "2": "worth about $45 billion, to do just that."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "text": "Delegates from almost 200 nations at the UN climate change summit in Paris have reached a draft agreement on how to move forward on the issue. The text, which runs to 42 pages, was approved on Saturday after four years'work that started in Durban in 2011. It presents options for dealing with everything from the long-term goals of combating climate change, to financial assistance for developing nations that will need help to move away from fossil fuels. There's a broad political will to come to a global agreement here in Paris and that is good news. What is still missing in the text is a clear vision to go 100 percent renewable energy by mid-century, which gives us a chance to help those people who suffer from catastrophic climate change. 9 To draw attention to what they see as the time pressure on the issue, campaigners led by Danish artist Olafur Eliasson, have installed 12 mini-icebergs in the shape of a clock in the Place le Pantheon. The ice was brought all the way from Greenland in temperature-controlled containers.",
+        "highlights": {
+          "3": "The text, which runs to 42 pages, was approved on Saturday after four years'work that started in Durban in 2011.",
+          "4": "have installed 12 mini-icebergs in the shape of a clock in the Place le Pantheon."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "text": "On Sunday, Argentinians voted for their country's next president. Many opinion surveys showed that the ruling party candidate Daniel Scioli would be the clear winner. Mr. Scioli is governor of Buenos Aires province and the chosen successor of Argentina's president, Cristina Fernandez de Kirchner. But the surveys were wrong. Mr. Scioli won 35.9 percent, but not enough to win the presidency. Mauricio Macri, the mayor of Buenos Aires, finished in second place with 35.2 percent of the vote. This means Argentina will hold its first-ever runoff election next month. Voters will choose between the two men on November 22. Mr. Macri says he wants to lift some financial controls and trade restrictions in an effort to help the country's economy. Mr. Scioli has promised to defend the central ideas of what observers are calling \"kirchnerism.\"These are populist beliefs built around trade protectionism, social welfare programs and defense of the working class. Mr. Scioli adds that he will seek a more measured approach to economic reform. Under Argentine law, a candidate must have more than 45 percent of the vote to be declared the winner. A candidate can also win with at least 40 percent of the vote and a margin of 10 points over the next candidate.",
+        "highlights": {
+          "5": "Mauricio Macri, the mayor of Buenos Aires, finished in second place with 35.2 percent of the vote.",
+          "6": "Mr.",
+          "7": "Under Argentine law, a candidate must have more than 45 percent of the vote to be declared the winner."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "text": "W: Hi, Leo. Why do you say English will become the world language? M: Well. For one thing, it's so commonly usedthe only language that is used by more people is Chinese W: Why do so many people speak English? M: It's spoken in many countries of the world because of the British Empire, and now of course, that's the influence of America as well. W: Many students find English a difficult language to learn. M: Oh, all anguages are difficult to learn. But English does have two great advantages. W: What are they? M: Well, first of all, it has a very international vocabulary. It has many German, Dutch, French, Spanish and Italian words in it. So speakers of those languages will find many familiar words in English. In fact, English has words for many other languages as well. W: Why is tht? M: Well, partly because English speakers have travelled a lot. They bring back words with them. So English really does have an international vocabulary. W: And what's the other advantage of English? M: It's that English grammar is really quite easy. For example, it doesn't have dozens of different endings for its nouns, adjectives and verbs, not like Latin, Russian and German for example. } W: Why is that? M: Well, it's quite interesting actually. It's because of the French. When the French ruled England, French was the official language, and only the common people spoke English. They tried to make their language as simple as possible. So they made the grammar easier.",
+        "highlights": {
+          "8": "Well.",
+          "9": "It's spoken in many countries of the world because of the British Empire, and now of course, that's the influence of America as well.",
+          "10": "It has many German, Dutch, French, Spanish and Italian words in it.",
+          "11": "It's that English grammar is really quite easy."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "text": "W: Hello. Is that the sales department? W: Oh, wellMy name is Jane Kingsbury of GPF Ltd. Um, we need some supplies for our designer ofice.; M: Oh, what sort?; W: Well, fist of all, we need one complete new drawing board. W: Ah, I don't know. What's the difference? M: Well, he 45 costs 15 pounds more. W: Hmm.. So what's the total price then? ' W: Does that include value-added tax? 'M: Oh, I'm not sure. Most of the prices do. Yes, I think it does. | W: Hmm, what are the boards actually made of? M: Oh, Idontknow. Ithinkit's asortof plastic stufthese days. It'swhite anyway. W: Hmm, and how long does it take to deliver? M: Oh, Icouldn't really say. It depends on how much work we? ve got and how many other orders there are to send out, you know. W: OK, now we also want some drawing pens, ink and rulers, and some drawing paper.; M: Oh, dear. The girl that takes orders for supplies isn't here this morning. So I can't take those orders for you. I} only do the equipment you see. W: OK, well, perhaps I'll ring back tomorrow. / M: So do you want the drawing board then? W: Oh, Ihave to think about it. Thanks very much. I'll let you know. Goodbye.: M: Thank you. Goodbye.",
+        "highlights": {
+          "12": "Um, we need some supplies for our designer ofice.; M: Oh, what sort?; W: Well, fist of all, we need one complete new drawing board.",
+          "13": "Oh, I'm not sure.",
+          "14": "It depends on how much work we?",
+          "15": "OK, well, perhaps I'll ring back tomorrow."
+        }
+      },
+      {
+        "name": "Passage One",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "text": "No one knows for sure just how old kites are. In fact, they've been in use for centuries. 25 centuries ago, kites were well-known in China. These first kites were probably made of wood. They may even have been covered with silk, because silk were used a lot at that time. Early kites were built for certain uses. 17]In ancient China, they were used to carry ropes to cross rivers. Once across, the ropes were tied down and wooden bridges were hung for them. Legend tells of one General who flew musical kites over the enemies'camp. The enemy fled, believing the sounds to be the warning voices of angels. By the 15th century, many people flew kites in Europe. Marco Polo may have brought the kite back from his visit to China. The kite has been linked to great names and events. For instance, Benjamin Franklin used a kite to prove that lightening is electricity. He flew the kite in the storm. He did this in order to draw lightening from the clouds. He tied a metal key and a strip of silk to the kite line. The silk ribbon would stop the lightening from passing through his body. Benjamin's idea was first laughed at. But later on, it led to the invention of the lightening rod. With such a grand history, kite flying is sure to remain an entertaining and popular sport.",
+        "highlights": {
+          "16": "No one knows for sure just how old kites are.",
+          "18": "For instance, Benjamin Franklin used a kite to prove that lightening is electricity."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "text": "I have learnt many languages, but I've not mastered them the way the professional interpreter or translator has. Still, they have open doors for me. They have allowed me the opportunity to seek jobs in international contexts and help me get those jobs. Like many people who have lived overseas for a while. I simply got crazy about it. I can't image living my professional or social life without international interactions. Since 1977, Ihave spent much more time abroad than in the United States. I like going to new places, eating new foods and experiencing new cultures. If you can speak the language, it's easier to get to know the country and its people. If I had the time and money, I would live for a year in as many countries as possible. Beyond my career, my facility with languages has given me a few rare opportunities. Once, just after I returned from my year in Vienna, I was asked to translate for a German judge at an Olympic level horse event and learned a lot about the sport. In Japan, once when I was in the studio audience of a TV cooking show, I was asked to go up on the stage and taste the beef dish that was being prepared and tell what I thought. They asked,\"Was it as good as American beef?\"It was very exciting for me to be on Japanese TV, speaking in Japanese about how delicious the beef was.",
+        "highlights": {
+          "19": "I have learnt many languages, but I've not mastered them the way the professional interpreter or translator has.",
+          "20": "Like many people who have lived overseas for a while.",
+          "21": "Once, just after I returned from my year in Vienna, I was asked to translate for a German judge at an Olympic level horse event and learned a lot about the sport."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "text": "Dr. Ben Carsen grew up in a poor single-parent household in Detroit. His mother, who had only a 3rd grade education worked two jobs cleaning bathrooms. To his classmates and even to his teachers, he was thought of as the dumbest kid in the class, according to his own not-so-fond memories. He had a terrible temper, and once threatened to kill another child. Dr. Carsen was headed down a path of self-destruction until a critical moment in his youth. His mother, convinced that she had to do something dramatic to prevent him from leading a life of failure, laid down some rules. He could not watch television except for two programs a week, could not play with his friends after school until he finished his homework, and had to read two books a week and write book reports about them. His mother's strategy worked.\"Of course, I didn't know she couldn't read. So there I was submitting these reports.\"he said.\"She would put check marks on them like she had been reading them. As I began to read about scientists, economists and philosophers, I started imaging myself in their shoes.\"As he got into the habit of hard work, his grades began to soar. Ultimately he received a scholarship to attend the Yale University, and later he was admitted to the University of Michigan Medical School. He is now a leading surgeon at Johns Hopkins Medical School and he's also the author of three books.",
+        "highlights": {
+          "23": "Dr.",
+          "24": "To his classmates and even to his teachers, he was thought of as the dumbest kid in the class, according to his own not-so-fond memories.",
+          "25": "and had to read two books a week and write book reports about them."
+        }
+      }
+    ]
   },
   {
     "id": 2015123,
@@ -2132,7 +2246,123 @@ const listeningData = [
         "answerKey": "B"
       }
     ],
-    "source": "CET-4 2018.06 第2套"
+    "source": "CET-4 2018.06 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "text": "Kelly Swisher, an Arkansas woman, escaped injury and managed to safely stop her car after a 4-foot-long rat snake came out from under her car seat and slid across her feet as she was driving down the highway. Rat snakes aren't poisonous or a threat to people generally. But the woman says the snake she encountered Thursday terrified her out of her wits. \"It was rough, with big scales,\" said Swisher, who was on her way to pick up her friend at the airport when it happened. \"I don't know whether I had my hands on the steering wheel or not. I am not the most flexible person in the world, but I can guarantee my knees were up next to my ears.\" She said the snake first slid back under the seat, and she hoped it would stay there until she was able to get off the high way and stop. \"That didn't work out,\" she said. \"Here he comes, and he wound up in my back seat before I could finally get off the road, stop and get out of the car.\" She called for help. And Washington County animal control officers came and captured the snake.",
+        "highlights": {
+          "1": "But the woman says the snake she encountered Thursday terrified her out of her wits.",
+          "2": "\"It was rough, with big scales,\" said Swisher, who was on her way to pick up her friend at the airport when it happened."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "text": "Fast food, it turns out, isn't quite as fast as it used to be. A new study finds that MacDonald's posted its slowest drives-through times since this survey was first conducted fifteen years ago. As MacDonald's, customers will spend on average three minutes and nine seconds from the time they placed their orders until they received their food. That's about ten seconds more than the industry average--and a lot slower than a decade ago, according to the study, which was commissioned by QSR, an industry trade publication. And MacDonald's wasn't alone in slowing down: Other chains also saw their drive-through performance slow down. Among the reasons for the slower service, today there are more choices on the menu, and the products themselves are more complex and take longer to prepare. Speed, of course, is essential to the drive-through experience. And drive-throughs are hugely important to chains, such as MacDonald's, Burger King and Taco Bell. \"Usually the drive-through accounts for sixty to seventy percent of all business that goes through a fast-food restaurant,\" notes Sam Ochers, editor of QSR. Of course, consumers also want their orders prepared correctly and on that score, Ochers says, \"accuracy is still really high.\"",
+        "highlights": {
+          "3": "Fast food, it turns out, isn't quite as fast as it used to be.",
+          "4": "Among the reasons for the slower service, today there are more choices on the menu, and the products themselves are more complex and take longer to prepare."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "text": "The first private mission outside of Earth's orbit is closed to many of our think. U. S. government officials are set to approve a mission by privately-held space company Moon Express to travel outside of Earth's orbit in late 2017. Moon Express's mission involves plans to land a suitcase-sized package of scientific equipment on the moon for ongoing exploration and commercial development. The decision involved months of lobbying and coordinated conversations between a number of factual agencies. Under international treaties, the U. S. is responsible for the cargo of both public and private spacecraft. This makes commercial space travel a complex legal issue not just domestically, but abroad. A Moon Express representative declined to comment on the story but noted that the company is very optimistic about its proposal. Moon Express is not the only company seeking for the rights to travel to outerspace. Elon Musk's space X aims to send an unmanned aircraft to Mars by 2018.",
+        "highlights": {
+          "5": "The first private mission outside of Earth's orbit is closed to many of our think.",
+          "6": "Moon Express's mission involves plans to land a suitcase-sized package of scientific equipment on the moon for ongoing exploration and commercial development.",
+          "7": "A Moon Express representative declined to comment on the story but noted that the company is very optimistic about its proposal."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "text": "M: Hey, Sophia, how are you doing? W: Hi, Bob. I'm good, thanks. Actually, I'm on holiday with my family in Thailand at the moment, although I wish it were with my friends instead. M: Really? You never said you are going to Thailand. How I envy you! W: I've only been in here a week. But you know, Thailand is an amazing place. I'm having a great time here. In fact, I am now lying on the beach in Phuket. I've been in the sun for around fifteen minutes only and I'm already getting sunburnt. Have you been here before? M: No, I wish I had. What else have you been doing in Thailand besides enjoying the sun? W: Well, I met a guy from Germany yesterday. He showed me around the orphanage he works at. Then, I met many volunteer teachers who are mainly young people from Europe. M: Ah, that's interesting. W: Yes. I also made a new little friend, Sarah. She was so cute. I was so sad that we were to leave at the end of the day. If I ever come back to Thailand, I'd definitely visit this place again as a volunteer. M: Well, you can tell me all about it when you get back. My phone battery is almost dead now. Remember to get me something from the souvenir shops. I like to collect bits and pieces from different parts of the world. Bye now. Enjoy yourself Sophia.",
+        "highlights": {
+          "8": "In fact, I am now lying on the beach in Phuket.",
+          "9": "Well, I met a guy from Germany yesterday.",
+          "10": "Well, you can tell me all about it when you get back.",
+          "11": "Remember to get me something from the souvenir shops."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "text": "W: Hi, David. There's a new gym opening in town today. Would you like to go with me this afternoon? M: Yes, more than glad to. I haven't been to a gym for ages. I need to do some exercise to tone up. W: Then this is a good chance. They sent me an invitation with a note saying I could take a friend for free on the first day. Also, if we both sign up before Friday, we can get a discount on a six-month membership. M: Great. Count me in. I really want to lose some of these belly fat and turn it into muscle. But I'm not sure which of the gym equipment with best help. W: Well, I know expert of that, but I think you can try lifting weights and do at least 200 sit-ups twice a day. M: I've never tried weight-lifting before. Is it dangerous? W: No, not at all, if you know some of the basics. Don't worry, I'll show you the rules. I used to practice this at another gym before my membership ended. I'll be your personal trainer. M: Thank you. What other equipment do they have? W: Well, like all gyms, they have all sorts of things to help build up muscles in different parts of the body, like applied bicycles, chest stretching machines, and running machines. You could use any of these to suit your purpose. Now the gym opens at noon. So can we meet up in town at 1:30 p.m.? M: Perfect. See you there, coach.",
+        "highlights": {
+          "12": "Hi, David.",
+          "13": "They sent me an invitation with a note saying I could take a friend for free on the first day.",
+          "14": "I've never tried weight-lifting before.",
+          "15": "No, not at all, if you know some of the basics."
+        }
+      },
+      {
+        "name": "Passage One",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "text": "In today's job market, it's now common for job seekers to send applications for many positions. That involves lots of time and lots of work to organize. Certainly, you can't wait to waste your precious hours on following the developments in a disorderly fashion and miss important deadlines, confuse interview times, or forget to follow up a result. Accordingly, managing your job search properly is just as important as identifying job opportunities and submitting your applications. If you are familiar with Microsoft Excel or a similar program, creating a table is a simple and effective way to keep track of your job applications. If Excel isn't quite your cup of tea, don't worry, you can create a table in Microsoft Word or a similar word processor. Google is another tool to help you get organize effectively. If you have a Gmail account, you can create, safe and send tables in addition to written document like your cover letter and resume. You can also link up with Google calendar to make sure you stay on top of important dates. Clearly, there are plenty of ways to keep track of your job search and making the effort to simplify your job search will paid off. Nevertheless, you should always focus on quality, not quantity. Only apply for position you are qualified for, and make each application count, personalizing each cover letters, and updating and editing your resume.",
+        "highlights": {
+          "16": "In today's job market, it's now common for job seekers to send applications for many positions.",
+          "17": "Google is another tool to help you get organize effectively.",
+          "18": "you should always focus on quality, not quantity."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "text": "Some people say, if kids didn't happen to go to school, they'd all be out in the streets. My reply is \"No, they wouldn't.\" First, even if schools stay just what they are, children would spend at least some time there, because that's where they'd be likely to find their friends. Second, schools wouldn't stay the way they are. They'd get better, because we would have to start making them what they ought to be right now. Last, if we stirred up our brains and gave children a little help, those who did not want to go to school could find other things to dothings many children now do during their holidays. There's something easier we could do. We need to get kids out of the school buildings, give them a chance to learn about the world at first hand. In Philadelphia and Portland, Oregon, plans are being drawn up for public schools that won't have any school buildings at all. That will take the students out into the city and help them to use it and its people as a resource. In others words, students perhaps in groups, perhaps independently, will go to libraries, museums, exhibitions, courtrooms, radios and TV stations, meetings, businesses, and laboratories to learn about their world and society at first hand. A small private school in Washington is already doing this. It makes sense. We need more of it.",
+        "highlights": {
+          "19": "Some people say, if kids didn't happen to go to school, they'd all be out in the streets.",
+          "20": "if we stirred up our brains and gave children a little help, those who did not want to go to school could find other things to dothings many children now do during their holidays.",
+          "21": "There's something easier we could do."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "text": "Before there was the written word, there was the language of dance. Dance expresses love and hate, joy and sorrow, life and death, and everything else in between, Dance in America is everywhere. We dance from Florida to Alaska, from horizon to horizon, and coast to coast. We dance at weddings, birthdays, office parties, or just to fill the time. \"I can't imagine doing anything else with my life,\" Bridges runs dance classes for all ages. \"Teaching dance is wonderful. My older students say it makes them feel young. It's marvelous to watch them. For many of them, it's a way of meeting people and having a social life. So why do we dance? I can tell you about one young couple,\" says Bridges. \"They arrive at the class in a bad mood, and they leave with a smile. Dancing seems to change their mood completely.\"So do we dance in order to make ourselves feel better, calmer, healthier? Andrea Hillier, a dance teacher says, \"Dance, like the rhythm of a beating heart, is life. Even after all these years, I want to get better and better. I keep practicing even when I'm exhausted. I find it hard to stop. Dancing reminds me I'm alive.\"",
+        "highlights": {
+          "22": "Dance in America is everywhere.",
+          "23": "For many of them, it's a way of meeting people and having a social life.",
+          "24": "\"They arrive at the class in a bad mood, and they leave with a smile.",
+          "25": "Andrea Hillier, a dance teacher says, \"Dance, like the rhythm of a beating heart, is life."
+        }
+      }
+    ]
   },
   {
     "id": 2018121,
@@ -4148,7 +4378,121 @@ const listeningData = [
         "answerKey": "D"
       }
     ],
-    "source": "CET-4 2021.06 第2套"
+    "source": "CET-4 2021.06 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "text": "An 81-year-old man ended up in Germany by accident after trying to get from Newcastle, Great Britain, to Rome, Italy. The old age pensioner was on a mission to see the Pope, who is head of the Catholic Church, and decided to make his way there by car. He was surprised when his GPS system told him he had arrived, although there were no signs of any of the famous buildings or architecture. The man parked but didn't put on the handbrake of his car properly. His car rolled backwards, and in a striking display of irony, hit a sign saying \"Rom\"-the small town in North Germany he had mistakenly plugged into the GPS system. Police said that the car had come to a halt after hitting the sign, but did not appear to be seriously damaged, although an ambulance was called to check on the pensioner. The man, who lives in the UK and is originally Italian, might have been confused by the fact that Rome is written \"Roma\" in Italian and \"Rom\" in German.",
+        "highlights": {
+          "1": "The old age pensioner was on a mission to see the Pope, who is head of the Catholic Church, and decided to make his way there by car.",
+          "2": "An 81-year-old man ended up in Germany by accident after trying to get from Newcastle, Great Britain, to Rome, Italy."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "text": "Glasgow has pledged to become the first carbon neutral city in the UK. The city's council and ScottishPower have announced a range of strategies in an attempt to reduce carbon emissions ahead of the new national target of 2045. First Minister Nicola Sturgeon welcomed the pledge and said: \" Today's announcement between ScottishPower and Glasgow City Council-to make Glasgow the UK's first net-zero city-is a very welcome step. Reaching our goals will need exactly this kind of partnership approach-with government, business, local authorities and citizens all playing their part.\" Speaking ahead of the All Energy Conference being held in Glasgow, ScottishPower chief executive Keith Anderson said: \"We have a large supply of renewable energy on our doorstep and one of the only two low emission zones in action across the UK. Now, we need to invest in the technologies and programmes that transform the rest of Glasgow's economy and make us net zero before anyone else.\"",
+        "highlights": {
+          "3": "Glasgow has pledged to become the first carbon neutral city in the UK.",
+          "4": "Speaking ahead of the All Energy Conference being held in Glasgow, ScottishPower chief executive Keith Anderson said: \"We have a large supply of renewable energy on our doorstep and one of the only two low emission zones in action across the UK."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "text": "A Japanese IT firm has officially introduced an \"office cat\" policy to combat the stressful environment of the workplace. A total of nine furry friends freely wander around in the office and do whatever their little hearts desire. Hidenobu Fukuda, who heads the firm, introduced the pet policy, upon request from one of his employees, allowing staff to bring their own cats to work. Employee Eri Ito is grateful for their animals' comforting ways. \"Cats are sleeping just beside us. It's healing.\" she said. Not only does Fukuda encourage bringing cats to. the job, but he also encourages his employees to rescue cats from overpopulated shelters or streets. He gives 5, OOO yen, about 45 US dollars a month to those who rescue a cat. While the positives are many, there are still some obstacles. \"Sometimes a cat will walk on a phone and cut off the call, or they shut down the computers by walking onto the off switch.\" Ito says. Still, cats in the workplace have been a tremendous success for the company. The policy has led to various other companies doing the same.",
+        "highlights": {
+          "5": "A Japanese IT firm has officially introduced an \"office cat\" policy to combat the stressful environment of the workplace.",
+          "6": "Not only does Fukuda encourage bringing cats to.",
+          "7": "Still, cats in the workplace have been a tremendous success for the company."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "text": "M: Has Jimmy been coming in lately? W: No, I haven't seen him around. Why? Has he been causing any trouble? M: Not that I know of. But I need to see him, because my friends and I lent him some money last month. We haven't heard from him since. I heard he comes here a lot, so I thought I'd come in and check with you. W: Well, that's funny. Some other fellow came in asking for Jimmy just yesterday, a real nervous, pushy type of fellow, saying he needed Jimmy for some study project they were working on. But I can't quite remember what it was all about. Is this a lot of money we're talking about here? M: No, just 60 pounds between the three of us, but still a bit too much to just let go. (lO)He told us he'd got into an accident. Nothing serious, mind you, but he damaged someone's car and wanted to get some money together to make up for the damage he'd caused. W: Hmm, isn't that sort of thing usually covered by insurance? And then, if you still wanted to give money as some sort of apology or something, he probably shouldn't have to go around borrowing it from people. M: You think Jimmy's just making it all up? See, I did think it was a bit weird for him to be asking for money for that sort of thing. And his story was a bit vague to begin with. (ll)But I thought maybe he doesn't want his parents to know about what happened. So he'd rather come to us and keep things quiet. Anyway, Jimmy is a good guy. So we didn't make a fuss about it.",
+        "highlights": {
+          "8": "Has Jimmy been coming in lately?",
+          "9": "a real nervous, pushy type of fellow, saying he needed Jimmy for some study project they were working on."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "text": "W: Hi, Max. How are you? Listen. 1 wanted to ask you about ordering shopping online. I've never done it before and I know that you've been doing it for ages. M: Sure. I love getting my shopping delivered. It makes life so much simpler-no carrying heavy shopping bags in the rain, or trying to park the car on those huge supermarket car parks then not being able to find it again after you come out of the shops. W: But there must be some problems. I mean, how do you know that you won't get bad fruit, or that the eggs won't be broken? M: Oh, come on. The food is exactly the same as the stuff you buyin a conventional shop. They aren't going to deliver you food that is out of date. And if you get a broken egg, well, that could happen in a conventional shop, too. If anything is reallywrong, you can just take photographs of the damage, and they will give you the money back or replace the item. W:. H<:>w about delivery fees? Is it not more expensive to get everything delivered? M: 1 actually found that it was cheaper for me, as I live quite far away from my local supermarket. So with the deliveries, I'm actually saving on petrol. W: I've never thought of that. If you aren't driving your own car, then you are saving on fuel. Right, you've convinced me. I'm going to go on the computer now and give it a try. So, which supermarket do you think is the best to order from? M: Oh, no. That's definitely up to you. Otherwise, we'll be here all day.",
+        "highlights": {
+          "12": "1 wanted to ask you about ordering shopping online.",
+          "13": "no carrying heavy shopping bags in the rain, or trying to park the car on those huge supermarket car parks then not being able to find it again after you come out of the shops.",
+          "14": "But there must be some problems.",
+          "15": "1 actually found that it was cheaper for me, as I live quite far away from my local supermarket."
+        }
+      },
+      {
+        "name": "Passage One",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "text": "A recent study found that 10 percent of British children suffer from math anxiety. This means they have overwhelming negative emotions towards the subject, ranging from rage to despair. Other emotions triggered by math include feelings of tension and frustration. Physical. symptoms include a racing heart or struggling to catch breath. The phenomenon of math anxiety is characterized as a general sense of feeling that the subject is hard compared-with-other.. subjects-leading.-to-a-subsequent-lack-or-loss-of-confidence-. Researchers said they investigated individuals' attitudes towards mathematics because of what could be referred to as a mathematics crisis in the UK. There's a widespread misunderstanding that only low performing children suffer from math anxiety. People automatically assume children are anxious about math because they are poor achievers. In fact, more than three quarters of children with high levels of math anxiety are normal to high achievers. Probably their math anxiety will go unnoticed because their performance is good. But in the long term their performance is negatively affected. So the real danger here is that children who will completely able to do math at a normal level may keep away from it because they feel anxious. Math anxiety can severely disrupt students' performance in the subject in both primary and secondary school. But importantly-and surprisingly-this new study suggests that the majority of students experiencing math anxiety have normal to high math ability.",
+        "highlights": {
+          "16": "A recent study found that 10 percent of British children suffer from math anxiety.",
+          "17": "There's a widespread misunderstanding that only low performing children suffer from math anxiety.",
+          "18": "But importantly-and surprisingly-this new study suggests that the majority of students experiencing math anxiety have normal to high math ability."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "text": "People spend a lot of time using phones and computers. Much of that time is devoted to text messages and social media. But many people choose to spend their time playing computer games. For years, parents and teachers have worried that these games might be addictive. And now, the World Health Organization has recognized addiction to computer games as a disease. The organization explains that this decision reflects general agreement among experts around the world that some people have a problem with these games. They show a pattern of behavior characterized by a lack of control. Such people make computer games a priority over their responsibilities. They may play games instead of attending school, or work, rsocializing- + According to the World Health Organization experts, people's use of computer games is different from their use of the Internet, social media and online shopping. These experts claim there is not sufficient data to indicate that people's reliance on those other activities is an addiction. But they argue that playing computer games to access is different. This behavior can become a disorder. To meet the new definition for addiction, the behavior must damage a person's relationships or performance at school or work, and this must last for at least a year. Still not all behavior experts agree. Some argue that there's not enough research on the subject. Thus, they claim it is too early to call computer game addiction a disorder.",
+        "highlights": {
+          "19": "And now, the World Health Organization has recognized addiction to computer games as a disease.",
+          "20": "Such people make computer games a priority over their responsibilities.",
+          "21": "Still not all behavior experts agree."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "text": "Maybe you carry the most powerful passport in the world, or perhaps the rarest passport. Whatever the case, your passport will likely be one of four colors: red, blue, green or black, although there are slight variations. Switzerland's passport is dark red, for example, while most European countries prefer a shade of red. That's almost brown. There are no official rules regarding passport colors, but countries follow a certain set of norms when designing them. The International Civil Aviation Organization, which works to define the principles of air travel, suggests that countries use a suitable type, size and style for official documents like passports. There are also a few compulsory aspects of passports. They must be made from a material that bends. They should be able to be read by a machine at temperatures ranging from 10 degrees Celsius to 50 degrees Celsius, under the conditions where the air can be extremely dry or moist. Despite these existing recommendations, there is nothing regarding the cover color. Why? Simply put, countries stick to darker and more conservative colors because they appear more official. And they can also hide dirt and wear. While there's little innovation when it comes_ to passport cover color, the same cannot be said for the pages. The passports of many countries can take images of their well-known geographical features and wildlife, which also function as security features as some are only visible under a special light.",
+        "highlights": {
+          "22": "while most European countries prefer a shade of red.",
+          "23": "There are no official rules regarding passport colors, but countries follow a certain set of norms when designing them.",
+          "24": "Simply put, countries stick to darker and more conservative colors because they appear more official.",
+          "25": "The passports of many countries can take images of their well-known geographical features and wildlife, which also function as security features as some are only visible under a special light."
+        }
+      }
+    ]
   },
   {
     "id": 2021121,
@@ -4528,7 +4872,121 @@ const listeningData = [
         "answerKey": "B"
       }
     ],
-    "source": "CET-4 2021.12 第2套"
+    "source": "CET-4 2021.12 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "text": "A 22-year-old Chinese woman who suffered from a persistent cough was shocked to learn that she had a piece of chicken bone lodged in her lung. The unnamed woman, from the province of Shandong, started to have coughing problems when she was 7 or 8 years old. For 14 years, she made numerous hospital visits. However, no doctor could identify any problem. Her uncontrollable coughing was a mystery. Finally, the woman got a full body scan at a hospital in the city of Qingdao. This special medical procedure revealed she had a chicken bone stuck in her lung. Doctors performed surgery and removed the bone. The simple procedure went smoothly and the woman has recovered fully. With the bone finally removed from her lung, the woman is very happy that she no longer suffers from that annoying cough.",
+        "highlights": {
+          "1": "A 22-year-old Chinese woman who suffered from a persistent cough was shocked to learn that she had a piece of chicken bone lodged in her lung.",
+          "2": "Doctors performed surgery and removed the bone."
+        }
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "text": "A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires, recently returned home. According to farmer Alice Gray, Prickles was only a lamb when she ran away. The bushfires that hit the area back then destroyed a large part of her family's massive property. They thought Prickles had died in the fire. But instead, the young sheep escaped into a 200-acre forest near the farm. Once the fires were over, the family had to fix the damage done to the farm, as it was such a large property. This included rebuilding about 50 kilometers of fencing. It was this huge fencing that prevented Prickles from finding her way back. Over the years, the family spotted her a few times. They even recorded her with cameras installed to monitor deer activity. But while they knew Prickles was alive, they couldn't find her and never expected her to return by herself. Seven years later, they were proven wrong. --",
+        "highlights": {
+          "3": "A white sheep named Prickles that ran away from an Australian farm during the 2013 bushfires, recently returned home.",
+          "4": "the family had to fix the damage done to the farm, as it was such a large property."
+        }
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "text": "Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned in midair this morning. The aircraft was carrying 265 million pounds worth of gold and diamonds, when the door flew open sending the precious metal back to earth. According to the official news agency, Russian authorities have recovered more than 170 gold bars weighing 20 kilograms each. The plane was traveling from Yakutsk Airport in a major diamond-producing region to the city Krasnoyarsk in Siberia. However, the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo. Reports suggest some bars of gold were scattered up to 15 miles away from the airport. Nine tons of gold on plane AN-12 belonged to a goldmine company. Police have sealed off the runway, and say it is unclear if it was an accident or an attempted robbery. Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police.",
+        "highlights": {
+          "5": "Tons of gold have fallen out of the sky in Russia after a cargo plane malfunctioned in midair this morning.",
+          "6": "However, the aircraft made an emergency landing in Magan after it began losing some of its valuable cargo.",
+          "7": "Technical engineers who worked on the plane prior to take-off are reportedly going to be questioned by the police."
+        }
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "text": "M: Hello, you're through to customer service. This is Michael speaking. Before we continue, I just want to make you aware that this call is being recorded and may be used in the future for training purposes. What can I help you with today? W: Hi, my name is Jean Seimon. I recently bought an office chair from your company, but I returned it about a week ago. I'm just calling to inquire when I will be able to get my money back. It says on your website that your company will pay back the money within three working days of you receiving the returned item. But it's been five working days and I haven't received anything. M: I'm sorry to hear that, Miss Seimon. What's your customer reference number, please? M: Okay, 389460. I'm just looking on the system here. And according to our records, the chair you returned was received by our warehouse on Friday morning. The payment was made on Wednesday. But this seems to be a problem with your card number. W: My card number? Oh, (l0)maybe it has something to do with my new card. It was sent to me on Tuesday. Maybe the bank canceled my old one before you've made the payment. M: Well, (ll)you'll need to update your card details directly on our website. Just make sure you're logged in. And then under the description of your personal information, you should see an option for updating payment methods. W: I am logged in, and I'll give that a go. M: I'll make a note here on the system for you, so that the payment will be made tomorrow morning. W: Thank you very much.",
+        "highlights": {
+          "8": "Before we continue, I just want to make you aware that this call is being recorded and may be used in the future for training purposes.",
+          "9": "I'm just calling to inquire when I will be able to get my money back."
+        }
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "text": "M: I'm getting a bit hungry. W: Yes, me too. I'm starving. Are you going to prepare a meal for us? M: No, sorry, I'm actually pretty worn out. Let's just go out somewhere close to eat. W: Well, I think we should stay in and save some cash. Can we get a meal delivered? M: Yeah, great. I'll use that food delivery app on my phone. What do you want, fried chicken, hamburgers, or fish and chips? W: Oh, can we stay away from the junk food? How about something healthy? M: Okay, well, there's a place that does salads. W: Let me have a look at that. Yeah, that looks delicious. But to be honest, I'd prefer something hot, not cold. M: How about Indian food? W: That's not the kind of hot I mean. I'm just not a fan of sauces. That made me sweat and cry. I need something mild. M: Okay. So would you consider Mexican? Oh no, sorry. There's also very hot pepper in that. Would you like some Italian food, perhaps? It's a bit heavy, but it's great food for a cold night like this. W: Pizza? Spaghetti with creamy sauce? I know it's really tasty and great comfort food, but it's too fattening for me. I'm trying to keep a slim figure, you know. M: Oh, you're really difficult to please. Well, there's a nice Chinese restaurant that delivers. W: Yes, I love Chinese food. Let me see. Oh, it's 15 kilometers away. M: That's a bit too far away. Do you feel like Vietnamese food then? W: Yeah, awesome. It's healthy, and we can afford it. M: Great. Let's order Vietnamese right away.",
+        "highlights": {
+          "12": "I'm actually pretty worn out.",
+          "13": "I'll use that food delivery app on my phone.",
+          "14": "How about Indian food?",
+          "15": "you're really difficult to please."
+        }
+      },
+      {
+        "name": "Passage One",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "text": "A new study carried out by the University of Lincoln has found a link between the personalities of cat owners and the behaviour and wellbeing of their cats. The findings suggest that, just as a parent's personality can affect the personality of a child, the same is true for a cat and its owner. Owners-defined as individuals with high levels of anxiety, fear, anger, depression and loneliness-were more likely to have cats with behavioural issues. Such cats displayed more aggressive and anxious behavioural styles as well as more stress-related sickness. They were also more likely to have an ongoing medical condition and be overweight. The research also found that mentally well-adjusted owners had calmer, happier and healthier cats. The researchers explained that \"Many owners regard their pets as a family member, and form close social bonds with them.\" The majority of owners want to provide the best care for their pets and it's therefore possible that pets could be affected by the way their owners interact with and manage them. The study highlights an important relationship between our personalities and the wellbeing of our pets. Further research is needed to investigate the causal nature of this relationship and to look at how owners' personalities are directly influencing their pets' behaviour and wellbeing. It is possible that the wellbeing of pets is driven by the underlying nature of the owner, not simply by their conscious decisions and behaviours.",
+        "highlights": {
+          "16": "A new study carried out by the University of Lincoln has found a link between the personalities of cat owners and the behaviour and wellbeing of their cats.",
+          "17": "The majority of owners want to provide the best care for their pets and it's therefore possible that pets could be affected by the way their owners interact with and manage them.",
+          "18": "The study highlights an important relationship between our personalities and the wellbeing of our pets."
+        }
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "text": "\"One 60-minute run can add seven hours to your life.\" This was a claim made by The Times last week. The claim was based on a new review of studies about the effects of running. The review concluded that on average runners live three years longer than non-runners and that running does more to extend life than any other form of exercise. But there's more to running than its health benefits. Research published in recent years has shown that running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions. However, the precise effects vary according to whether you engage in short, fast running or long-distance running. For example, in one study, researchers compared participants' ability to learn new words after several minutes of intense running and after 40 minutes of gentle running. Participants were able to learn 20 percent faster after the intense running and they showed a superior memory when tested again a week later. In another study, researchers asked volunteers to jog for 30 minutes and then showed them clips from a sad movie. Participants who usually struggled to handle negative emotions were more intensely affected by the sad clips, just as you'd expect. But crucially, this was less so if they had completed the 30-minute jog. The researchers said moderate exercise appears to have helped those participants to be less vulnerable to the impact of the sad movie.",
+        "highlights": {
+          "19": "\"One 60-minute run can add seven hours to your life.\" This was a claim made by The Times last week.",
+          "20": "Research published in recent years has shown that running changes your brain and mind in some fascinating ways, from increasing your brain function to regulating your emotions.",
+          "21": "But crucially, this was less so if they had completed the 30-minute jog."
+        }
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "text": "Welcome to the tour of the Hill House. This house built in 1904 is one of the most well-known works of Charles Hill, the famous architect. It was designed and built for a local entrepreneur and his family. Before starting the tour, let me give you a brief introduction about the design of this amazing building. Prior to beginning his design, the architect spent some time in the client's old home, observing their life and studying their habits. This meant that he could design the house according to the needs of the amily. The client's main desire was to have a home with the unique design, so the architect was given complete freedom. The building style is radically different from what was the fashion of the period. At the time, most large homes were constructed of timber and brick. This one, however, is made of concrete, a novel construction material in those days. The interior of the house, including fittings and furniture, was also designed by the same person. Most of the furniture you will see is original and in good condition. However, those pieces in the children's bedrooms are copies built to the designs of the architect. Fortunately, all the blueprints for both the building and its contents have been preserved, so we've been able to replace badly damaged furniture. Let's begin our tour, starting from the rooms.",
+        "highlights": {
+          "22": "Welcome to the tour of the Hill House.",
+          "23": "Prior to beginning his design, the architect spent some time in the client's old home, observing their life and studying their habits.",
+          "24": "The client's main desire was to have a home with the unique design, so the architect was given complete freedom.",
+          "25": "those pieces in the children's bedrooms are copies built to the designs of the architect."
+        }
+      }
+    ]
   },
   {
     "id": 2022061,
