@@ -63,19 +63,25 @@
             <text class="summary-label">答对</text>
           </view>
         </view>
+        <view class="sc-excluded" wx:if="{{summaryExcluded > 0}}">
+          有 {{summaryExcluded}} 道题因选项缺失（正确答案不在现有选项里）无法作答，已不计入正确率
+        </view>
       </view>
 
       <view class="sm-results" wx:if="{{summaryResults && summaryResults.length > 0}}">
-        <view class="sm-subtitle">📝 答题详情（{{summaryCorrectCount}}/{{summaryTotal}} 正确）</view>
+        <view class="sm-subtitle">📝 答题详情（{{summaryCorrectCount}}/{{summaryTotal - summaryExcluded}} 正确）</view>
         <view class="sm-qitem" wx:for="{{summaryResults}}" wx:key="pi">
           <view class="smq-hd">
-            <text class="smq-icon {{item.isCorrect ? 'ok' : (item.isAnswered ? 'bad' : 'miss')}}">{{item.isCorrect ? '✓' : (item.isAnswered ? '✗' : '—')}}</text>
+            <text class="smq-icon {{item.unanswerable ? 'miss' : (item.isCorrect ? 'ok' : (item.isAnswered ? 'bad' : 'miss'))}}">{{item.unanswerable ? '!' : (item.isCorrect ? '✓' : (item.isAnswered ? '✗' : '—'))}}</text>
             <text class="smq-label">{{item.stem}}</text>
             <text class="smq-sec">{{pages[item.pi].section}}</text>
           </view>
-          <view wx:if="{{item.isAnswered}}" class="smq-line">你的: <text class="smq-ltr">{{item.userLetter}}</text> {{item.userText}}</view>
-          <view wx:if="{{!item.isCorrect && item.hasAnswerKey}}" class="smq-line correct">正确: <text class="smq-ltr">{{item.correctLetter}}</text> {{item.correctText}}</view>
-          <view wx:elif="{{!item.isCorrect && !item.hasAnswerKey}}" class="smq-line dim">无标准答案</view>
+          <view wx:if="{{item.unanswerable}}" class="smq-line dim">选项缺失，本题无法作答（不计分）</view>
+          <block wx:else>
+            <view wx:if="{{item.isAnswered}}" class="smq-line">你的: <text class="smq-ltr">{{item.userLetter}}</text> {{item.userText}}</view>
+            <view wx:if="{{!item.isCorrect && item.hasAnswerKey}}" class="smq-line correct">正确: <text class="smq-ltr">{{item.correctLetter}}</text> {{item.correctText}}</view>
+            <view wx:elif="{{!item.isCorrect && !item.hasAnswerKey}}" class="smq-line dim">无标准答案</view>
+          </block>
         </view>
       </view>
 
@@ -132,6 +138,11 @@
                 <view class="p-section">{{item.section}}<text wx:if="{{markedFlags[pi]}}" style="color:var(--rose);font-size:18rpx;margin-left:6rpx"> 📌</text></view>
 
                 <view class="p-stem">{{item.stem}}</view>
+
+                <view class="p-warn" wx:if="{{item.optsIncomplete}}">
+                  <text wx:if="{{item.unanswerable}}">⚠️ 本题选项缺失，正确答案 {{item.answerKey}} 不在现有选项中，无法作答（不计入正确率）</text>
+                  <text wx:else>⚠️ 本题选项缺失，仅收录到 {{item.opts.length}} 个选项</text>
+                </view>
 
                 <view class="p-opts">
                   <view class="po {{selectedAnswers[pi] === oi ? 'on' : ''}}" wx:for="{{item.opts}}" wx:key="*this" wx:for-index="oi" data-i="{{pi}}" data-oi="{{oi}}" catchtap="onOptionTap">

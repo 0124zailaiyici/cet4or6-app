@@ -126,6 +126,20 @@ page { height: 100%; }
   font-weight: 600; margin-bottom: 10rpx; flex-shrink: 0; line-height: 1.4;
 }
 
+/* 单题级提示：该题选项缺失（源数据缺陷），避免用户误以为是自己做错 */
+.p-warn {
+  margin: 0 0 10rpx; padding: 8rpx 12rpx;
+  border-radius: var(--radius-xs); background: #FFF5E6;
+  font-size: 19rpx; color: #C07A20; line-height: 1.45;
+}
+
+/* 汇总页：被排除计分的题数说明 */
+.sc-excluded {
+  margin-top: 12rpx; padding: 8rpx 12rpx;
+  border-radius: var(--radius-xs); background: #FFF5E6;
+  font-size: 19rpx; color: #C07A20; line-height: 1.45; text-align: left;
+}
+
 .page-area {
   flex: 1; min-height: 0; overflow: hidden;
   border-radius: var(--radius); background: #FFF;
@@ -326,6 +340,8 @@ page { height: 100%; }
 .dark-theme .da-complete { background: #1A3A2A !important; color: #7ECBA1 !important; }
 
 .dark-theme .dwarn { background: #2A2210 !important; border-color: #4A3A20 !important; color: #D4A017 !important; }
+.dark-theme .p-warn { background: #2A2210 !important; color: #D4A017 !important; }
+.dark-theme .sc-excluded { background: #2A2210 !important; color: #D4A017 !important; }
 
 .dark-theme .page-area { background: #1E1E38 !important; }
 .dark-theme .page-card::-webkit-scrollbar-thumb { background: #2A2A4A !important; }

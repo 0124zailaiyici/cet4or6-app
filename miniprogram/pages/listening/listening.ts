@@ -32,6 +32,25 @@ interface IListeningItem {
   hasTranscript?: boolean
 }
 
+/**
+ * 选项文本归一化，仅用于「是否同一个选项」的判重，不影响展示。
+ *
+ * 源数据里同一选项常有多种写法，必须都能归到一起：
+ *   "It is stable.."  /  "It is stable."     -> 尾部多余句点
+ *   ")It is durable."                        -> 前导游离括号
+ *   "Pick up trash.5."                       -> 尾部游离的本题题号
+ * 但**不能**剥掉数字本身，否则 "In 1955." / "In 1961." 会全部变成 "in" 而互相误判为重复。
+ */
+function normalizeOpt(t: string, qNum: number): string {
+  let s = t.toLowerCase().replace(/\s+/g, ' ')
+  const stray = new RegExp('\\s*' + qNum + '\\.\\s*$')
+  if (stray.test(s)) {
+    const cut = s.replace(stray, '').trim()
+    if (cut) s = cut
+  }
+  return s.replace(/^[^a-z0-9]+/, '').replace(/[^a-z0-9]+$/, '').trim()
+}
+
 interface ITranscriptSegment {
   t: string
   h: boolean
@@ -42,6 +61,10 @@ interface IListeningPage {
   section: string
   stem?: string
   opts?: string[]
+  /** 选项不足 4 个（源数据缺失），UI 需提示「本题选项缺失」 */
+  optsIncomplete?: boolean
+  /** 正确答案字母不在现有选项范围内 => 本题无法答对，UI 需提示 */
+  unanswerable?: boolean
   hasTranscript?: boolean
   transcriptSegments?: ITranscriptSegment[]
   answerKey?: string
@@ -57,6 +80,8 @@ interface IQuestionResult {
   correctText: string
   isCorrect: boolean
   isAnswered: boolean
+  /** 正确答案不在现有选项里 => 本题无法答对，不计入正确率 */
+  unanswerable?: boolean
   hasAnswerKey: boolean
 }
 
@@ -85,6 +110,8 @@ interface IListeningData {
   summaryMarked: number
   summaryResults: IQuestionResult[]
   summaryCorrectCount: number
+  /** 因源数据缺陷（答案不在现有选项里）被排除计分的题数 */
+  summaryExcluded: number
   darkMode: boolean
 }
 
@@ -156,7 +183,7 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
   const lines = passage.sentences.map(s => s.text.trim()).filter(Boolean)
 
   const dirs: string[] = []
-  let currentQ: { section: string; stem: string; opts: Array<{ l: string; t: string }> } | null = null
+  let currentQ: { section: string; stem: string; qNum: number; opts: Array<{ l: string; t: string; norm: string }> } | null = null
   let hasContent = false
   let skipTillQ1 = false
 
@@ -171,7 +198,24 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
   function finalizeQ() {
     if (!currentQ) return
     pushDir()
+    // 源数据里常有**相邻题的选项串入**（如 "A)..B)..C)..D)..C)..D).."），
+    // 归一化去重后仍可能超过 4 个。此时按字母取首次出现，
+    // 恢复成该题自己的四个选项（后面串入的 C/D 属于别的题）。
+    if (currentQ.opts.length > 4) {
+      const seen = new Set<string>()
+      currentQ.opts = currentQ.opts.filter(o => {
+        if (seen.has(o.l)) return false
+        seen.add(o.l)
+        return true
+      })
+    }
     currentQ.opts.sort((a, b) => a.l.localeCompare(b.l))
+    // 四选项齐全时按位置重排字母。源数据里字母常标错（如 "A)X A)Y C)Z D)W"），
+    // 而 sort 是稳定的，位置顺序即真实顺序，重排后 A/B/C/D 才对得上。
+    // 不足 4 个时保留原始字母，让缺失的字母（B 或 C）在 UI 上看得见。
+    if (currentQ.opts.length === 4) {
+      currentQ.opts.forEach((o, i) => { o.l = String.fromCharCode(65 + i) })
+    }
     const qNum = parseInt((currentQ.stem || '').replace(/^Q/i, ''))
     const sentIdx = passage.sentences.findIndex(s => {
       const m = s.text.match(/^(?:Q)?(\d+)\./)
@@ -187,11 +231,17 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
     const matHl = mat && mat.highlights ? mat.highlights[String(qNum)] : ''
     const hlList = matHl ? [matHl] : ((sent && sent.highlights) || [])
     const answerKey = (sent && sent.answerKey) || (passage.correctAnswers || {})[String(qNum)] || ''
+    const optCount = currentQ.opts.length
+    const keyUpper = (answerKey || '').trim().toUpperCase()
+    // 正确答案字母落在缺失的选项上 => 无论怎么选都答不对，UI 要明确提示
+    const unanswerable = /^[A-D]$/.test(keyUpper) && keyUpper.charCodeAt(0) - 65 >= optCount
     pages.push({
       type: 'q',
       section: currentQ.section,
       stem: currentQ.stem,
       opts: currentQ.opts.map(o => o.t),
+      optsIncomplete: optCount < 4,
+      unanswerable,
       hasTranscript,
       transcriptSegments: hasTranscript ? buildTranscriptSegments(transcriptText, hlList) : [],
       answerKey,
@@ -204,10 +254,15 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
     const parts = text.split(/(?=[A-D]\))/).filter(Boolean)
     for (const p of parts) {
       const m = p.match(/^([A-D])\)\s*(.*)/)
-      if (m) {
-        const existing = currentQ.opts.find(o => o.l === m![1])
-        if (!existing) currentQ.opts.push({ l: m![1], t: m![2].trim() })
-      }
+      if (!m) continue
+      const t = m[2].trim()
+      if (!t) continue
+      // 按**归一化文本**去重，不能按字母去重：
+      // 字母重复的笔误题（A)X A)Y C)Z D)W）按字母去重会白白丢掉 Y。
+      const norm = normalizeOpt(t, currentQ.qNum)
+      if (!norm) continue
+      if (currentQ.opts.some(o => o.norm === norm)) continue
+      currentQ.opts.push({ l: m[1], t, norm })
     }
   }
 
@@ -228,7 +283,7 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
       }
       finalizeQ()
       const rest = qMatch[2].trim()
-      currentQ = { section: sectionLabel(qNum), stem: `Q${qNum}.`, opts: [] }
+      currentQ = { section: sectionLabel(qNum), stem: `Q${qNum}.`, qNum, opts: [] }
       hasContent = true
       addOpts(rest)
       continue
@@ -282,6 +337,7 @@ Page<IListeningData, IListeningMethods>({
     summaryMarked: 0,
     summaryResults: [],
     summaryCorrectCount: 0,
+    summaryExcluded: 0,
     darkMode: false,
   },
 
@@ -461,6 +517,9 @@ Page<IListeningData, IListeningMethods>({
     const optionLetters = this.data.optionLetters
     const letterMap = { A: 0, B: 1, C: 2, D: 3 } as Record<string, number>
     let correctCount = 0
+    // 正确答案落在缺失选项上的题（源数据缺陷）无论怎么选都答不对，
+    // 计入分母会凭空拉低正确率，因此单独剔除并告知用户。
+    let excludedCount = 0
     const results: IQuestionResult[] = this.data.pages.map((p, pi) => {
       if (p.type !== 'q') return null
       const qNum = parseInt((p.stem || '').replace(/^Q/i, ''))
@@ -472,8 +531,10 @@ Page<IListeningData, IListeningMethods>({
       const correctIdx = correctLetter && letterMap[correctLetter] !== undefined ? letterMap[correctLetter] : -1
       const correctText = correctIdx >= 0 && p.opts ? (p.opts[correctIdx] || '') : ''
       const isCorrect = !!(correctLetter && isAnswered && userLetter === correctLetter)
-      if (isCorrect) correctCount++
-      return { pi, qNum, stem: p.stem || '', userLetter, userText, correctLetter, correctText, isCorrect, isAnswered, hasAnswerKey: !!correctLetter }
+      const unanswerable = !!p.unanswerable
+      if (unanswerable) excludedCount++
+      else if (isCorrect) correctCount++
+      return { pi, qNum, stem: p.stem || '', userLetter, userText, correctLetter, correctText, isCorrect, isAnswered, hasAnswerKey: !!correctLetter, unanswerable }
     }).filter(Boolean) as IQuestionResult[]
     this.setData({
       mode: 'summary',
@@ -482,6 +543,7 @@ Page<IListeningData, IListeningMethods>({
       summaryMarked: marked,
       summaryResults: results,
       summaryCorrectCount: correctCount,
+      summaryExcluded: excludedCount,
     })
   },
 
