@@ -8,69 +8,6 @@ const fs = require('fs');
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use('/audio', express.static(path.join(__dirname, 'audio')));
-app.use('/audio/split', express.static(path.join(__dirname, 'audio', 'split')));
-
-// Dynamic audio segment extraction
-const { execSync, spawn } = require('child_process');
-const SPLIT_DIR = path.join(__dirname, 'audio', 'split');
-if (!fs.existsSync(SPLIT_DIR)) fs.mkdirSync(SPLIT_DIR, { recursive: true });
-// Clean stale from- cache (command changed), will be re-generated on demand
-for (const f of fs.readdirSync(SPLIT_DIR)) { if (f.includes('_from_')) fs.unlinkSync(path.join(SPLIT_DIR, f)) }
-
-const PASSAGE_DATA = (() => {
-  try {
-    let raw = fs.readFileSync(path.join(__dirname, '..', 'miniprogram', 'data', 'listening.ts'), 'utf8');
-    const start = raw.indexOf('[')
-    const end = raw.lastIndexOf(']') + 1
-    if (start < 0 || end < 0) throw new Error('Could not find JSON array in data file')
-    let json = raw.slice(start, end)
-    json = json.replace(/,(\s*[}\]])/g, '$1')
-    const parsed = JSON.parse(json)
-    return parsed.map((p) => ({
-      id: String(p.id),
-      audioFile: (p.audioUrl || '').replace(/^\//, ''),
-      sentences: (p.sentences || []).map((s) => ({ start: s.start || 0, end: s.end || 0 })),
-    }))
-  } catch (e) {
-    console.error('Failed to parse passage data:', e.message)
-    return []
-  }
-})();
-
-app.get('/audio/segment/:passageId/:sentenceIdx', (req, res) => {
-  const { passageId, sentenceIdx } = req.params;
-  const idx = parseInt(sentenceIdx);
-
-  const passage = PASSAGE_DATA.find(p => p.id === passageId);
-  if (!passage) return res.status(404).json({ error: 'passage not found' });
-
-  const sent = passage.sentences[idx];
-  if (!sent || (sent.start === 0 && sent.end === 0))
-    return res.status(404).json({ error: 'no timestamp for this sentence' });
-
-  const audioPath = path.join(__dirname, passage.audioFile);
-  if (!fs.existsSync(audioPath)) return res.status(404).json({ error: 'audio file not found' });
-
-  let start = sent.start, end = sent.end;
-  if (end === 0 && start > 0) {
-    let nextStart = null;
-    for (let j = idx + 1; j < passage.sentences.length; j++) {
-      if (passage.sentences[j].start > start) { nextStart = passage.sentences[j].start; break }
-    }
-    end = nextStart || start + 10;
-  }
-  if (start >= end) return res.status(400).json({ error: 'invalid range' });
-
-  const segFile = path.join(SPLIT_DIR, `${passageId}_${idx}.mp3`);
-  try {
-    execSync(`ffmpeg -y -i "${audioPath}" -ss ${start} -to ${end} -c copy -avoid_negative_ts 1 "${segFile}" 2>nul`,
-      { timeout: 30000 });
-    res.sendFile(segFile);
-  } catch {
-    res.status(500).json({ error: 'extraction failed' });
-  }
-});
 
 /* ═══ Auth Middleware ═══ */
 const API_ACCESS_TOKEN = process.env.API_ACCESS_TOKEN || '';
@@ -502,43 +439,8 @@ ${text.trim()}
   }
 });
 
-// Audio trimming: return audio from startTime to end
-app.get('/audio/full/:passageId', (req, res) => {
-  const { passageId } = req.params
-  const passage = PASSAGE_DATA.find(p => p.id === passageId)
-  if (!passage) return res.status(404).json({ error: 'passage not found' })
-  const audioPath = path.join(__dirname, passage.audioFile)
-  if (!fs.existsSync(audioPath)) return res.status(404).json({ error: 'audio file not found' })
-  res.sendFile(audioPath)
-})
-
-app.get('/audio/from/:passageId/:startTime', (req, res) => {
-  const { passageId, startTime } = req.params
-  const start = parseFloat(startTime)
-  if (isNaN(start)) return res.status(400).json({ error: 'invalid startTime' })
-
-  const passage = PASSAGE_DATA.find(p => p.id === passageId)
-  if (!passage) return res.status(404).json({ error: 'passage not found' })
-
-  const audioPath = path.join(__dirname, passage.audioFile)
-  if (!fs.existsSync(audioPath)) return res.status(404).json({ error: 'audio file not found' })
-
-  const segFile = path.join(SPLIT_DIR, `${passageId}_from_${start}.mp3`)
-  try {
-    execSync(`ffmpeg -y -i "${audioPath}" -ss ${start} -c copy -avoid_negative_ts 1 "${segFile}" 2>nul`, { timeout: 30000 })
-    res.sendFile(segFile)
-  } catch {
-    try {
-      const ffmpeg = spawn('ffmpeg', ['-i', audioPath, '-ss', String(start), '-c', 'copy', '-f', 'mp3', 'pipe:1'], { stdio: ['ignore', 'pipe', 'inherit'] })
-      res.set('Content-Type', 'audio/mpeg')
-      ffmpeg.stdout.pipe(res)
-      ffmpeg.on('error', () => { if (!res.headersSent) res.status(500).end() })
-    } catch { res.status(500).json({ error: 'extraction failed' }) }
-  }
-})
-
 app.get('/health', (_, res) => {
-  res.json({ status: 'ok', deepseekKey: !!API_KEY, ollamaUrl: !!OLLAMA_URL, passages: PASSAGE_DATA.length });
+  res.json({ status: 'ok', deepseekKey: !!API_KEY, ollamaUrl: !!OLLAMA_URL });
 });
 
 app.listen(PORT, () => {

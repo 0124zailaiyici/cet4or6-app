@@ -7,14 +7,23 @@
   </view>
   <block wx:if="{{!showResult}}">
     <scroll-view class="scroll" scroll-y>
-      <view class="audio-row">
-        <view class="audio-btn {{isPlaying ? 'playing' : ''}}" catchtap="toggleAudio">{{isPlaying ? '⏸ 暂停' : '▶ 播放音频'}}</view>
-      </view>
+      <view class="hint-row">音频已下线，点击「查看原文」阅读听力材料后作答</view>
       <view wx:for="{{questions}}" wx:for-index="qi" wx:for-item="q" wx:key="qi" class="card">
         <view class="q-stem">Question {{q.qi}}</view>
         <view wx:for="{{q.options}}" wx:for-index="oi" wx:for-item="opt" wx:key="*this" class="opt {{sel[q.qi] === oi ? 'sel' : ''}}" data-qi="{{q.qi}}" data-oi="{{oi}}" catchtap="select">
           <text class="letter">{{_letters[oi]}}</text>
           <text class="text">{{opt}}</text>
+        </view>
+
+        <view class="tr-toggle {{revealedMap[q.qi] ? 'open' : ''}}" data-qi="{{q.qi}}" catchtap="toggleReveal">
+          <text class="tr-label">{{q.transcript ? (revealedMap[q.qi] ? '收起原文' : '📖 查看原文') : (revealedMap[q.qi] ? '收起答案' : '✅ 查看答案')}}</text>
+          <text class="tr-arrow">▾</text>
+        </view>
+        <view class="tr-body {{revealedMap[q.qi] ? 'open' : ''}}">
+          <text class="tr-text" wx:if="{{q.transcript}}" user-select>{{q.transcript}}</text>
+          <view wx:else class="tr-empty">本篇原文暂未收录</view>
+          <view class="tr-ans" wx:if="{{q.answerKey}}">正确答案：{{q.answerKey}}</view>
+          <view class="tr-ans none" wx:else>暂无标准答案</view>
         </view>
       </view>
     </scroll-view>

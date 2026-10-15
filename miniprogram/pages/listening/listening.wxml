@@ -6,29 +6,30 @@
         <view class="wc-avatar">🐱</view>
         <view class="wc-text">
           <text class="wc-title">今天也要加油喔！</text>
-          <text class="wc-sub">{{completedPassages.length}}/{{passages.length}} 篇已完成</text>
+          <text class="wc-sub">{{completedPassages.length}}/{{passages.length}} 套已完成</text>
         </view>
       </view>
     </view>
 
     <view class="sec-title">
-      <text>📚 我的听力</text>
-      <text>{{passages.length}} 篇材料</text>
+      <text>📚 听力原文精读</text>
+      <text>{{passages.length}} 套材料</text>
     </view>
 
     <scroll-view class="lcard-scroll" scroll-y>
       <view class="lcard-list">
         <view class="lcard" wx:for="{{passages}}" wx:key="id" data-id="{{item.id}}" catchtap="enterDetail">
           <view class="lc-icon s{{(index % 3) + 1}}">
-            <text>🎵</text>
+            <text>📖</text>
             <text class="lc-sticker">{{index === 0 ? '✨' : (index === 1 ? '⭐' : '🌸')}}</text>
           </view>
           <view class="lc-info">
             <text class="lc-title">{{item.title}}</text>
-            <text class="lc-meta">{{item.sentences.length}} 句 · 约 25 分钟</text>
+            <text class="lc-meta" wx:if="{{item.qCount > 0}}">{{item.qCount}} 题 · {{item.hasTranscript ? '含原文' : '暂无原文'}}</text>
+            <text class="lc-meta" wx:else>⚠️ 题目数据缺失</text>
           </view>
-          <view class="lc-tag">🎧 精听</view>
-          <view wx:if="{{!completedPassages.includes(item.id) && index < 2}}" class="lc-badge {{index === 1 ? 'hot' : ''}}">{{index === 0 ? 'NEW' : '🔥 热门'}}</view>
+          <view class="lc-tag {{item.hasTranscript ? '' : 'dim'}}">{{item.hasTranscript ? '原文' : (item.qCount > 0 ? '待补原文' : '损坏')}}</view>
+          <view wx:if="{{!completedMap[item.id] && index < 2}}" class="lc-badge {{index === 1 ? 'hot' : ''}}">{{index === 0 ? 'NEW' : '🔥 热门'}}</view>
         </view>
       </view>
     </scroll-view>
@@ -58,8 +59,8 @@
           </view>
           <view class="summary-divider"></view>
           <view class="summary-stat">
-            <text class="summary-num">{{summaryMarked}}</text>
-            <text class="summary-label">已标记</text>
+            <text class="summary-num">{{summaryCorrectCount}}</text>
+            <text class="summary-label">答对</text>
           </view>
         </view>
       </view>
@@ -79,7 +80,7 @@
       </view>
 
       <view class="sm-marked" wx:if="{{summaryMarked > 0}}">
-        <view class="sm-subtitle">📌 标记需重听的题目</view>
+        <view class="sm-subtitle">📌 标记待复习的题目</view>
         <view class="sm-mitem" wx:for="{{pages}}" wx:key="_key" wx:for-index="pi" wx:if="{{markedFlags[pi] && item.type === 'q'}}">
           <text class="smm-tag">{{item.stem}}</text>
           <view class="smm-opt {{selectedAnswers[pi] === oi ? 'on' : ''}}" wx:for="{{item.opts}}" wx:for-index="oi" wx:key="*this">
@@ -101,7 +102,7 @@
   <!-- ===== 详情模式 ===== -->
   <block wx:else>
     <view class="detail-header">
-      <view class="back-btn" catchtap="backToList">{{examMode ? '←' : '←'}}</view>
+      <view class="back-btn" catchtap="backToList">←</view>
       <text class="detail-title">{{currentPassage.title}}</text>
       <view class="detail-actions">
         <view wx:if="{{!examMode && pages.length > 0}}" class="da-btn" catchtap="viewSummary">📊 总结</view>
@@ -109,135 +110,64 @@
       </view>
     </view>
 
-    <!-- ===== 标准 MP3 翻页模式 ===== -->
-    <block wx:if="{{audioMode}}">
-      <view class="s2-body {{liteMode ? 'lite-active' : ''}}" bindtouchstart="onPageTouchStart" bindtouchend="onPageTouchEnd">
-        <!-- 进度条 -->
-        <view class="seek-bar">
-          <view class="seek-track" catchtap="seekAudio">
-            <view class="seek-fill" style="width: {{audioDuration > 0 ? audioTime / audioDuration * 100 : 0}}%">
-              <view class="seek-thumb"></view>
-            </view>
-          </view>
-          <view class="seek-time">
-            <text>{{audioTimeStr}}</text>
-            <text>{{audioDurationStr}}</text>
-          </view>
-        </view>
+    <view class="s2-body" bindtouchstart="onPageTouchStart" bindtouchend="onPageTouchEnd">
+      <!-- 数据警告 -->
+      <view class="dwarn" wx:if="{{dataWarning}}">
+        <text user-select>{{dataWarning}}</text>
+      </view>
 
-        <!-- 模式切换 -->
-        <view class="mode-tabs">
-          <view class="mtab {{liteMode ? 'on' : ''}}" catchtap="toggleLiteMode">
-            <text>📄 原文精听</text>
-            <view wx:if="{{liteMode}}" class="mtab-indicator"></view>
-          </view>
-          <view class="mtab {{!liteMode ? 'on' : ''}}" catchtap="toggleLiteMode">
-            <text>📝 题目模式</text>
-            <view wx:if="{{!liteMode}}" class="mtab-indicator"></view>
-          </view>
-        </view>
+      <!-- 题目卡片 -->
+      <view class="page-area">
+        <view class="page-view">
+          <view class="page-track" style="transform: translateX(-{{currentPage * 100}}%);">
+            <view class="page-card" wx:for="{{pages}}" wx:key="_key" wx:for-index="pi">
+              <!-- Directions -->
+              <view wx:if="{{item.type === 'dir'}}" class="p-dir">
+                <view class="p-section">{{item.section}}</view>
+                <view class="p-dir-text">{{item.stem}}</view>
+              </view>
 
-        <!-- 数据警告 -->
-        <view class="dwarn" wx:if="{{dataWarning}}">
-          <text user-select>{{dataWarning}}</text>
-        </view>
+              <!-- Question -->
+              <view wx:else class="p-q">
+                <view class="p-section">{{item.section}}<text wx:if="{{markedFlags[pi]}}" style="color:var(--rose);font-size:18rpx;margin-left:6rpx"> 📌</text></view>
 
-        <!-- 题目卡片 -->
-        <view class="page-area">
-          <view class="page-view">
-            <view class="page-track" style="transform: translateX(-{{currentPage * 100}}%);">
-              <view class="page-card" wx:for="{{pages}}" wx:key="_key" wx:for-index="pi">
-                <!-- Directions -->
-                <view wx:if="{{item.type === 'dir'}}" class="p-dir">
-                  <view class="p-section">{{item.section}}</view>
-                  <view class="p-dir-text">{{item.stem}}</view>
+                <view class="p-stem">{{item.stem}}</view>
+
+                <view class="p-opts">
+                  <view class="po {{selectedAnswers[pi] === oi ? 'on' : ''}}" wx:for="{{item.opts}}" wx:key="*this" wx:for-index="oi" data-i="{{pi}}" data-oi="{{oi}}" catchtap="onOptionTap">
+                    <view class="po-l">{{optionLetters[oi]}}</view>
+                    <view class="po-t">{{item}}</view>
+                  </view>
                 </view>
-                <!-- Question -->
-                <view wx:else class="p-q {{liteMode ? 'lite' : ''}}">
-                  <view class="p-section">{{item.section}}<text wx:if="{{focusMode && markedFlags[pi]}}" style="color:var(--rose);font-size:18rpx;margin-left:6rpx"> 📌</text></view>
 
-                  <!-- Lite mode: transcript as primary view -->
-                  <block wx:if="{{liteMode && item.transcriptText}}">
-                    <view class="lite-transcript">
-                      <view class="lt-body">
-                        <text wx:for="{{item.transcriptSegments}}" wx:key="t" class="{{item.h ? 'hl' : ''}}">{{item.t}}</text>
-                      </view>
-                      <view class="lt-foot">
-                        <text class="lt-anki" wx:if="{{item.answerKey}}">答案: {{item.answerKey}}</text>
-                        <view class="tiny-btn {{tinyOptions ? 'on' : ''}}" catchtap="toggleTiny">{{tinyOptions ? '收起选项' : '查看选项'}}</view>
-                      </view>
-                    </view>
-                    <view wx:if="{{tinyOptions}}" class="p-opts tiny">
-                      <view class="p-stem" style="font-size:26rpx;padding:8rpx 20rpx 0">{{item.stem}}</view>
-                      <view class="po {{selectedAnswers[pi] === oi ? 'on' : ''}}" wx:for="{{item.opts}}" wx:key="*this" wx:for-index="oi" data-i="{{pi}}" data-oi="{{oi}}" catchtap="onOptionTap">
-                        <view class="po-l">{{optionLetters[oi]}}</view>
-                        <view class="po-t">{{item}}</view>
-                      </view>
-                    </view>
-                  </block>
+                <!-- 原文 / 答案 展开区 -->
+                <view class="tr-area">
+                  <view class="tr-toggle {{revealedMap[pi] ? 'open' : ''}}" data-pi="{{pi}}" catchtap="toggleReveal">
+                    <text class="tr-label">{{item.hasTranscript ? (revealedMap[pi] ? '收起原文' : '📖 查看原文') : (revealedMap[pi] ? '收起答案' : '✅ 查看答案')}}</text>
+                    <text class="tr-arrow">▾</text>
+                  </view>
 
-                  <!-- Normal mode -->
-                  <block wx:else>
-                    <view class="p-stem">{{item.stem}}</view>
-                    <view class="p-q-transcript" wx:if="{{item.transcriptText}}">
-                      <text wx:for="{{item.transcriptSegments}}" wx:key="t" class="{{item.h ? 'hlt' : ''}}">{{item.t}}</text>
-                    </view>
-                    <view class="p-opts">
-                      <view class="po {{selectedAnswers[pi] === oi ? 'on' : ''}}" wx:for="{{item.opts}}" wx:key="*this" wx:for-index="oi" data-i="{{pi}}" data-oi="{{oi}}" catchtap="onOptionTap">
-                        <view class="po-l">{{optionLetters[oi]}}</view>
-                        <view class="po-t">{{item}}</view>
-                      </view>
-                    </view>
-                  </block>
+                  <view class="tr-body {{revealedMap[pi] ? 'open' : ''}}">
+                    <block wx:if="{{item.hasTranscript}}">
+                      <text class="tr-text {{seg.h ? 'hl' : ''}}" wx:for="{{item.transcriptSegments}}" wx:for-item="seg" wx:key="t">{{seg.t}}</text>
+                    </block>
+                    <view wx:else class="tr-empty">本篇原文暂未收录，可在后续数据补充后自动显示</view>
+                    <view class="tr-ans" wx:if="{{item.answerKey}}">正确答案：{{item.answerKey}}</view>
+                    <view class="tr-ans none" wx:else>暂无标准答案</view>
+                  </view>
                 </view>
               </view>
             </view>
           </view>
         </view>
-
-        <!-- 底栏 -->
-        <view class="bottom-bar">
-          <view class="bb-speed">
-            <view class="ctl-pill {{speed === item ? 'on' : ''}}" wx:for="{{speedOptions}}" wx:key="*this" data-speed="{{item}}" catchtap="setSpeed">{{item}}x</view>
-          </view>
-          <view class="bb-ctrl">
-            <view class="bb-reset" catchtap="resetPlayback">重置</view>
-            <view class="bot-play" catchtap="playPause">{{loading ? '...' : (isPlaying ? '⏸' : '▶')}}</view>
-          </view>
-        </view>
-      </view>
-    </block>
-
-    <!-- ===== 逐句精听模式（无音频） ===== -->
-    <block wx:else>
-      <view class="controls-bar">
-        <view class="speed-btn {{speed === item ? 'active' : ''}}" wx:for="{{speedOptions}}" wx:key="*this" data-speed="{{item}}" catchtap="setSpeed">{{item}}x</view>
-        <view class="ctrl-btn {{showTranscript ? 'active' : ''}}" catchtap="toggleTranscript">原文</view>
-        <view class="ctrl-btn {{loopSentence ? 'active' : ''}}" catchtap="toggleLoop">{{loopSentence ? '🔁' : '单句'}}</view>
       </view>
 
-      <scroll-view class="sentence-scroll" scroll-y scroll-into-view="s-{{currentIndex}}">
-        <view class="sentence-list">
-          <view class="sentence-item {{index === currentIndex ? 'current' : ''}} {{sentenceHardStatus[index] ? 'hard' : ''}}" wx:for="{{currentPassage.sentences}}" wx:key="start" id="s-{{index}}">
-            <view class="se-num">{{index + 1}}</view>
-            <view class="se-text">
-              <text class="se-en" wx:if="{{showTranscript}}" user-select>{{item.text}}</text>
-              <text class="se-en hidden" wx:else>🔇 点击播放收听</text>
-            </view>
-            <view class="se-actions">
-              <view class="se-play {{index === currentIndex && isPlaying ? 'playing' : ''}}" data-index="{{index}}" catchtap="playSentence">{{index === currentIndex && loading ? '...' : '▶'}}</view>
-              <view class="se-hard {{sentenceHardStatus[index] ? 'active' : ''}}" data-index="{{index}}" catchtap="toggleHard">!</view>
-            </view>
-          </view>
-        </view>
-      </scroll-view>
-
-      <view class="player-bar">
-        <view class="pb-prev" catchtap="prevSentence">◀</view>
-        <view class="pb-play" catchtap="playPause">{{loading ? '...' : (isPlaying ? '⏸' : '▶')}}</view>
-        <view class="pb-next" catchtap="nextSentence">▶</view>
-        <view class="pb-progress"><view class="pb-fill" style="width: {{currentIndex / currentPassage.sentences.length * 100}}%"></view></view>
+      <!-- 底栏：翻页 -->
+      <view class="nav-bar">
+        <view class="nav-btn {{currentPage === 0 ? 'off' : ''}}" catchtap="prevPage">◀ 上一题</view>
+        <text class="nav-pos">{{currentPage + 1}} / {{pages.length}}</text>
+        <view class="nav-btn" catchtap="nextPage">{{currentPage >= pages.length - 1 ? '查看总结' : '下一题 ▶'}}</view>
       </view>
-    </block>
+    </view>
   </block>
 </view>

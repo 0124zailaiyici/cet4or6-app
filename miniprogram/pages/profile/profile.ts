@@ -40,8 +40,11 @@ Page({
       if (sd.listeningAnswers) {
         for (const pidStr of Object.keys(sd.listeningAnswers)) {
           const ans = sd.listeningAnswers[Number(pidStr)]
+          if (!ans) continue
           const p = (listeningData as any[]).find((l: any) => l.id === Number(pidStr))
-          if (!p && p.correctAnswers) continue
+          // 注意：必须是 ||，用 && 会在 p 存在但 correctAnswers 缺失时继续往下走，
+          // 触发 Object.keys(undefined) 崩溃（2019062 就没有 correctAnswers）
+          if (!p || !p.correctAnswers) continue
           for (const qi of Object.keys(p.correctAnswers)) {
             for (const piStr of Object.keys(ans)) {
               const sentText = p.sentences && p.sentences[Number(piStr)] && p.sentences[Number(piStr)].text || ''

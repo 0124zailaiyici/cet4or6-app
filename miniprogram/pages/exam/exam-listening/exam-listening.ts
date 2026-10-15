@@ -1,28 +1,30 @@
 import listeningData from '../../../data/listening'
 import { applyTheme, getDarkMode } from '../../../utils/theme'
 
-const API_BASE = (() => { try { return wx.getStorageSync('api_base') || 'https://zailaiyici.xyz/cet4' } catch(_) { return 'https://zailaiyici.xyz/cet4' } })()
-
 interface IListeningQ {
   qi: number
   options: string[]
+  /** 该题对应的听力原文；未收录时为空串 */
+  transcript: string
+  /** 正确答案字母；无答案时为空串 */
+  answerKey: string
 }
 
-let audioCtx: WechatMiniprogram.InnerAudioContext | null = null
+const LETTER_MAP: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 }
 
 Page({
   data: {
     passage: null as any,
     questions: [] as IListeningQ[],
     sel: {} as Record<number, number>,
-    isPlaying: false,
+    revealedMap: {} as Record<number, boolean>,
     _submitted: false,
     showResult: false,
     _correctCount: 0,
     _totalCount: 0,
     _results: {} as Record<number, boolean>,
     _correctIdxs: {} as Record<number, number>,
-    _letters: ['A','B','C','D'],
+    _letters: ['A', 'B', 'C', 'D'],
     darkMode: false,
   },
 
@@ -31,7 +33,7 @@ Page({
     this.setData({ darkMode: getDarkMode() })
     const app = getApp<IAppOption>()
     const setId = app.globalData.examSet
-    const passages = (listeningData as any[]).filter((l: any) => l.audioUrl)
+    const passages = listeningData as any[]
     const passage = (setId === '2019062' ? passages[1] : passages[0]) || null
     if (!passage) { wx.showToast({ title: '暂无听力题', icon: 'none' }); return }
 
@@ -42,53 +44,66 @@ Page({
       const qi = parseInt(qm[1])
       const parts = s.text.split(/[A-D]\)\s*/).filter(Boolean)
       const options = parts.slice(1).map((p: string) => p.replace(/\s+$/, ''))
-      if (options.length === 4) questions.push({ qi, options })
+      if (options.length === 4) {
+        questions.push({
+          qi,
+          options,
+          transcript: (s.transcript && s.transcript.length > 0) ? s.transcript : '',
+          answerKey: s.answerKey || '',
+        })
+      }
     }
 
-    const saved = app.globalData.studyData.listeningAnswers && app.globalData.studyData.listeningAnswers[passage.id] || {}
-    const submitted = !!(saved as any).submitted
-    let correctCount = 0, results: Record<number, boolean> = {}, correctIdxs: Record<number, number> = {}
+    // 答案来源：优先 passage.correctAnswers，再用句子级 answerKey 兜底/覆盖
+    const correctIdxs: Record<number, number> = {}
     const ca = passage.correctAnswers || {}
     Object.keys(ca).forEach((k: string) => {
-      const qi = Number(k)
-      const _m = { A: 0, B: 1, C: 2, D: 3 }[ca[k] as string]; const correctIdx = _m != null ? _m : -1
-      correctIdxs[qi] = correctIdx
-      if (submitted) {
-        const userIdx = saved[qi]
-        const isCorrect = userIdx === correctIdx
-        results[qi] = isCorrect
+      const idx = LETTER_MAP[ca[k] as string]
+      if (idx != null) correctIdxs[Number(k)] = idx
+    })
+    for (const s of passage.sentences || []) {
+      const qm = s.text && s.text.match(/^Q(\d+)\./)
+      if (!qm) continue
+      const qi = parseInt(qm[1])
+      const idx = s.answerKey ? LETTER_MAP[s.answerKey] : undefined
+      if (idx != null) correctIdxs[qi] = idx
+    }
+
+    const saved = (app.globalData.studyData.listeningAnswers && app.globalData.studyData.listeningAnswers[passage.id]) || {}
+    const submitted = !!(saved as any).submitted
+    let correctCount = 0
+    const results: Record<number, boolean> = {}
+    if (submitted) {
+      for (const q of questions) {
+        const ci = correctIdxs[q.qi]
+        if (ci == null) continue
+        const isCorrect = saved[q.qi] === ci
+        results[q.qi] = isCorrect
         if (isCorrect) correctCount++
       }
+    }
+
+    this.setData({
+      passage,
+      questions,
+      sel: saved,
+      revealedMap: {},
+      _submitted: submitted,
+      showResult: false,
+      _correctCount: correctCount,
+      _totalCount: Object.keys(correctIdxs).length,
+      _results: results,
+      _correctIdxs: correctIdxs,
     })
-    this.setData({ passage, questions, sel: saved, _submitted: submitted, showResult: false, _correctCount: correctCount, _totalCount: Object.keys(ca).length, _results: results, _correctIdxs: correctIdxs })
   },
 
-  onUnload() {
-    if (audioCtx) { audioCtx.stop(); audioCtx.destroy(); audioCtx = null }
-  },
-
-  toggleAudio() {
-    if (!this.data.passage && this.data.passage.audioUrl) { wx.showToast({ title: '暂无音频', icon: 'none' }); return }
-    if (audioCtx && this.data.isPlaying) {
-      audioCtx.pause()
-      this.setData({ isPlaying: false })
-      return
-    }
-    if (audioCtx) {
-      audioCtx.play()
-      this.setData({ isPlaying: true })
-      return
-    }
-    const src = this.data.passage.audioUrl.startsWith('http') ? this.data.passage.audioUrl : API_BASE + encodeURI(this.data.passage.audioUrl)
-    audioCtx = wx.createInnerAudioContext()
-    audioCtx.src = src
-    audioCtx.onPlay(() => this.setData({ isPlaying: true }))
-    audioCtx.onEnded(() => { this.setData({ isPlaying: false }) })
-    audioCtx.onError(() => {
-      wx.showToast({ title: '音频加载失败', icon: 'none' })
-      this.setData({ isPlaying: false })
-    })
-    audioCtx.play()
+  /** 展开/收起某题的听力原文（未收录原文时改为展示答案） */
+  toggleReveal(e: any) {
+    const qi = Number(e.currentTarget.dataset.qi)
+    const revealedMap: Record<number, boolean> = { ...this.data.revealedMap }
+    if (revealedMap[qi]) delete revealedMap[qi]
+    else revealedMap[qi] = true
+    this.setData({ revealedMap })
   },
 
   select(e: any) {
@@ -111,7 +126,6 @@ Page({
   hideResult() { this.setData({ showResult: false }) },
 
   goBack() {
-    if (audioCtx) { audioCtx.stop(); audioCtx.destroy(); audioCtx = null }
     wx.navigateBack()
   },
 })
