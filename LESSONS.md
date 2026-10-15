@@ -10,7 +10,15 @@
 
 ## WXML 模板
 
-4. **不要在 WXML 表达式里调方法**：`.indexOf()`、`?.`、`??`、`Math.min()`、`Math.max()` 全不支持。必须预计算为布尔数组/字符串，然后直接引用数据字段。
+4. **不要在 WXML 表达式里调方法**：`.includes()`、`.indexOf()`、`?.`、`??`、`Math.min()`、`Math.max()` 全不支持。必须预计算为布尔数组/映射表，然后直接引用数据字段（`flags[pi]`、`map[key]`）。
+
+   > ⚠️ 这条已经写过一次，2026-10 重写听力页时**又踩了一遍**：写了 `{{revealed.includes(pi) ? 'open' : ''}}`。
+   > 表现是**点击完全没反应**——表达式失效导致 class 加不上、按钮文字也不变，而事件绑定本身是正确的，
+   > 极易误判成"事件没触发"。改用 `revealedMap[pi]` 后正常。
+   > 同一轮还发现 `listening.wxml` 里 `completedPassages.includes(item.id)` 也是这个问题，
+   > 意味着「NEW / 🔥热门」徽章一直在**无条件显示**，已完成的套数也照显示——静默失效很难察觉。
+   >
+   > **结论：动 WXML 之前先读本文件。**
 
 5. **WXML 没有 HTML 标签**：`<h1>`、`<p>`、`<div>` 等会导致 500 编译错误。只能用微信原生组件：`<view>`、`<text>`、`<image>`、`<scroll-view>`、`<swiper>`、`<rich-text>`。
 
@@ -30,11 +38,15 @@
 
 11. **`project.private.config.json` 的代理设置会被重置**：DevTools 更新后，代理设置可能从"不使用系统代理"变回默认值，导致网络请求超时。每次更新后检查 设置 → 代理。
 
-## 音频播放
+## 音频播放（⚠️ 已废弃 — 2026-10 听力模块下线音频，以下仅供回溯）
 
 12. **`InnerAudioContext` 设置顺序**：必须先设 `src` 再设 `playbackRate`，否则部分版本会静音。
 
 13. **Railway 冷启动超时**：Railway 免费实例空闲后进入休眠，首次请求需要 30+ 秒。解决：app 启动时发一次 `/health` 预唤醒；音频播放失败后 2s 自动重试。
+
+    > 遗留问题：`app.ts` 启动时仍会请求 `/health`。域名不通时会报
+    > `net::ERR_CONNECTION_REFUSED`（不影响听力页，但 AI 批改/词典会不可用）。
+    > 排查顺序：ECS 是否存活 → 开发者工具「设置 → 代理」是否被重置成系统代理。
 
 ## 设计模式
 
@@ -63,3 +75,29 @@
 23. **InnerAudioContext 无法携带 Authorization 头**：小程序音频播放走系统原生组件，不能加自定义 HTTP header。音频路由（`/audio/full/`、`/audio/segment/`、`/audio/from/`）若在鉴美白名单里，会返回 401 导致无声。解决方案：音频路由不纳入 PROTECTED_PATHS，仅保护 AI/翻译等付费 API。
 
 24. **DeepSeek 有时返回 markdown 包裹的 JSON**：`correct_writing`、`correct_translation`、`correct_paragraph` 等端点收到 `\`\`\`json\n{...}\n\`\`\`` 格式的响应，直接 `JSON.parse` 会抛 SyntaxError。必须先用正则 `/```(?:json)?\s*([\s\S]*?)```/` 剥离代码块再解析。
+
+## 逻辑与数据（2026-10 新增）
+
+25. **短路守卫写反会把"防御"变成"崩溃源"**：`profile.ts` 里写的是
+    `if (!p && p.correctAnswers) continue`，本意是"找不到或没答案就跳过"，但用 `&&` 时
+    只要 `p` 找到了条件就为假 → 继续往下走 → `Object.keys(p.correctAnswers)` 在
+    `correctAnswers` 为 `undefined` 时抛 `Cannot convert undefined or null to object`。
+
+    **同一个 bug 有两种崩法**：`p` 存在但缺字段 → `Object.keys(undefined)`；
+    `p` 不存在 → `Cannot read properties of undefined`。两种情况都该用 `||`。
+
+    **教训**：守卫条件要按"任一不满足就退出"写（`||`），不要按"两个都出问题才退出"写（`&&`）。
+    同类逻辑在 `statistics.ts` 里写对了 `||`，两处写法不一致本身就是信号。
+
+26. **数据抽取优先选"共享结构"而不是"逐条冗余"**：听力原文一段材料被 5-10 道题共用。
+    若按旧约定写进每题（`sentences[].transcript`），2 套就要 +112 KB，30 套约 +1.6 MB，
+    直接突破 2MB 主包上限。改为 `materials` 分块存一份后降到 **14.4 KB/套**。
+
+27. **外部素材的格式不统一是常态，别按一个样本写解析器**：解析 Markdown 里听力原文的标签
+    至少有三种——`【听力原文】`、`# 听力原文&译文`、以及直接跟在 `# News Report One` 下的英文段落。
+    只按第一种搜会得出"只有 5 个文件有原文"的错误结论（实际 32/58 个都有）。
+    **先跑覆盖率统计，再动手写解析。**
+
+28. **抽取器要输出报告而不是直接写数据**：先出 `报告 → 人工抽查 → 再注入`。
+    抽查高亮句是否命中答案出处（如 Q6 选项 About 33 / About 94，高亮句含
+    "94 percent ... 35 patients"）能快速判断抽取质量。

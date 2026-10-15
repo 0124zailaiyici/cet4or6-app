@@ -5,7 +5,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org)
 [![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?logo=railway)](https://railway.app)
 
-专为大学生设计的英语四级（CET-4）备考微信小程序。包含 **2015-2025 年历年真题**、**AI 作文批改**、**智能词典**、**逐句精听**等完整备考功能。
+专为大学生设计的英语四级（CET-4）备考微信小程序。包含 **2015-2025 年历年真题**、**AI 作文批改**、**智能词典**、**听力原文精读**等完整备考功能。
 
 ---
 
@@ -13,7 +13,7 @@
 
 | 模块 | 说明 |
 |------|------|
-| 🎧 听力训练 | 33 套真题听力，逐句播放 + 原文对照 |
+| 🎧 听力训练 | 30 套真题听力题，原文默认隐藏、点击展开对照 + 关键句高亮 |
 | 📖 阅读理解 | 148 篇真题阅读（选词填空/段落匹配/仔细阅读） |
 | ✍️ 翻译练习 | 70 篇真题翻译，官方参考译文对照 |
 | 📝 写作训练 | 67 道真题写作 + 句型急救包（15 个四级核心句型） |
@@ -47,7 +47,7 @@
 | AI 服务 | DeepSeek API / Ollama（本地模型）|
 | 部署平台 | 阿里云 ECS / Nginx / Let's Encrypt |
 | 词典 API | FreeDictionary API · MyMemory Translation API |
-| TTS | 有道词典语音 / Google TTS 回退 |
+| TTS | 有道词典语音（仅词典 / 单词发音用）|
 
 ## 项目结构
 
@@ -59,7 +59,7 @@ cet4or6-app/
 │   ├── app.wxss              # 全局样式
 │   ├── pages/                # 24 个页面
 │   │   ├── index/            # 首页
-│   │   ├── listening/        # 听力训练
+│   │   ├── listening/        # 听力原文精读（题目 + 按需展开原文）
 │   │   ├── reading/          # 阅读理解
 │   │   ├── writing/          # 写作训练（含 AI 批改）
 │   │   ├── translation/      # 翻译练习
@@ -75,7 +75,7 @@ cet4or6-app/
 │   │   ├── feedback/         # 反馈
 │   │   └── guide/            # 新手引导
 │   ├── data/                 # 真题数据（TS/JSON）
-│   │   ├── listening.ts      # 33 套听力数据
+│   │   ├── listening.ts      # 30 套听力数据（题目/答案/原文分块）
 │   │   ├── readings.ts       # 148 篇阅读数据
 │   │   ├── writings.ts       # 67 道写作题
 │   │   ├── translations.ts   # 70 篇翻译题
@@ -87,12 +87,12 @@ cet4or6-app/
 │   │   └── theme.ts          # 深色模式
 │   └── icons/                # TabBar 图标
 ├── server/                   # Node.js 服务端
-│   ├── server.js             # Express 主服务（AI/TTS/词典）
-│   ├── audio/                # 45 个听力 MP3
+│   ├── server.js             # Express 主服务（AI/词典/TTS）
 │   ├── .env.example          # 环境变量模板
 │   ├── dict_base.json        # 基础词典缓存
 │   ├── dict_cache.json       # AI 词典缓存（自动生成）
 │   └── package.json
+├── scripts/                  # 数据清洗与部署脚本
 ├── nixpacks.toml             # Railway 部署配置
 ├── tsconfig.json             # TypeScript 配置
 ├── project.config.json       # 微信开发者工具配置
@@ -167,8 +167,11 @@ AI 功能可选两种后端，配置在 `server/.env`：
 ## 数据来源
 
 - 真题听力/阅读/翻译/写作数据整理自 **2015–2025 年 CET-4 真题**
-- 听力音频来源：历年 CET-4 真题听力（45 个 MP3）
+- 听力原文（transcript）从历年**答案解析**中抽取，脚本见 `tmp/extract_transcript.js`
 - 词典数据：FreeDictionary API + MyMemory Translation API + AI 补充释义
+
+> ⚠️ 听力模块已下线音频播放，改为**文本精读**：题目 + 答案 + 按需展开的原文。
+> 原文覆盖仍在补齐中（当前 4/30 套），详见 [数据缺失清单.md](数据缺失清单.md)。
 
 ## 项目状态
 
@@ -180,7 +183,9 @@ AI 功能可选两种后端，配置在 `server/.env`：
 | 2015-2025 真题数据入库 | ✅ |
 | 阿里云 ECS 线上部署 | ✅ |
 | 自定义域名 + HTTPS | ✅ |
-| README | ✅ |
+| 听力模块改为原文精读（去音频） | ✅ |
+| 听力原文补齐（4/30 套） | 🚧 进行中 |
+| 陈旧构建产物清理 | 🚧 待处理 |
 
 ## License
 
