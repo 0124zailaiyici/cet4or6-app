@@ -1,9 +1,9 @@
 import readingsData from '../../data/readings'
-import listeningData from '../../data/listening'
-import writingsData from '../../data/writings'
-import translationsData from '../../data/translations'
-import { scoreWriting, scoreTranslation } from '../../utils/scorer'
-import { applyTheme, getDarkMode } from '../../utils/theme'
+import listeningData from '../../../data/listening'
+import writingsData from '../../../data/writings'
+import translationsData from '../../../data/translations'
+import { scoreWriting, scoreTranslation } from '../../../utils/scorer'
+import { applyTheme, getDarkMode } from '../../../utils/theme'
 
 interface IExamSet {
   id: string
@@ -204,7 +204,7 @@ Page<IExamData, IExamMethods>({
   },
 
   goReading() {
-    wx.navigateTo({ url: '/pages/exam/exam-reading/exam-reading' })
+    wx.navigateTo({ url: '/packageReading/pages/exam/exam-reading/exam-reading' })
   },
   goListening() {
     wx.navigateTo({ url: '/pages/exam/exam-listening/exam-listening' })

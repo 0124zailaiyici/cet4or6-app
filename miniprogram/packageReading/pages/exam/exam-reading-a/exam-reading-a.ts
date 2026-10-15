@@ -1,6 +1,6 @@
 import readingsData from '../../../data/readings'
 import readingAnnotations from '../../reading/reading_annotations'
-import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { applyTheme, getDarkMode } from '../../../../utils/theme'
 
 Page({
   data: {

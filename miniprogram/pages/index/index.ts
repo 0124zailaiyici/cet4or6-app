@@ -186,5 +186,5 @@ Page<IHomeData, IHomeMethods>({
 
   quickListen() { wx.navigateTo({ url: '/pages/listening/listening' }) },
   quickVocab() { wx.switchTab({ url: '/pages/vocab/vocab' }) },
-  quickReading() { wx.navigateTo({ url: '/pages/reading/reading' }) },
+  quickReading() { wx.navigateTo({ url: '/packageReading/pages/reading/reading' }) },
 })

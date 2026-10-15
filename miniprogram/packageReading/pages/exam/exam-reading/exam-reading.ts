@@ -1,5 +1,5 @@
 import readingsData from '../../../data/readings'
-import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { applyTheme, getDarkMode } from '../../../../utils/theme'
 
 Page({
   data: {
@@ -22,7 +22,7 @@ Page({
     const type = e.currentTarget.dataset.type
     const map: any = { A: 'exam-reading-a', B: 'exam-reading-b', C: 'exam-reading-c' }
     const page = map[type]
-    if (page) wx.navigateTo({ url: `/pages/exam/${page}/${page}?id=${id}` })
+    if (page) wx.navigateTo({ url: `/packageReading/pages/exam/${page}/${page}?id=${id}` })
   },
 
   goBack() { wx.navigateBack() },

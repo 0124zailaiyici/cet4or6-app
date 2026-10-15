@@ -76,7 +76,7 @@
     <view class="gi mc-listening" data-url="/pages/listening/listening" catchtap="goTo">
       <text class="gi-e">🎵</text><text class="gi-n">听力</text>
     </view>
-    <view class="gi mc-reading" data-url="/pages/reading/reading" catchtap="goTo">
+    <view class="gi mc-reading" data-url="/packageReading/pages/reading/reading" catchtap="goTo">
       <text class="gi-e">📖</text><text class="gi-n">阅读</text>
     </view>
     <view class="gi mc-translation" data-url="/pages/translation/translation" catchtap="goTo">
@@ -97,7 +97,7 @@
     <view class="gi mc-statistics" data-url="/pages/statistics/statistics" catchtap="goTo">
       <text class="gi-e">📊</text><text class="gi-n">统计</text>
     </view>
-    <view class="gi mc-exam" data-url="/pages/exam/exam" catchtap="goTo">
+    <view class="gi mc-exam" data-url="/packageReading/pages/exam/exam" catchtap="goTo">
       <text class="gi-e">📋</text><text class="gi-n">模拟考</text>
     </view>
   </view>

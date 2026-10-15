@@ -1,4 +1,4 @@
-import readingsData from '../../data/readings'
+import readingsIndex from '../../data/readings_index'
 import listeningData from '../../data/listening'
 import { calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
@@ -29,7 +29,7 @@ Page({
       if (sd.readingAnswers) {
         for (const pidStr of Object.keys(sd.readingAnswers)) {
           const ans = sd.readingAnswers[Number(pidStr)]
-          const p = (readingsData as any[]).find((r: any) => r.id === Number(pidStr))
+          const p = (readingsIndex as any[]).find((r: any) => r.id === Number(pidStr))
           if (!p || !p.correctAnswers || !ans || !ans.cAnswers) continue
           for (const qi of Object.keys(p.correctAnswers)) {
             if (p.correctAnswers[qi] === (ans.cAnswers as any)[Number(qi)]) correct++

@@ -8,6 +8,7 @@
         <text class="rh-sub">{{readings.length}} 篇阅读材料</text>
       </view>
     </view>
+    <view class="r-gap" wx:if="{{hiddenCount > 0}}">另有 {{hiddenCount}} 篇老真题缺少权威答案，已暂时下架</view>
     <view class="rlist">
       <view class="rcard" wx:for="{{readings}}" wx:key="id" data-id="{{item.id}}" catchtap="select">
         <view class="rc-badge rc-{{item.sectionType}}">{{item.sectionType === 'A' ? '选词' : item.sectionType === 'B' ? '匹配' : '精读'}}</view>

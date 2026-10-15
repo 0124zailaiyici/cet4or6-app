@@ -1,4 +1,4 @@
-import readingsData from '../../data/readings'
+import readingsIndex from '../../data/readings_index'
 import listeningData from '../../data/listening'
 import { calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
@@ -66,7 +66,7 @@ Page<IStatData, IStatMethods>({
       if (type === 'reading' && sd.readingAnswers) {
         for (const pidStr of Object.keys(sd.readingAnswers)) {
           const ans = sd.readingAnswers[Number(pidStr)]
-          const passage = (readingsData as any[]).find((r: any) => r.id === Number(pidStr))
+          const passage = (readingsIndex as any[]).find((r: any) => r.id === Number(pidStr))
           if (!passage || !passage.correctAnswers || !ans || !ans.cAnswers) continue
           for (const qi of Object.keys(passage.correctAnswers)) {
             if (passage.correctAnswers[qi] === (ans.cAnswers as any)[Number(qi)]) correct++

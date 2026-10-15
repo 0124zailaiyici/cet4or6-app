@@ -1,7 +1,7 @@
 import readingsData from '../../data/readings'
 import readingAnnotations from './reading_annotations'
-import { applyTheme, getDarkMode } from '../../utils/theme'
-import { doCheckIn } from '../../utils/checkin'
+import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { doCheckIn } from '../../../utils/checkin'
 
 interface IReadingItem {
   id: number
@@ -38,6 +38,7 @@ interface IResultItem {
 
 interface IReadingData {
   readings: IReadingItem[]
+  hiddenCount: number
   current: IReadingItem | null
   currentQ: number
   passagePage: number
@@ -52,6 +53,7 @@ interface IReadingData {
   activeStmt: number | null
   matchCount: number
   availLetters: string[]
+  bLetters: string[]
   cAnswers: Record<number, string>
   cSelIdx: number
   compactOpts: boolean
@@ -84,6 +86,7 @@ interface IReadingData {
 }
 
 interface IReadingMethods {
+  isAnswerable(r: IReadingItem): boolean
   select(e: WechatMiniprogram.TouchEvent): void
   back(): void
   prevQ(): void
@@ -131,6 +134,7 @@ interface IReadingMethods {
 Page<IReadingData, IReadingMethods>({
   data: {
     readings: [],
+    hiddenCount: 0,
     current: null,
     currentQ: 0,
     passagePage: 0,
@@ -148,6 +152,9 @@ Page<IReadingData, IReadingMethods>({
     activeStmt: null,
     matchCount: 0,
     availLetters: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'],
+    /** 当前 B 篇的段落字母全集。段落数不固定（A–J 到 A–P 都出现过），
+     *  写死 14 个会让 O/P 段的题根本选不到答案，所以按正文动态推导。 */
+    bLetters: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'],
     cAnswers: {},
     cSelIdx: -1,
     compactOpts: false,
@@ -176,10 +183,21 @@ Page<IReadingData, IReadingMethods>({
     activeBlankHint: ''
   },
 
+  /** 只有答案键完整的篇目才可作答。少部分老真题（2015 年等）没有权威答案源，
+   *  留在列表里只会让用户点进去看到"暂无题目可答"，或做了全对却判 0 分。 */
+  isAnswerable(r: IReadingItem): boolean {
+    const n = Object.keys(r.correctAnswers || {}).length
+    if (r.sectionType === 'A') return n === 10 && /(2[6-9]|3[0-5])/.test(String(r.passage || ''))
+    if (r.sectionType === 'B') return n === 10 && (r.questions || []).length === 10
+    if (r.sectionType === 'C') return n === 5 && (r.questions || []).length === 5 && (r.choices || []).length === 5
+    return false
+  },
+
   onLoad(options?: { examMode?: string }) {
     if (options && options.examMode === '1') this.setData({ examMode: true })
-    const readings = readingsData as unknown as IReadingItem[]
-    this.setData({ readings })
+    const all = readingsData as unknown as IReadingItem[]
+    const readings = all.filter(r => this.isAnswerable(r))
+    this.setData({ readings, hiddenCount: all.length - readings.length })
     this.refreshCompletionMap()
   },
 
@@ -224,6 +242,10 @@ Page<IReadingData, IReadingMethods>({
       if (item.sectionType === 'B' && item.questions.length > 0) {
         for (let i = 0; i < item.questions.length; i += 5) bPages.push(item.questions.slice(i, i + 5))
       }
+      // B 篇段落数每套不同（A–J .. A–P），字母表按实际段落数推导
+      const bLetters = item.sectionType === 'B'
+        ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').slice(0, Math.max(paras.length, 14))
+        : []
       const isSubmitted = !!(saved && (saved as any).submitted)
       const st = item.sectionType
       const maxScore = st === 'A' ? 10 : st === 'B' ? 10 : 5
@@ -257,7 +279,8 @@ Page<IReadingData, IReadingMethods>({
         bStmtPage: 0, bStmtPages: bPages,
         matchAnswers: matchSaved,
         activeStmt: null,
-        availLetters: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'].filter(l => !Object.values(matchSaved).includes(l)),
+        availLetters: bLetters.filter(l => !Object.values(matchSaved).includes(l)),
+        bLetters,
         cAnswers: cAnswerSaved,
         cSelIdx: (() => {
           const sl = cAnswerSaved[0]
@@ -415,7 +438,9 @@ Page<IReadingData, IReadingMethods>({
       const para = slice[i]
       const paraIdx = start + i
       if (st === 'A') {
-        const re = /\b(\d{2})\b/g
+        // 只认 26–35 这几个空号。原来用 /\b(\d{2})\b/ 会把正文里任意两位数
+        // （如 "50%"、"31%"、"1980s" 里的片段）也当成空格，多出点不动的空。
+        const re = /\b(2[6-9]|3[0-5])\b/g
         let last = 0, m: RegExpExecArray | null
         while ((m = re.exec(para)) !== null) {
           if (m.index > last) this.tokenizeToSegments(para.slice(last, m.index), segments, vocab, paraIdx)
@@ -611,10 +636,10 @@ Page<IReadingData, IReadingMethods>({
     if (s.submitted && s.showResult) {
       return {
         title: `📖 阅读理解 ${s.score}/${s.totalScore} — 我在四级备考助手做题中！`,
-        path: '/pages/reading/reading',
+        path: '/packageReading/pages/reading/reading',
       }
     }
-    return { title: '📖 四级备考助手 — 阅读理解', path: '/pages/reading/reading' }
+    return { title: '📖 四级备考助手 — 阅读理解', path: '/packageReading/pages/reading/reading' }
   },
 
   jumpToParagraph(e: WechatMiniprogram.TouchEvent) {
@@ -661,7 +686,7 @@ Page<IReadingData, IReadingMethods>({
           submitted: false, score: 0, showResult: false, resultItems: [],
           blankAnswers: {}, usedFlags: [], activeBlank: null,
           matchAnswers: {}, matchCount: 0, activeStmt: null,
-          availLetters: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'],
+          availLetters: this.data.bLetters,
           cAnswers: {}, cSelIdx: -1,
           highlightedPara: -1,
           scrollToResult: ''
@@ -834,7 +859,7 @@ Page<IReadingData, IReadingMethods>({
     const ma = { ...this.data.matchAnswers }
     if (ma[stmt] === letter) { delete ma[stmt] }
     else { ma[stmt] = letter }
-    const avail = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'].filter(l => !Object.values(ma).includes(l))
+    const avail = this.data.bLetters.filter(l => !Object.values(ma).includes(l))
     this.setData({ matchAnswers: ma, activeStmt: null, availLetters: avail, matchCount: Object.keys(ma).length })
     this.saveMatch()
   },
@@ -844,7 +869,7 @@ Page<IReadingData, IReadingMethods>({
     const idx = parseInt(e.currentTarget.dataset.idx as string)
     const ma = { ...this.data.matchAnswers }
     delete ma[idx]
-    const avail = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'].filter(l => !Object.values(ma).includes(l))
+    const avail = this.data.bLetters.filter(l => !Object.values(ma).includes(l))
     this.setData({ matchAnswers: ma, availLetters: avail, matchCount: Object.keys(ma).length })
     this.saveMatch()
   },

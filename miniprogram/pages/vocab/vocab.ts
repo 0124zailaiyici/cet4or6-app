@@ -1,4 +1,4 @@
-import readingsData from '../../data/readings'
+import vocabExtracted, { VOCAB_SOURCES } from '../../data/vocab_extracted'
 import { applyTheme, getDarkMode } from '../../utils/theme'
 import { lookupWord, aiTranslateWord, translateTextBatch, translateText, generateSentence } from '../../utils/api'
 
@@ -762,16 +762,10 @@ const ACHS: IAch[] = [
 
 const EXTRACTED_CACHE_KEY = 'vocab_extracted_words'
 const EXTRACTED_VER_KEY = 'vocab_extracted_ver'
-const EXTRACTED_VER = 7
+const EXTRACTED_VER = 8
 
 const TRANSLATION_VER_KEY = 'vocab_translation_ver'
 const TRANSLATION_VER = 1
-
-function stem(w: string): string {
-  const stems = [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ied$/, 'y'), w.replace(/ed$/, ''), w.replace(/ing$/, ''), w.replace(/ings$/, ''), w.replace(/ly$/, '')]
-  for (const s of stems) { if (WORD_BANK[s]) return s }
-  return w
-}
 
 function extractWords(): IVocabWord[] {
   const ver = wx.getStorageSync(EXTRACTED_VER_KEY) as number | undefined
@@ -779,40 +773,25 @@ function extractWords(): IVocabWord[] {
   const cached = wx.getStorageSync(EXTRACTED_CACHE_KEY) as IVocabWord[] | undefined
   if (cached && cached.length) return cached
 
-  const wordMap: Record<string, IVocabWord> = {}
-  for (const r of readingsData as Array<{ passage?: string; title?: string }>) {
-    const passage = r.passage || ''
-    const source = r.title || ''
-    const sentences = passage.split(/(?<=[.?!])\s+/)
-    const clean = passage.replace(/[^a-zA-Z]/g, ' ')
-    const tokens = [...new Set(clean.toLowerCase().split(/\s+/).filter(w => w.length >= 3))]
-    for (const t of tokens) {
-      const known = WORD_BANK[t] || WORD_BANK[stem(t)]
-      if (!known) continue
-      if (wordMap[t]) {
-        if (wordMap[t].source.indexOf(source) === -1) wordMap[t].source += ' / ' + source
-        continue
-      }
-      const ctx = (sentences.find(s => s.toLowerCase().includes(t)) || '').replace(/[\s\u00A0]+/g, ' ').trim()
-      wordMap[t] = {
-        word: t,
-        phonetic: known.phonetic || '',
-        definition: '',
-        chn: known.definition || '',
-        source,
-        sourceShort: source,
-        context: ctx.trim(),
-        contextCn: '',
-        audioUrl: '',
-        status: 'new',
-        correctStreak: 0,
-        growth: 0,
-        stars: 0,
-        lastReviewDate: '',
-      }
-    }
-  }
-  const result = Object.values(wordMap)
+  // 词表由 tmp/gen_main_index.js 从分包正文预生成。
+  // 主包无法 require 分包模块，所以不能在运行时扫 readingsData；预生成顺带
+  // 省掉了首开时遍历 880KB 正文的开销。
+  const result: IVocabWord[] = vocabExtracted.map(([word, phonetic, chn, si, context]) => ({
+    word,
+    phonetic,
+    definition: '',
+    chn,
+    source: VOCAB_SOURCES[si] || '',
+    sourceShort: VOCAB_SOURCES[si] || '',
+    context,
+    contextCn: '',
+    audioUrl: '',
+    status: 'new',
+    correctStreak: 0,
+    growth: 0,
+    stars: 0,
+    lastReviewDate: '',
+  }))
   wx.setStorageSync(EXTRACTED_CACHE_KEY, result)
   wx.setStorageSync(EXTRACTED_VER_KEY, EXTRACTED_VER)
   return result

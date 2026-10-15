@@ -1,6 +1,6 @@
 import readingsData from '../../../data/readings'
 import readingAnnotations from '../../reading/reading_annotations'
-import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { applyTheme, getDarkMode } from '../../../../utils/theme'
 
 Page({
   data: {
@@ -38,6 +38,8 @@ Page({
     const app = getApp<IAppOption>()
     const ans = app.globalData.studyData.readingAnswers[id] || {}
     const paras = fmtBPassage(p.passage || '')
+    // 段落数每套不同（A–J .. A–P），字母表按实际段落数推导，不能写死 14 个
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').slice(0, Math.max(paras.length, 14))
     const paraPages = splitBParas(paras)
     const stmtPages = splitBStmts(p.questions || [])
     let submitted = false, stmtResults: Record<number, string> = {}, letterResults: Record<string, string> = {}, resultItems: any[] = [], correctCount = 0
@@ -58,9 +60,10 @@ Page({
         resultItems.push({ label: `#${qi + 36}`, questionStem: (p.questions || [])[qi] || '', userAnswer: ua || '未选', correctAnswer: `第${correctLetter}段`, isCorrect, locate: annot && annot.qLocate && annot.qLocate[String(qi)] || '', hint: annot && annot.qHint && annot.qHint[String(qi)] || '' })
       })
     }
-    const avail = this.data.letters.filter((l: string) => !Object.values(ma).includes(l))
+    const avail = letters.filter((l: string) => !Object.values(ma).includes(l))
     this.setData({
       passage: { ...p, _ans: ans, _ma: ma },
+      letters,
       _paraPages: paraPages,
       _paraPageIdx: 0,
       _curParas: paraPages[0] || [],
