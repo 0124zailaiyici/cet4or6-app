@@ -34,7 +34,9 @@ Page({
     const app = getApp<IAppOption>()
     const setId = app.globalData.examSet
     const passages = listeningData as any[]
-    const passage = (setId === '2019062' ? passages[1] : passages[0]) || null
+    // 按选中的套号在标题里找，不能写死 passages[0]/[1]：
+    // 那样不管从哪一套进模拟考，看到的听力都是同一套。
+    const passage = passages.find((l: any) => String(l.title || '').includes(setId)) || null
     if (!passage) { wx.showToast({ title: '暂无听力题', icon: 'none' }); return }
 
     const questions: IListeningQ[] = []

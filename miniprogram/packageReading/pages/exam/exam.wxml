@@ -4,8 +4,14 @@
     <view class="topbar"><view class="h1">模拟考试</view><text class="sub">选一套真题，计时模拟真实考场</text></view>
     <block wx:for="{{examSets}}" wx:key="id">
       <view class="card">
-        <view class="c-row"><text class="t">{{item.label}}</text><text wx:if="{{_takenSets[item.id]}}" class="badge" style="background:#81c784">已考 ✓</text><text wx:else class="badge">已导入</text></view>
-        <view class="tags"><text class="tg">写作</text><text class="tg">听力</text><text class="tg">阅读</text><text class="tg">翻译</text></view>
+        <view class="c-row"><text class="t">{{item.label}}</text><text wx:if="{{_takenSets[item.id]}}" class="badge" style="background:#81c784">已考 ✓</text></view>
+        <view class="tags">
+          <text class="tg">写作</text>
+          <text class="tg" wx:if="{{item.listeningCount > 0}}">听力 {{item.listeningCount}}题</text>
+          <text class="tg" wx:if="{{item.readingCount > 0}}">阅读 {{item.readingCount}}篇</text>
+          <text class="tg tg-miss" wx:else>阅读 暂无</text>
+          <text class="tg">翻译</text>
+        </view>
         <view class="tags"><text class="tg">125分钟</text><text class="tg">自动评分</text></view>
         <view class="c-actions">
           <view class="start" data-set-id="{{item.id}}" catchtap="startExam">{{_takenSets[item.id] ? '重新考试' : '开始考试'}}</view>

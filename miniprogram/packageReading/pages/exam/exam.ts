@@ -10,6 +10,8 @@ interface IExamSet {
   label: string
   readingIds: number[]
   listeningId: number | null
+  readingCount: number
+  listeningCount: number
 }
 
 interface IExamData {
@@ -82,19 +84,28 @@ Page<IExamData, IExamMethods>({
     const rData = readingsData as any[]
     // Build exam sets from available listening data
     for (const l of lData) {
-      if (!l.audioUrl || !l.correctAnswers) continue
+      // 音频下线后 audioUrl 已被剥离，不能再拿它当条件；老数据也没有顶层 correctAnswers。
+      // 判据改成"这套听力到底有没有可作答的答案"。
+      const am = listeningAnswerMap(l)
+      const listeningCount = Object.keys(am).length
+      if (listeningCount === 0) continue
       // Extract year-month-set from title
       const m = l.title.match(/(\d{4})(\d{2})(\d)/)
       if (!m) continue
       const y = m[1], mo = m[2], s = m[3]
       const prefix = `${y}${mo}${s}`
       const label = `${y}年${mo}月 第${s}套`
-      // Find matching reading entries by title
-      const rIds = rData.filter((r: any) => r.title && r.title.includes(prefix)).map((r: any) => r.id)
+      // Find matching reading entries by title, skipping ones with incomplete answer keys
+      const rIds = rData
+        .filter((r: any) => r.title && r.title.includes(prefix) && isAnswerableReading(r))
+        .map((r: any) => r.id)
       // If no reading match found, still try to include the set (with empty reading)
       const setId = prefix
       if (!sets.find((x: IExamSet) => x.id === setId)) {
-        sets.push({ id: setId, label, readingIds: rIds, listeningId: l.id })
+        sets.push({
+          id: setId, label, readingIds: rIds, listeningId: l.id,
+          readingCount: rIds.length, listeningCount,
+        })
       }
     }
     // Sort by year descending (newest first)
@@ -190,10 +201,11 @@ Page<IExamData, IExamMethods>({
       const lid = this.data.currentSet.listeningId
       const lans = la[lid]
       const passage = (listeningData as any[]).find((l: any) => l.id === lid)
-      if (passage && passage.correctAnswers) {
-        lt = Object.keys(passage.correctAnswers).length
+      if (passage) {
+        const am = listeningAnswerMap(passage)
+        lt = Object.keys(am).length
         if (lans) {
-          for (const k of Object.keys(passage.correctAnswers)) {
+          for (const k of Object.keys(am)) {
             if (lans[Number(k)] !== undefined) ld++
           }
         }
@@ -268,19 +280,20 @@ Page<IExamData, IExamMethods>({
 
     if (set.listeningId) {
       const passage = lData.find((l: any) => l.id === set.listeningId)
-      if (passage && passage.correctAnswers) {
-        const ca = passage.correctAnswers || {}
+      if (passage) {
+        const am = listeningAnswerMap(passage)
         const lans = la[set.listeningId] || {}
-        listeningTotal = Object.keys(ca).length
-        Object.keys(ca).forEach(k => {
-          const idx = Number(k)
-          const letterIdx = { A: 0, B: 1, C: 2, D: 3 }[ca[k] as string]
-          if (lans[idx] === letterIdx) listeningScore++
-        })
-        listeningResults.push({ title: '听力理解', score: listeningScore, total: listeningTotal })
-        ;(lans as any).submitted = true
-        ;(lans as any).score = listeningScore
-        ;(lans as any).totalScore = listeningTotal
+        listeningTotal = Object.keys(am).length
+        for (const k of Object.keys(am)) {
+          const qi = Number(k)
+          if (lans[qi] === LETTER_IDX[am[qi]]) listeningScore++
+        }
+        if (listeningTotal > 0) {
+          listeningResults.push({ title: '听力理解', score: listeningScore, total: listeningTotal })
+          ;(lans as any).submitted = true
+          ;(lans as any).score = listeningScore
+          ;(lans as any).totalScore = listeningTotal
+        }
       }
     }
 
@@ -362,12 +375,15 @@ Page<IExamData, IExamMethods>({
     const lRes: { title: string; score: number; total: number }[] = []
     if (set.listeningId) {
       const p = lData.find((l: any) => l.id === set.listeningId)
-      if (p && p.correctAnswers) {
-        const ca = p.correctAnswers
-        lt = Object.keys(ca).length
+      if (p) {
+        const am = listeningAnswerMap(p)
+        lt = Object.keys(am).length
         const lans = la[set.listeningId] || {}
-        Object.keys(ca).forEach(k => { const li = { A: 0, B: 1, C: 2, D: 3 }[ca[k] as string]; if (lans[Number(k)] === li) ls++ })
-        lRes.push({ title: '听力理解', score: ls, total: lt })
+        for (const k of Object.keys(am)) {
+          const qi = Number(k)
+          if (lans[qi] === LETTER_IDX[am[qi]]) ls++
+        }
+        if (lt > 0) lRes.push({ title: '听力理解', score: ls, total: lt })
       }
     }
 
@@ -425,6 +441,40 @@ Page<IExamData, IExamMethods>({
     this.setData({ phase: 'list', currentSet: null, _takenSets: this.computeTakenSets(this.data.examSets) })
   },
 })
+
+/**
+ * 听力答案有两种形态，必须都认：
+ *   - 老数据：顶层 correctAnswers = { 题号: 'A' }
+ *   - 重建后的 24 套：答案在 sentences[].answerKey，题号从 text 的 "Q5." 里取
+ * 与 exam-listening.ts 的取值顺序保持一致（句子级覆盖顶层）。
+ * 返回 { 题号: 选项字母 }。
+ */
+function listeningAnswerMap(l: any): Record<number, string> {
+  const out: Record<number, string> = {}
+  const ca = (l && l.correctAnswers) || {}
+  for (const k of Object.keys(ca)) out[Number(k)] = ca[k]
+  for (const s of ((l && l.sentences) || [])) {
+    const m = /^Q(\d+)\./.exec(String(s.text || ''))
+    if (!m) continue
+    if (s.answerKey) out[Number(m[1])] = s.answerKey
+  }
+  return out
+}
+
+const LETTER_IDX: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 }
+
+/**
+ * 与 reading.ts 的 isAnswerable 保持一致：答案键不完整的篇目不可作答。
+ * exam 页原先不过滤，会把 2015 年那批没有权威答案的篇目也算进套题里，
+ * 用户做完 10 个空却永远判 0 分。
+ */
+function isAnswerableReading(r: any): boolean {
+  const n = Object.keys(r.correctAnswers || {}).length
+  if (r.sectionType === 'A') return n === 10 && /(2[6-9]|3[0-5])/.test(String(r.passage || ''))
+  if (r.sectionType === 'B') return n === 10 && (r.questions || []).length === 10
+  if (r.sectionType === 'C') return n === 5 && (r.questions || []).length === 5 && (r.choices || []).length === 5
+  return false
+}
 
 function fmtTime(sec: number): string {
   const m = Math.floor(sec / 60)

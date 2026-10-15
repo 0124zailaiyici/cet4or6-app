@@ -9,6 +9,7 @@
 .badge { font-size: 20rpx; color: #ff6b8a; background: rgba(255,107,138,0.06); padding: 4rpx 14rpx; border-radius: 8rpx; }
 .tags { display: flex; gap: 8rpx; margin-bottom: 6rpx; }
 .tg { font-size: 20rpx; color: #8a7a9a; padding: 4rpx 14rpx; border-radius: 8rpx; background: #fff0f3; }
+.tg-miss { color: #b9aec4; background: #f4f1f6; }
 .start { margin-top: 12rpx; padding: 16rpx; border-radius: 14rpx; background: linear-gradient(135deg, #ff8fab, #ff6b8a); color: #fff; text-align: center; font-size: 28rpx; font-weight: 700; }
 .c-actions { display: flex; align-items: center; gap: 16rpx; margin-top: 12rpx; }
 .c-actions .start { flex: 1; margin-top: 0; }
