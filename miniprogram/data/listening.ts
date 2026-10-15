@@ -706,7 +706,123 @@ const listeningData = [
       "24": "D",
       "25": "B"
     },
-    "source": "CET-4 2015.06 第1套"
+    "source": "CET-4 2015.06 第1套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "At least 16 people were killed and up to 150 trapped under the rubble when a factory collapsed in an industrial area of Lahore in eastern Pakistan.",
+          "2": "It is not known what caused the collapse of the factory where plastic bags were manufactured."
+        },
+        "text": "At least 16 people were killed and up to 150 trapped under the rubble when a factory collapsed in an industrial area of Lahore in eastern Pakistan. Formerly several stories high, no part of the building remained standing after the disaster, and hundreds of rescue workers including soldiers have been picking through concrete and bricks to find survivors. Dozens have been pulled out alive. Many more remain trapped and with heavy machinery being used, search teams were striving to ensure that no one is hurt further in the rescue operation. It is not known what caused the collapse of the factory where plastic bags were manufactured. But reports suggest the building was still under construction and may have suffered damage in last week's earthquake that hit Afghanistan and Pakistan, leaving hundreds dead. 1. What is the news report mainly about? 2. What are the products of this factory?"
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "It is the same size as the iPhone 5 and 5s.",
+          "4": "An iPhone SE with 16 GB of storage will cost around \\$400."
+        },
+        "text": "The technology company Apple announced a new, smaller sized iPhone on Monday at a press conference in Cupertino, California. Apple head Tim Cook said customers had asked that the company continue making four-inch products. He said the new iPhone SE satisfies that demand. It is the same size as the iPhone 5 and 5s. But, the SE includes the better hardware of the most recent iPhone, the 6s. And, Apple is offering the iPhone SE for a lower price. An iPhone SE with 16 GB of storage will cost around $400. One with 64 GB will be about $100 more. The iPhone SE shares the same design and materials as the 5 and 5s. However, the new model adds a color choice: rose gold. The company also reported on its sustainability efforts to use 100% renewable energy at this facility. Currently, Apple says it uses renewable energy at 93% of its facilities. 3. What does iPhone SE share in common with iPhone 5 and 5s? 4. How much will an iPhone SE with 64 GB of storage cost?"
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "An experimental therapy uses a person's weak immune system to fight deadly blood cancers.",
+          "6": "In one study of 35 patients with a type of leukemia, 94 percent experienced a complete remission.",
+          "7": "The work by Hutchinson researchers increases this natural cancer-fighting ability."
+        },
+        "text": "An experimental therapy uses a person's weak immune system to fight deadly blood cancers. Stanley Riddell is a researcher at the Fred Hutchinson Cancer Research Center in the U.S. state of Washington. \"So, that's the one interesting thing about this. It doesn't require repeated treatments or repetitive cycles of chemotherapy,\" said Riddell. \"That's what I think in the future may be most important for patients—that it's a single treatment instead of many months of treatment.\" It has shown great promise in small trials with patients. In one study of 35 patients with a type of leukemia, 94 percent experienced a complete remission. 50 percent to 80 percent of patients with other blood cancers also saw a reduction in symptoms. Riddell said, \"This is encouraging because these are all patients who have failed all conventional therapies, including many kinds of bone marrow and stem cell transplants.\" Immune system cells usually fight invading viruses and bacteria. They can also combat cancer. But they are soon overwhelmed by the disease. The work by Hutchinson researchers increases this natural cancer-fighting ability. Using the immune system has also shown promise against skin cancer and some lung cancers. 5. What is the experimental therapy against blood cancer? 6. How many patients gained a complete remission in the small trials? 7. What have Hutchinson researchers contributed to according to the news report?"
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "M: Well, I understand that your company has a chemical processing plant.",
+          "9": "I'd like to speak to Mr.",
+          "10": "W: You're speaking to his personal assistant.",
+          "11": "Listen, let me suggest something."
+        },
+        "text": "W: Morning, this is TGC. M: Good morning. Er...Walter Berry here, calling from London. Could I speak to Mr. Grand, please? W: Who's calling, please? M: Walter Berry from London. W: What is it about, please? M: Well, I understand that your company has a chemical processing plant. My own company, LCP, Liquid Control Products, is a leader in safety from leaks in the field of chemical processing. I'd like to speak to Mr. Grand to discuss ways in which we could help TGC protect itself from such problems and save money at the same time. W: Yes, I see. Well, Mr. Grand is not available just now. M: Can you tell me when I could reach him? W: He is very busy for the next few days. Then he'll be away in New York. So it's difficult to give you a time. M: Could I speak to someone else, perhaps? W: Who, in particular? M: A colleague, for example. W: You're speaking to his personal assistant. I can deal with calls for Mr. Grand. M: Yes, well, could I ring him tomorrow? W: No, I'm sorry. He won't be free tomorrow. Listen, let me suggest something. You send us details of your products and services, together with references from other companies. And then we'll contact you. M: Yes, that's very kind of you. I have your address. W: Very good. Mr.... M: Berry. Walter Berry from LCP in London. W: Right, Mr. Berry. We look forward to hearing from you. M: Thank you. Goodbye. W: Bye. 8. What do we learn about the woman's company? 9. What do we learn about the man? 10. What is the woman's position in her company? 11. What does the woman suggest the man do?"
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: No, not really, although I've always listened to recordings of great orchestras from Europe.",
+          "13": "W: Yes, I began violin lessons at school when I was 6.",
+          "14": "When I was 15, I won a scholarship to a college in Paris.",
+          "15": "It was the chance of a lifetime."
+        },
+        "text": "M: Miss Yamada, did you ever think that you would find yourself living and working in the western world? W: No, not really, although I've always listened to recordings of great orchestras from Europe. M: So, you enjoyed classical music even when you were very young? W: Oh, yes. I was only a child. M: You were born in 1955. Is that right? W: Yes, I began violin lessons at school when I was 6. M: As young as that. Did you like it? W: Oh, yes. Very much. M: When did you first play on your own? I mean, when did you give your first performance? W: I think I was 8? No, 9. I just had my birthday a week before, and my father had bought me a new violin. I played a small piece at the school concert. M: Did you know then that you would become a professional violinist? W: Yes, I think so. I enjoyed playing the violin very much, and I didn't mind practicing, sometimes 3 or 4 hours a day. M: And when did you first come to Europe? W: I was very lucky. When I was 15, I won a scholarship to a college in Paris. That was for a 3-year course. M: How did your parents feel about that? W: I think they were pleased and worried at the same time. It was the chance of a lifetime. But of course, I would be thousands of miles from home. Anyway, I studied in Paris for 3 years, and then went back to Tokyo. 12. What do we know about the woman before she went to Europe? 13. What does the woman say about her music experience? 14. When did the woman go to Europe for the first time? 15. What does the woman say about her study in Paris?"
+      },
+      {
+        "name": "Passage One",
+        "questions": [
+          16,
+          17,
+          18
+        ],
+        "highlights": {
+          "16": "Most people are familiar with the works of William Shakespeare, one of the greatest English writers of the 16th and 17th centuries. Yet how many know Shakespeare, the person, the man behind the works?",
+          "17": "Probably not. Shakespeare's father was a respective man in Stratford-upon-Avon, a member of the town council.",
+          "18": "So Shakespeare did have at least an average education. Some parts of Shakespeare's life will always remain unknown."
+        },
+        "text": "What makes a person famous? This is a mystery that many people have carefully thought about. All kinds of myths surround the lives of well-known people. Most people are familiar with the works of William Shakespeare, one of the greatest English writers of the 16th and 17th centuries. Yet how many know Shakespeare, the person, the man behind the works? After centuries of research, scholars are still trying to discover Shakespeare's personal history. It is not easily found in his writings. Authors of the time could not protect their works. An acting company, for example, could change a play if they wanted to. Nowadays, writers have copyrights to protect their work. Many myths arose about Shakespeare. Some said he had no formal education. Others believed that he began his career by tending the horses of wealthy men. All of these myths are interesting, but are they true? Probably not. Shakespeare's father was a respective man in Stratford-upon-Avon, a member of the town council. He sent young William to grammar school. Most people of Elizabethan times did not continue beyond grammar school. So Shakespeare did have at least an average education. Some parts of Shakespeare's life will always remain unknown. The Great London Fire of 1666 burned many important documents that could've been a source of clues. We'll always be left with many questions and few facts. 16. What does the speaker say about William Shakespeare? 17. What do we learn about Shakespeare's father? 18. Why does the speaker say parts of Shakespeare's life will remain a mystery?"
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "While the majority of people you meet when travelling are sure to be friendly and welcoming, there are dangers—theft being the most common.",
+          "20": "As you prepare for your trip, make sure you have the right paperwork.",
+          "21": "When you get to your destination, use official transport."
+        },
+        "text": "Wherever you go and for whatever reason, it's important to be safe. While the majority of people you meet when travelling are sure to be friendly and welcoming, there are dangers—theft being the most common. Just as in your home country, do not expect everyone you meet to be friendly and helpful. It's important to prepare for your trip in advance and to take precautions while you are travelling. As you prepare for your trip, make sure you have the right paperwork. You don't want to get to your destination, only to find you have the wrong visa, or worse, that your passport isn't valid anymore. Also, make sure you travel with proper medical insurance so that if you are sick or injured during your travels, you'll be able to get treatment. If you want to drive while you're abroad, make sure you have an international driver's license. When you get to your destination, use official transport. Always go to bus and taxi stands. Don't accept rides from strangers who offer you a lift. If there's no meter in a taxi, agree on a price before you get in. If you prefer to stay in cheap hotels while travelling, make sure you can lock the door of your room from the inside. Finally, remember to simile. It's the friendliest and most sincere form of communication, and is sure to be understood in any part of the world. 19. What is mentioned as a most common danger when people go travelling abroad? 20. What is the most important thing to do when you prepare for your trip abroad? 21. What does the speaker suggest you do when you arrive at your destination?"
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "The British are supposed to be famous for laughing at themselves, but even their sense of humor has a limit, as the British retailer Gerald Ratner found out to his cost. When Ratner took over his father's chain of 130 jeweler shops in 1984, he introduced a very clear company policy.",
+          "23": "But in April of that year, Gerald Ratner made a big mistake. At a big meeting of top British businesspeople, he showed up and explained the secret of his success.",
+          "24": "But the British newspapers and the British public were not so amused. People felt insulted and stayed away from Ratner's shops.",
+          "25": "The British are supposed to be famous for laughing at themselves, but even their sense of humor has a limit, as the British retailer Gerald Ratner found out to his cost. When Ratner took over his father's chain of 130 jeweler shops in 1984, he introduced a very clear company policy."
+        },
+        "text": "The British are supposed to be famous for laughing at themselves, but even their sense of humor has a limit, as the British retailer Gerald Ratner found out to his cost. When Ratner took over his father's chain of 130 jeweler shops in 1984, he introduced a very clear company policy. He decided that his shops should sell down-market products at the lowest possible prices. It was a great success. The British public loved his cheap gold earrings and his tasteless silver ornaments. By 1991, Ratner's company had 2,400 shops and it was worth over 680 million pounds. But in April of that year, Gerald Ratner made a big mistake. At a big meeting of top British businesspeople, he showed up and explained the secret of his success. \"People say, how can we sell our goods for such a low price? I say, because they're absolute rubbish.\" His audience roared with laughter. But the British newspapers and the British public were not so amused. People felt insulted and stayed away from Ratner's shops. Sales fell and 6 months after his speech, Ratner's share price had fallen by 42 percent. The following year, things got worse, and Gerald Ratner was forced to resign. By the end of 1992, he lost his company, his career, and his house. Even worse, 25,000 of his employees had lost their jobs. It had been a very expensive joke. 22. What did Gerald Ratner decide to do when he took over his father's shops? 23. On what occasion did Gerald Ratner explain the secret of his success? 24. How did people feel when they learned of Gerald Ratner's remarks? 25. What does the story of Gerald Ratner suggest?"
+      }
+    ]
   },
   {
     "id": 2015062,
@@ -864,7 +980,107 @@ const listeningData = [
       "24": "D",
       "25": "C"
     },
-    "source": "CET-4 2015.06 第2套"
+    "source": "CET-4 2015.06 第2套",
+    "materials": [
+      {
+        "name": "News Report One",
+        "questions": [
+          1,
+          2
+        ],
+        "highlights": {
+          "1": "Thousands of rail passengers in China were prevented from leaving after adverse weather delayed trains.",
+          "2": "Chinese travelers are expected to make 2.9 billion trips during the 40-day period which started two weeks ago."
+        },
+        "text": "Thousands of rail passengers in China were prevented from leaving after adverse weather delayed trains. In what's known as the world's largest annual mass migration, millions of people are heading back to families for the start of the Chinese New Year holiday, which is the most important of the traditional Chinese holidays. One stranded passenger says the train schedule has changed three times. He says at first it changed to 9 p.m. then 10 p.m., now it says it's delayed and the time of departure is undecided. More than 55,000 passengers were left stranded at this station in the south of the country after a rare snowfall delayed trains. Chinese travelers are expected to make 2.9 billion trips during the 40-day period which started two weeks ago. Most of those trips will fall around next Monday's Lunar New Year. 1. Why were many passengers stranded at the railway station? 2. When is this year's Chinese New Year according to the news report?"
+      },
+      {
+        "name": "News Report Two",
+        "questions": [
+          3,
+          4
+        ],
+        "highlights": {
+          "3": "Greece had the largest drop in the survey."
+        },
+        "text": "The United States has experienced a decline in happiness during the past ten years although it remains among the world's happiest countries. The World Happiness Report found that Americans showed \"significant decreases\" in happiness from 2005 to 2007 and again from 2013 to 2015. The happiest country in the world was Denmark, according to the report. The top 10 happiest countries also included Switzerland, Iceland, Norway, Finland, Canada, Netherlands, New Zealand, Australia and Sweden. Greece had the largest drop in the survey. Researchers blamed the drop on the debt crisis and high unemployment in the country. In 2014, the Pew Research Center compiled a life satisfaction poll. In that survey, a top conclusion was that richer countries were happier than poor countries. The Pew research said Asians and Africans are the most optimistic people about their futures. Money was a big factor driving happiness, but it was not the most important according to the Pew organization. The majority of those asked thought good health, quality education for their children and safety from crime were more important than wealth. 3. Which country experienced the biggest decline in happiness according to the survey? 4. What is this news report mainly about?"
+      },
+      {
+        "name": "News Report Three",
+        "questions": [
+          5,
+          6,
+          7
+        ],
+        "highlights": {
+          "5": "Scientists found sea levels are rising faster today than anytime over the past 3,000 years.",
+          "6": "Robert Kopp, from Rutgers University in New Jersey, is the paper's lead author.",
+          "7": "The best estimates show that temperatures around the Earth have risen more than a half-degree Celsius since 1880."
+        },
+        "text": "Scientists found sea levels are rising faster today than anytime over the past 3,000 years. The sea level researchers gathered information going back 28 centuries. Their findings were released Monday by the Proceedings of the National Academy of Sciences. Robert Kopp, from Rutgers University in New Jersey, is the paper's lead author. He said the 20th century rise was “extraordinary” when compared to the past 3,000 years. And, Kopp said, “The rise over the last two decades has been even faster.” When temperatures rise, so do sea levels. That is because snow and ice melt, or break off from glaciers. They flow into the sea. The increased water makes the sea levels rise. The best estimates show that temperatures around the Earth have risen more than a half-degree Celsius since 1880. Scientists say that most of that rise is because of emissions, or gases, released into the air by machines that humans have built. And it is not going to get better. “The water is going to rise,” said Stefan Rahmstorf. He is a professor of ocean physics at the Potsdam Institute for Climate Impact Research in Germany and the study’s co-author. 5. What is the research mainly about? 6. Who is the paper's lead author? 7. Since when have the temperatures around the Earth risen over a half-degree Celsius?"
+      },
+      {
+        "name": "Conversation One",
+        "questions": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "highlights": {
+          "8": "Landfills are places to dump waste, but they are unpopular because they can pollute the soil used to cover them and that's bad for people who may build new homes there.",
+          "9": "M: 10 or 20 years ago, you could buy milk in returnable, refillable glass bottles and many people recycled voluntarily.",
+          "10": "M: Recycling helps the environment mainly by saving energy.",
+          "11": "M: If not you then who?"
+        },
+        "text": "W: Why is it important to recycle? M: There are many reasons. Recycling is one way to keep waste out of landfills. Landfills are places to dump waste, but they are unpopular because they can pollute the soil used to cover them and that's bad for people who may build new homes there. Recycling also reuses valuable raw materials such as aluminum and paper. Finally recycling can leave a lower garbage bill. Recycling lowers the amount of waste put into landfills. Therefore less money is spent for garbage disposal. W: How has recycling changed over the years? M: 10 or 20 years ago, you could buy milk in returnable, refillable glass bottles and many people recycled voluntarily. Now you buy milk and other products in plastic bottles or paper containers. Because of the high cost of disposing of these things in landfills, many city governments now have recycling programs. W: How does recycling help the environment? M: Recycling helps the environment mainly by saving energy. For example it takes 95% less energy to produce recycled aluminum than to produce new aluminum. W: Can one person really make a difference? If only a few people recycle, then what's the point? M: If not you then who? If we combine our efforts, we can make a difference. Each of us contributes to the waste problem. All the millions of tons of waste that go into landfills started as an old pair of slippers, a broken TV set or a used magazine that came from somebody's house, maybe yours. 8. Why are landfills unpopular according to the man? 9. What does the man say has contributed to the increase in amounts of waste over the years? 10. According to the man, how does recycling help the environment? 11. Why does the man say everybody should make an effort to recycle? 8. A"
+      },
+      {
+        "name": "Conversation Two",
+        "questions": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "highlights": {
+          "12": "W: Could you please give me information on airfares from Miami to Bellingham, Washington?",
+          "13": "We'd like advice on how to fly as cheaply as possible.",
+          "14": "Of course I'd recommend early booking, you ought to try to reserve the \"Super Saver\" seats, there are only a few of them and they are $15\\%$ cheaper than the others.",
+          "15": "W: I may call you back if we don't decide to drive."
+        },
+        "text": "W: Could you please give me information on airfares from Miami to Bellingham, Washington? We'd like advice on how to fly as cheaply as possible. M: Let's see. I wouldn't advise you to pay the normal one-way economy class fare of 555 dollars. If you can fly on a Tuesday or Wednesday and buy your tickets at least 21 days in advance, I suggest you book a round-trip excursion flight. W: But we may not need the return tickets. M: That's alright! Even if you don't use them, you should be able to save 89 dollars over the one-way fare. Of course I'd recommend early booking, you ought to try to reserve the \"Super Saver\" seats, there are only a few of them and they are $15\\%$ cheaper than the others. W: That sounds like a good idea. M: Wait, to save another 100 dollars or so, why don't you book a flight to Vancouver Canada? W: But that's farther than we want to go. M: I know, but you can take a bus from Vancouver back to Bellingham and still save money. And if you are travelling with children, you might be able to get a discount if you fly economy class, but they don't get any discount. But to take advantage of the airline's guaranteed fare policy, you'd have to make reservations and pay for your tickets at least 6 weeks in advance. Should I begin to search for available seats? W: No, thank you. M: Excuse me? W: I may call you back if we don't decide to drive. 12. Where is the woman planning to go? 13. What is the woman's purpose in calling the man? 14. What does the man advise the woman to do? 15. What is the woman's Plan B for transport? 12. C 【听前预测】四项均为表示地点的名词，推测该题以 where 开头，对某个地方进行提问。听音时，应关注对话中表示地点的信息，并重点留意四个选项中的地点名词，听到问题后再作进一步的判断。 【解析】在对话一开始，女士问男士能否给她提供一下从迈阿密到华盛顿州贝灵翰姆的机票价格信息。由此可知，女士想去的地方是贝灵翰姆。A项是女士出发的地方，B项是男士建议女士为了省钱应该去的地方，D项对话中未提及，均可排除。 13. C"
+      },
+      {
+        "name": "Passage Two",
+        "questions": [
+          19,
+          20,
+          21
+        ],
+        "highlights": {
+          "19": "A headache is important because it can be the first warning of a serious condition that could probably be controlled if discovered early.",
+          "20": "A headache specialist once said, “Masking symptoms is not the best way of treatment.",
+          "21": "Rest, quiet and fresh airs stop many common headaches."
+        },
+        "text": "Almost everyone suffers from a headache occasionally. But some people suffer from repeated, frequent headaches. A headache is important because it can be the first warning of a serious condition that could probably be controlled if discovered early. If a person removes the warning, day after day, with a painkiller, he or she may pass the point of easy control. The professional name for covering up a symptom is “masking”. A headache specialist once said, “Masking symptoms is not the best way of treatment. Sometimes it is wiser to stand still than to advance in darkness.” A headache often interferes needlessly with a normal, happy living. The employee with a headache does less work. In a flash of temper, he or she may upset his fellow workers or customers, causing a direct or indirect loss to the organization. The mother with a headache suffers and disturbs the family. She upsets her husband and children. Rest, quiet and fresh airs stop many common headaches. Lying down and possibly falling asleep may help. One can often handle tension headaches by rubbing and pressing the neck muscles. Heat from an electric pad or a warm bed can also help. Because hunger may be overlooked as a headache source, one must make a habit of regular meals. If the meal must be postponed for more than an hour, a snack helps to avoid a hunger headache. 19. Why does the speaker say \"a headache is important\"? 20. What does the specialist suggest we do with headaches? 21. What does the speaker say helps relieve the symptoms of common headaches?"
+      },
+      {
+        "name": "Passage Three",
+        "questions": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "highlights": {
+          "22": "The biggest budget mistake is no budget at all.",
+          "23": "Many of these can be reduced too.",
+          "24": "If housing takes more than $25\\%$ of your income, for example, consider moving to a cheaper place or renting out an extra room."
+        },
+        "text": "If your paychecks seem to be disappearing into thin air, you may be stuck in money traps, but don't despair. Most people can get unstuck without going bankrupt. The biggest budget mistake is no budget at all. As one reader put it, we just put all the bills in a pile, then try to decide which to pay. As she and others have learned, however, the money usually runs out before the bills do. The same problem plagues many who do have a budget. In letter after letter, we read, \"It looks good on paper, but it never seems to work.\" Why not? Often because the budgets are unrealistic. The solution: make a detailed record of where all your money goes now, then study it carefully. Look for expenses that can be cut back, and don't give up in the face of high fixed expenses. Many of these can be reduced too. In fact, it's often easier to save on essentials than on enjoyable extras. If housing takes more than $25\\%$ of your income, for example, consider moving to a cheaper place or renting out an extra room. If utility bills are high, get the whole family involved in a conservation plan. Some bills can be eliminated altogether. When one mother realized that cable TV was costing her five hundred dollars a year, she decided that network TV wasn't so bad. If you question every expense, you can find a few that can be reduced. 22. What does the speak say is the biggest budget mistake? 23. What does the speaker say about the so-called fixed expenses? 24. What does the speaker suggest people do to save housing expenses? 25. What is mainly discussed in the talk?"
+      }
+    ]
   },
   {
     "id": 2015063,
