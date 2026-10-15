@@ -1875,107 +1875,131 @@ const listeningData = [
     "title": "CET-4 听力 2018061",
     "sentences": [
       {
-        "text": "Q1. A) The return of a bottled message to its owner's daughter. B) A New Hampshire man's joke with friends on his wife. C) A father's message for his daughter. D) The history of a century-old motel."
+        "text": "Q1. A) The return of a bottled message to its owner's daughter. B) A New Hampshire man's joke with friends on his wife. C) A father's message for his daughter. D) The history of a century-old motel.",
+        "stem": "What is the news report mainly about?",
+        "answerKey": "A"
       },
       {
-        "text": "Q2. A) She wanted to show gratitude for his kindness. B) She wanted to honor her father's promise. C) She had been asked by her father to do so. D) She was excited to see her father's handwriting."
+        "text": "Q2. A) She wanted to show gratitude for his kindness. B) She wanted to honor her father's promise. C) She had been asked by her father to do so. D) She was excited to see her father's handwriting.",
+        "stem": "Why did Paula Pierce give Clint Buffington the reward?",
+        "answerKey": "B"
       },
       {
-        "text": "Q3. A) People were concerned about the number of bees. B) Several cases of Zika disease had been identified. C) Two million bees were infected with disease. D) Zika virus had destroyed some bee farms."
+        "text": "Q3. A) People were concerned about the number of bees. B) Several cases of Zika disease had been identified. C) Two million bees were infected with disease. D) Zika virus had destroyed some bee farms.",
+        "stem": "Why were spraying operations carried out in Dorchester County?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) It apologized to its customers. B) It was forced to kill its bees. C) It lost a huge stock of bees. D) It lost 2.5 million dollars."
+        "text": "Q4. A) It apologized to its customers. B) It was forced to kill its bees. C) It lost a huge stock of bees. D) It lost 2.5 million dollars.",
+        "stem": "What does the news report say about Flower Town Bee Farm?",
+        "answerKey": "C"
       },
       {
-        "text": "Q5. A) It stayed in the air for about two hours. B) It took off and landed on a football field. C) It proved to be of high commercial value. D) It made a series of sharp turns in the sky."
+        "text": "Q5. A) It stayed in the air for about two hours. B) It took off and landed on a football field. C) It proved to be of high commercial value. D) It made a series of sharp turns in the sky.",
+        "stem": "What do we learn about the first flight of the Airlander 10?",
+        "answerKey": "A"
       },
       {
-        "text": "Q6. A) Engineering problems. B) The air pollution it produced. C) Inadequate funding. D) The opposition from the military."
+        "text": "Q6. A) Engineering problems. B) The air pollution it produced. C) Inadequate funding. D) The opposition from the military.",
+        "stem": "What caused the US government to abandon the Airlander 10 as a spy aircraft?",
+        "answerKey": "C"
       },
       {
-        "text": "Q7. A) It uses the latest aviation technology. B) It flies faster than a commercial jet. C) It is a safer means of transportation. D) It is more environmentally friendly."
+        "text": "Q7. A) It uses the latest aviation technology. B) It flies faster than a commercial jet. C) It is a safer means of transportation. D) It is more environmentally friendly.",
+        "stem": "What is the advantage of the Airlander 10 over huge jet planes?",
+        "answerKey": "D"
       },
       {
-        "text": "Q8. A) It seems a depressing topic. B) It sounds quite alarming. C) It has little impact on our daily life. D) It is getting more serious these days."
+        "text": "Q8. A) It seems a depressing topic. B) It sounds quite alarming. C) It has little impact on our daily life. D) It is getting more serious these days.",
+        "stem": "What does the woman think of climate change?",
+        "answerKey": "A"
       },
       {
-        "text": "Q9. A) The man doesn't understand Spanish. B) The woman doesn't really like dancing. C) They don't want something too noisy. D) They can't make it to the theatre in time."
+        "text": "Q9. A) The man doesn't understand Spanish. B) The woman doesn't really like dancing. C) They don't want something too noisy. D) They can't make it to the theatre in time.",
+        "stem": "Why do the speakers give up going to the Spanish dance festival tonight?",
+        "answerKey": "D"
       },
       {
-        "text": "Q10. A) It would be more fun without Mr. Whitehead hosting. B) It has too many acts to hold the audience's attention. C) It is the most amusing show he has ever watched. D) It is a show inappropriate for a night of charity."
+        "text": "Q10. A) It would be more fun without Mr. Whitehead hosting. B) It has too many acts to hold the audience's attention. C) It is the most amusing show he has ever watched. D) It is a show inappropriate for a night of charity.",
+        "stem": "What does the critic say about the comedy performed at the City Theatre?",
+        "answerKey": "C"
       },
       {
-        "text": "Q11. A) Watch a comedy. B) Go and see the dance. C) Book the tickets online. D) See a film with the man."
+        "text": "Q11. A) Watch a comedy. B) Go and see the dance. C) Book the tickets online. D) See a film with the man.",
+        "stem": "What does the woman decide to do tomorrow?",
+        "answerKey": "B"
       },
       {
-        "text": "Q12. A) Most of her schoolmates are younger than she is. B) She simply has no idea what school to transfer to. C) There are too many activities for her to cope with. D) She worries she won't fit in as a transfer student."
+        "text": "Q12. A) Most of her schoolmates are younger than she is. B) She simply has no idea what school to transfer to. C) There are too many activities for her to cope with. D) She worries she won't fit in as a transfer student.",
+        "stem": "Why does Catherine feel anxious?",
+        "answerKey": "D"
       },
       {
-        "text": "Q13. A) Seek advice from senior students. B) Pick up some meaningful hobbies. C) Participate in after-school activities. D) Look into what the school offers."
+        "text": "Q13. A) Seek advice from senior students. B) Pick up some meaningful hobbies. C) Participate in after-school activities. D) Look into what the school offers.",
+        "stem": "What does Mr. Lee encourage Catherine to do?",
+        "answerKey": "C"
       },
       {
-        "text": "Q14. A) Give her help whenever she needs it. B) Accept her as a transfer student. C) Find her accommodation on campus. D) Introduce her to her roommates."
+        "text": "Q14. A) Give her help whenever she needs it. B) Accept her as a transfer student. C) Find her accommodation on campus. D) Introduce her to her roommates.",
+        "stem": "What does Mr. Lee promise to do for Catherine?",
+        "answerKey": "A"
       },
       {
-        "text": "Q15. A) She has interests similar to Mr. Lee's. B) She has become friends with Catherine. C) She has chosen the major Catherine has. D) She has just transferred to the college."
+        "text": "Q15. A) She has interests similar to Mr. Lee's. B) She has become friends with Catherine. C) She has chosen the major Catherine has. D) She has just transferred to the college.",
+        "stem": "What do we learn about Catherine's schoolmate, Brie?",
+        "answerKey": "D"
       },
       {
-        "text": "Q16. A) To investigate how being overweight impacts on health. B) To find out which physical drive is the most powerful. C) To discover what most mice like to eat. D) To determine what feelings mice have."
+        "text": "Q16. A) To investigate how being overweight impacts on health. B) To find out which physical drive is the most powerful. C) To discover what most mice like to eat. D) To determine what feelings mice have.",
+        "stem": "What is the researchers' purpose in carrying out the series experiments with mice?",
+        "answerKey": "B"
       },
       {
-        "text": "Q17. A) When they are hungry. B) When they are thirsty. C) When they smell food. D) When they want company."
+        "text": "Q17. A) When they are hungry. B) When they are thirsty. C) When they smell food. D) When they want company.",
+        "stem": "In what circumstances do mice venture into unsafe areas?",
+        "answerKey": "A"
       },
       {
-        "text": "Q18. A) They search for food in groups. B) They are overweight when food is plenty. C) They prefer to be with other mice. D) They enjoy the company of other animals."
+        "text": "Q18. A) They search for food in groups. B) They are overweight when food is plenty. C) They prefer to be with other mice. D) They enjoy the company of other animals.",
+        "stem": "What is said about mice at the end of the passage?",
+        "answerKey": "C"
       },
       {
-        "text": "Q19. A) Its construction started before World War I. B) Its construction cost more than \\$ 40 billion. C) It is efficiently used for transport. D) It is one of the best in the world."
+        "text": "Q19. A) Its construction started before World War I. B) Its construction cost more than $ 40 billion. C) It is efficiently used for transport. D) It is one of the best in the world.",
+        "stem": "What does the speaker say about the American highway system?",
+        "answerKey": "D"
       },
       {
-        "text": "Q20. A) To improve transportation in the countryside. B) To move troops quickly from place to place. C) To enable people to travel at a higher speed. D) To speed up the transportation of goods."
+        "text": "Q20. A) To improve transportation in the countryside. B) To move troops quickly from place to place. C) To enable people to travel at a higher speed. D) To speed up the transportation of goods.",
+        "stem": "What was the original purpose of building a highway system?",
+        "answerKey": "B"
       },
       {
-        "text": "Q21. A) In the 1970s. B) In the 1960s. C) In the 1950s. D) In the 1940s."
+        "text": "Q21. A) In the 1970s. B) In the 1960s. C) In the 1950s. D) In the 1940s.",
+        "stem": "When was the interstate highway system mostly completed?",
+        "answerKey": "A"
       },
       {
-        "text": "Q22. A) Chatting while driving. B) Messaging while driving. C) Driving under age. D) Speeding on highways."
+        "text": "Q22. A) Chatting while driving. B) Messaging while driving. C) Driving under age. D) Speeding on highways.",
+        "stem": "What is a major cause of road deaths among young Americans?",
+        "answerKey": "B"
       },
       {
-        "text": "Q23. A) A gadget to hold a phone on the steering wheel. B) A gadget to charge the phone in a car. C) A device to control the speed of a vehicle. D) A device to ensure people drive with both hands."
+        "text": "Q23. A) A gadget to hold a phone on the steering wheel. B) A gadget to charge the phone in a car. C) A device to control the speed of a vehicle. D) A device to ensure people drive with both hands.",
+        "stem": "What is Smart Wheel?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) The car keeps flashing its headlights. B) The car slows down gradually to a halt. C) They are alerted with a light and a sound. D) They get a warning on their smart phone."
+        "text": "Q24. A) The car keeps flashing its headlights. B) The car slows down gradually to a halt. C) They are alerted with a light and a sound. D) They get a warning on their smart phone.",
+        "stem": "What happens if the driver has one hand on the wheel?",
+        "answerKey": "C"
       },
       {
-        "text": "Q25. A) Installing a camera. B) Using a connected app. C) Checking their emails. D) Keeping a daily record"
+        "text": "Q25. A) Installing a camera. B) Using a connected app. C) Checking their emails. D) Keeping a daily record",
+        "stem": "How do parents keep track of their teens' driving habits?",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "C",
-      "2": "A",
-      "3": "B",
-      "4": "B",
-      "5": "D",
-      "6": "C",
-      "7": "A",
-      "8": "C",
-      "9": "D",
-      "10": "A",
-      "11": "B",
-      "12": "A",
-      "13": "A",
-      "14": "D",
-      "15": "B",
-      "16": "C",
-      "17": "B",
-      "18": "D",
-      "19": "C",
-      "20": "A",
-      "21": "C",
-      "22": "C",
-      "23": "D",
-      "24": "A"
-    },
     "source": "CET-4 2018.06 第1套"
   },
   {
@@ -1983,108 +2007,131 @@ const listeningData = [
     "title": "CET-4 听力 2018062",
     "sentences": [
       {
-        "text": "Q1. A) Annoyed. B) Scared. C) Confused. D) Offended."
+        "text": "Q1. A) Annoyed. B) Scared. C) Confused. D) Offended.",
+        "stem": "How did Kelly Swisher feel when she first came across the rat snake?",
+        "answerKey": "B"
       },
       {
-        "text": "Q2. A) It crawled over the woman's hands. B) It wound up on the steering wheel. C) It was killed by the police on the spot. D) It was covered with large scales."
+        "text": "Q2. A) It crawled over the woman's hands. B) It wound up on the steering wheel. C) It was killed by the police on the spot. D) It was covered with large scales.",
+        "stem": "What does the report say about the snake?",
+        "answerKey": "D"
       },
       {
-        "text": "Q3. A) A study of the fast-food service. B) Fast food customer satisfaction. C) McDonald's new business strategies. D) Competition in the fast-food industry."
+        "text": "Q3. A) A study of the fast-food service. B) Fast food customer satisfaction. C) McDonald's new business strategies. D) Competition in the fast-food industry.",
+        "stem": "What is the news report mainly about?",
+        "answerKey": "A"
       },
       {
-        "text": "Q4. A) Customers' higher demands. B) The inefficiency of employees. C) Increased variety of products. D) The rising number of customers."
+        "text": "Q4. A) Customers' higher demands. B) The inefficiency of employees. C) Increased variety of products. D) The rising number of customers.",
+        "stem": "What has slowed down McDonald's drive-thru service?",
+        "answerKey": "C"
       },
       {
-        "text": "Q5. A) International treaties regarding space travel programs. B) Legal issues involved in commercial space exploration. C) U.S. government's approval of private space missions. D) Competition among public and private space companies."
+        "text": "Q5. A) International treaties regarding space travel programs. B) Legal issues involved in commercial space exploration. C) U.S. government's approval of private space missions. D) Competition among public and private space companies.",
+        "stem": "What is the news report mainly about?",
+        "answerKey": "C"
       },
       {
-        "text": "Q6. A) Deliver scientific equipment to the moon. B) Approve a new mission to travel into outer space. C) Work with federal agencies on space programs. D) Launch a manned spacecraft to Mars."
+        "text": "Q6. A) Deliver scientific equipment to the moon. B) Approve a new mission to travel into outer space. C) Work with federal agencies on space programs. D) Launch a manned spacecraft to Mars.",
+        "stem": "What is Moon Express planning to do?",
+        "answerKey": "A"
       },
       {
-        "text": "Q7. A) It is significant. B) It is promising. C) It is unpredictable. D) It is unprofitable."
+        "text": "Q7. A) It is significant. B) It is promising. C) It is unpredictable. D) It is unprofitable.",
+        "stem": "What does Moon Express think of its mission?",
+        "answerKey": "B"
       },
       {
-        "text": "Q8. A) Visiting her family in Thailand. B) Showing friends around Phuket. C) Swimming around a Thai island. D) Lying in the sun on a Thai beach."
+        "text": "Q8. A) Visiting her family in Thailand. B) Showing friends around Phuket. C) Swimming around a Thai island. D) Lying in the sun on a Thai beach.",
+        "stem": "What does the woman say she is doing now?",
+        "answerKey": "D"
       },
       {
-        "text": "Q9. A) She visited a Thai orphanage. B) She met a Thai girl's parents. C) She learned some Thai words. D) She sunbathed on a Thai beach."
+        "text": "Q9. A) She visited a Thai orphanage. B) She met a Thai girl's parents. C) She learned some Thai words. D) She sunbathed on a Thai beach.",
+        "stem": "What did the woman do yesterday?",
+        "answerKey": "A"
       },
       {
-        "text": "Q10. A) His class will start in a minute. B) He has got an incoming phone call. C) Someone is knocking at his door. D) His phone is running out of power."
+        "text": "Q10. A) His class will start in a minute. B) He has got an incoming phone call. C) Someone is knocking at his door. D) His phone is running out of power.",
+        "stem": "Why does the man have to end the conversation?",
+        "answerKey": "D"
       },
       {
-        "text": "Q11. A) He is interested in Thai artworks. B) He is going to open a souvenir shop. C) He collects things from different countries. D) He wants to know more about Thai culture."
+        "text": "Q11. A) He is interested in Thai artworks. B) He is going to open a souvenir shop. C) He collects things from different countries. D) He wants to know more about Thai culture.",
+        "stem": "Why does the man ask the woman to bring him something from Thailand?",
+        "answerKey": "C"
       },
       {
-        "text": "Q12. A) Buying some fitness equipment for the new gym. B) Opening a gym and becoming personal trainers. C) Signing up for a weight-loss course. D) Trying out a new gym in town."
+        "text": "Q12. A) Buying some fitness equipment for the new gym. B) Opening a gym and becoming personal trainers. C) Signing up for a weight-loss course. D) Trying out a new gym in town.",
+        "stem": "What are the speakers talking about?",
+        "answerKey": "D"
       },
       {
-        "text": "Q13. A) Professional personal training. B) Free exercise for the first week. C) A discount for a half-year membership. D) Additional benefits for young couples."
+        "text": "Q13. A) Professional personal training. B) Free exercise for the first week. C) A discount for a half-year membership. D) Additional benefits for young couples.",
+        "stem": "What does the gym offer at its opening?",
+        "answerKey": "C"
       },
       {
-        "text": "Q14. A) The safety of weight-lifting. B) The high membership fee. C) The renewal of his membership. D) The operation of fitness equipment."
+        "text": "Q14. A) The safety of weight-lifting. B) The high membership fee. C) The renewal of his membership. D) The operation of fitness equipment.",
+        "stem": "What is the man concerned about?",
+        "answerKey": "A"
       },
       {
-        "text": "Q15. A) She wants her invitation renewed. B) She used to do 200 sit-ups every day. C) She knows the basics of weight-lifting. D) She used to be the gym's personal trainer."
+        "text": "Q15. A) She wants her invitation renewed. B) She used to do 200 sit-ups every day. C) She knows the basics of weight-lifting. D) She used to be the gym's personal trainer.",
+        "stem": "What do we learn about the woman from the conversation?",
+        "answerKey": "C"
       },
       {
-        "text": "Q16. A) They tend to be nervous during interviews. B) They often apply for a number of positions. C) They worry about the results of their applications. D) They search extensively for employers' information."
+        "text": "Q16. A) They tend to be nervous during interviews. B) They often apply for a number of positions. C) They worry about the results of their applications. D) They search extensively for employers' information.",
+        "stem": "What does the speaker say about today's job seekers?",
+        "answerKey": "B"
       },
       {
-        "text": "Q17. A) Get better organized. B) Edit their references. C) Find better-paid jobs. D) Analyze the searching process."
+        "text": "Q17. A) Get better organized. B) Edit their references. C) Find better-paid jobs. D) Analyze the searching process.",
+        "stem": "What can job applicants do with the help of Google?",
+        "answerKey": "A"
       },
       {
-        "text": "Q18. A) Provide their data in detail. B) Personalize each application. C) Make use of better search engines. D) Apply for more promising positions."
+        "text": "Q18. A) Provide their data in detail. B) Personalize each application. C) Make use of better search engines. D) Apply for more promising positions.",
+        "stem": "What does the speaker suggest job seekers do?",
+        "answerKey": "B"
       },
       {
-        "text": "Q19. A) If kids did not like school, real learning would not take place. B) If not forced to go to school, kids would be out in the streets. C) If schools stayed the way they are, parents were sure to protest. D) If teaching failed to improve, kids would stay away from school."
+        "text": "Q19. A) If kids did not like school, real learning would not take place. B) If not forced to go to school, kids would be out in the streets. C) If schools stayed the way they are, parents were sure to protest. D) If teaching failed to improve, kids would stay away from school.",
+        "stem": "What are some people worried about, according to the speaker?",
+        "answerKey": "B"
       },
       {
-        "text": "Q20. A) Allow them to play interesting games in class. B) Try to stir up their interest in lab experiments. C) Let them stay home and learn from their parents. D) Design activities they now enjoy doing on holidays."
+        "text": "Q20. A) Allow them to play interesting games in class. B) Try to stir up their interest in lab experiments. C) Let them stay home and learn from their parents. D) Design activities they now enjoy doing on holidays.",
+        "stem": "What does the speaker think we could do for kids who dislike school?",
+        "answerKey": "D"
       },
       {
-        "text": "Q21. A) Allow kids to learn at their own pace. B) Encourage kids to learn from each other. C) Organize kids into various interest groups. D) Take kids out of school to learn at first hand."
+        "text": "Q21. A) Allow kids to learn at their own pace. B) Encourage kids to learn from each other. C) Organize kids into various interest groups. D) Take kids out of school to learn at first hand.",
+        "stem": "What does the speaker say is the easier thing we could do?",
+        "answerKey": "D"
       },
       {
-        "text": "Q22. A) It is especially popular in Florida and Alaska. B) It is a major social activity among the young. C) It is seen almost anywhere and on any occasion. D) It is even more expressive than the written word."
+        "text": "Q22. A) It is especially popular in Florida and Alaska. B) It is a major social activity among the young. C) It is seen almost anywhere and on any occasion. D) It is even more expressive than the written word.",
+        "stem": "What does the passage say about dance in America?",
+        "answerKey": "C"
       },
       {
-        "text": "Q23. A) It is located in a big city in Iowa. B) It is really marvelous to look at. C) It offers free dance classes to seniors. D) It offers people a chance to socialize."
+        "text": "Q23. A) It is located in a big city in Iowa. B) It is really marvelous to look at. C) It offers free dance classes to seniors. D) It offers people a chance to socialize.",
+        "stem": "What do we know about Lester Bridges' dance studio?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) Their state of mind improved. B) They became better dancers. C) They enjoyed better health. D) Their relationship strengthened."
+        "text": "Q24. A) Their state of mind improved. B) They became better dancers. C) They enjoyed better health. D) Their relationship strengthened.",
+        "stem": "What happened to the young couple after they attended Lester Bridges' class?",
+        "answerKey": "A"
       },
       {
-        "text": "Q25. A) It is fun. B) It is life. C) It is exhausting. D) It is rhythmical."
+        "text": "Q25. A) It is fun. B) It is life. C) It is exhausting. D) It is rhythmical.",
+        "stem": "What did Andrea Hillier say about dancing?",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "A",
-      "2": "C",
-      "3": "B",
-      "4": "D",
-      "5": "D",
-      "6": "B",
-      "7": "C",
-      "8": "D",
-      "9": "A",
-      "10": "C",
-      "11": "A",
-      "12": "B",
-      "13": "D",
-      "14": "C",
-      "15": "B",
-      "16": "B",
-      "17": "A",
-      "18": "B",
-      "19": "D",
-      "20": "A",
-      "21": "C",
-      "22": "A",
-      "23": "B",
-      "24": "C",
-      "25": "D"
-    },
     "source": "CET-4 2018.06 第2套"
   },
   {
@@ -2092,107 +2139,131 @@ const listeningData = [
     "title": "CET-4 听力 2018121",
     "sentences": [
       {
-        "text": "Q1. A) Land a space vehicle on the moon in 2019.1.A)Land a space vehicle on the moon in 2019. B) Design a new generation of mobile phones.) Design a new generation of mobile phones. C) Set up a mobile phone network on the moon.) Set up a mobile phone network on the moon. D) Gather data from the moon with a tiny device.)Gather data from the moon with a tiny device."
+        "text": "Q1. A) Land a space vehicle on the moon in 2019. B) Design a new generation of mobile phones. C) Set up a mobile phone network on the moon. D) Gather data from the moon with a tiny device.",
+        "stem": "What are scientists planning to do?",
+        "answerKey": "C"
       },
       {
-        "text": "Q2. A) It is stable..A)It is stable. B) It is durable.)It is durable. C) It is inexpensive. ) It is inexpensive. D) It is sophisticated.) It is sophisticated."
+        "text": "Q2. A) It is stable. B) It is durable. C) It is inexpensive. D) It is sophisticated.",
+        "stem": "Why did scientists choose to set up a 4G network in their mission?",
+        "answerKey": "A"
       },
       {
-        "text": "Q3. A) It lasted more than six hours..A)It lasted more than six hours. B) No injuries were yet reported.) No injuries were yet reported. C) Nobody was in the building when it broke out.) Nobody was in the building when it broke out. D) It had burned for 45 minutes by the time firefighters arrived.D)It had burned for 45 minutes by the time firefighters arrived."
+        "text": "Q3. A) It lasted more than six hours. B) No injuries were yet reported. C) Nobody was in the building when it broke out. D) It had burned for 45 minutes by the time firefighters arrived.",
+        "stem": "What does the news item say about the fire?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) Recruit and train more firefighters.4.A)Recruit and train more firefighters. B) Pull down the deserted shopping mall.) Pull down the deserted shopping mall. C) Turn the shopping mall into an amusement park.)Turn the shopping mall into an amusement park. D) Find money to renovate the local neighborhood.) Find money to renovate the local neighborhood."
+        "text": "Q4. A) Recruit and train more firefighters. B) Pull down the deserted shopping mall. C) Turn the shopping mall into an amusement park. D) Find money to renovate the local neighborhood.",
+        "stem": "What had City Hall planned to do?",
+        "answerKey": "B"
       },
       {
-        "text": "Q5. A) Shrinking potato farming. .A) Shrinking potato farming. B) Heavy reliance on import.) Heavy reliance on import. C) Widespread plant disease. ) Widespread plant disease. D) Insufficient potato supply.) Insufficient potato supply."
+        "text": "Q5. A) Shrinking potato farming. B) Heavy reliance on import. C) Widespread plant disease. D) Insufficient potato supply.",
+        "stem": "What problem is Japan facing?",
+        "answerKey": "D"
       },
       {
-        "text": "Q6. A) It intends to keep its traditional diet.. A) It intends to keep its traditional diet. B) It wants to expand its own farming.B)It wants to expand its own farming. C) It is afraid of the spread of disease.) It is afraid of the spread of disease. D) It is worried about unfair competition.) It is worried about unfair competition."
+        "text": "Q6. A) It intends to keep its traditional diet. B) It wants to expand its own farming. C) It is afraid of the spread of disease. D) It is worried about unfair competition.",
+        "stem": "Why does Japan limit the import of potatoes?",
+        "answerKey": "C"
       },
       {
-        "text": "Q7. A) Global warming. 7.A) Global warming. B) Ever-rising prices.) Ever-rising prices. C) Government regulation. ) Government regulation. D) Diminishing investment.) Diminishing investment."
+        "text": "Q7. A) Global warming. B) Ever-rising prices. C) Government regulation. D) Diminishing investment.",
+        "stem": "What might affect Japanese domestic produce?",
+        "answerKey": "A"
       },
       {
-        "text": "Q8. A) Informative. .A) Informative. B) Inspiring.) Inspiring. C) Dull. )Dull. D) Shallow.) Shallow."
+        "text": "Q8. A) Informative. B) Inspiring. C) Dull. D) Shallow.",
+        "stem": "What does the man think of Mr. Brown's lectures?",
+        "answerKey": "C"
       },
       {
-        "text": "Q9. A) She types on a keyboard. .A) She types on a keyboard. B) She does recording.) She does recording. C) She takes photos. ) She takes photos. D) She takes notes. She takes notes."
+        "text": "Q9. A) She types on a keyboard. B) She does recording. C) She takes photos. D) She takes notes.",
+        "stem": "What does the woman do during Mr. Brown's lectures?",
+        "answerKey": "D"
       },
       {
-        "text": "Q10. A) It keeps her mind active. 10.A)It keeps her mind active. B) It makes her stay awake.B) It makes her stay awake. C) It enables her to think hard.) It enables her to think hard. D) It helps her kill time.) It helps her kill time."
+        "text": "Q10. A) It keeps her mind active. B) It makes her stay awake. C) It enables her to think hard. D) It helps her kill time.",
+        "stem": "Why does the woman draw in class?",
+        "answerKey": "A"
       },
       {
-        "text": "Q11. A) It enables her to improve her pronunciation.11.A) It enables her to improve her pronunciation. B) It helps her better remember what she learns.)It helps her better remember what she leams. C) It turns out to be an enjoyable way of learning.)It turns out to be an enjoyable way of learning. D) It proves to be far more effective than writing.D)It proves to be far more effective than writing."
+        "text": "Q11. A) It enables her to improve her pronunciation. B) It helps her better remember what she learns. C) It turns out to be an enjoyable way of learning. D) It proves to be far more effective than writing.",
+        "stem": "What does the woman say about reading out loud?",
+        "answerKey": "B"
       },
       {
-        "text": "Q12. A) To spend her honeymoon.12. A) To spend her honeymoon. B) To try authentic Indian food.) To try authentic Indian food. C) To take photos of the Taj Mahal.) To take photos of the Taj Mahal. D) To trace the origin of a love story.D)To trace the origin of a love story."
+        "text": "Q12. A) To spend her honeymoon. B) To try authentic Indian food. C) To take photos of the Taj Mahal. D) To trace the origin of a love story.",
+        "stem": "For what purpose did the woman go to India?",
+        "answerKey": "A"
       },
       {
-        "text": "Q13. A) In memory of a princess.3.A) In memory of a princess. B) In honor of a great emperor.B) In honor of a great emperor. C) To mark the death of an emperor of the 1600s.)To mark the death of an emperor of the 1600s. D) To celebrate the birth of a princess’s 14th child.)To celebrate the birth of a princess's 14th child."
+        "text": "Q13. A) In memory of a princess. B) In honor of a great emperor. C) To mark the death of an emperor of the 1600s. D) To celebrate the birth of a princess's 14th child.",
+        "stem": "Why was the Taj Mahal built?",
+        "answerKey": "A"
       },
       {
-        "text": "Q14. A) It looks older than expected.14.A)It looks older than expected. B) It is built of wood and bricks.) It is built of wood and bricks. C) It stores lots of priceless antiques.)It stores lots of priceless antiques. D) It has walls decorated with jewels.)It has walls decorated with jewels."
+        "text": "Q14. A) It looks older than expected. B) It is built of wood and bricks. C) It stores lots of priceless antiques. D) It has walls decorated with jewels.",
+        "stem": "What does the woman say about the Taj Mahal?",
+        "answerKey": "D"
       },
       {
-        "text": "Q15. A) Their streets are narrow.5.A) Their streets are narrow. B) They are mostly crowded.) They are mostly crowded. C) Each one has a unique character.)Each one has a unique character. D) Life can be tedious in some places.) Life can be tedious in some places."
+        "text": "Q15. A) Their streets are narrow. B) They are mostly crowded. C) Each one has a unique character. D) Life can be tedious in some places.",
+        "stem": "What is the woman's impression of Indian cities?",
+        "answerKey": "B"
       },
       {
-        "text": "Q16. A) They help spread the latest technology.16.A)They help spread the latest technology. B) They greatly enrich people’s leisure life.) They greatly enrich people's leisure life. C) They provide residents with the resources needed.) They provide residents with the resources needed. D) They allow free access to digital books and videos.) They allow free access to digital books and videos."
+        "text": "Q16. A) They help spread the latest technology. B) They greatly enrich people's leisure life. C) They provide residents with the resources needed. D) They allow free access to digital books and videos.",
+        "stem": "What do most Americans say about local public libraries?",
+        "answerKey": "C"
       },
       {
-        "text": "Q17. A) By helping them find jobs.17.A)By helping them find jobs. B) By inspiring their creativity.)By inspiring their creativity. C) By keeping them off the streets.) By keeping them off the streets. D) By providing a place of relaxation.)By providing a place of relaxation."
+        "text": "Q17. A) By helping them find jobs. B) By inspiring their creativity. C) By keeping them off the streets. D) By providing a place of relaxation.",
+        "stem": "How can local public libraries benefit young people?",
+        "answerKey": "B"
       },
       {
-        "text": "Q18. A) Their interaction with teenagers proved fruitful.18.A)Their interaction with teenagers proved fruitful. B) They used libraries less often than teenagers.B)They used libraries less often than teenagers. C) They tended to visit libraries regularly.)They tended to visit libraries regularly. D) Their number increased modestly.) Their number increased modestly."
+        "text": "Q18. A) Their interaction with teenagers proved fruitful. B) They used libraries less often than teenagers. C) They tended to visit libraries regularly. D) Their number increased modestly.",
+        "stem": "What does the 2016 survey show about adult library users?",
+        "answerKey": "D"
       },
       {
-        "text": "Q19. A) It is the cleverest cat in the world.19.A)It is the cleverest cat in the world. B) It is the largest cat in Africa.) It is the largest cat in Africa. C) It is an unusual cross breed.) It is an unusual cross breed. D) It is a large-sized wild cat.) It is a large-sized wild cat."
+        "text": "Q19. A) It is the cleverest cat in the world. B) It is the largest cat in Africa. C) It is an unusual cross breed. D) It is a large-sized wild cat.",
+        "stem": "What do we learn about the Savannah cat?",
+        "answerKey": "C"
       },
       {
-        "text": "Q20. A) They are as loyal as dogs.20.A) They are as loyal as dogs. B) They have unusually long tails.) They have unusually long tails. C) They are fond of sleeping in cabinets.) They are fond of sleeping in cabinets. D) They know how to please their owners.)They know how to please their owners."
+        "text": "Q20. A) They are as loyal as dogs. B) They have unusually long tails. C) They are fond of sleeping in cabinets. D) They know how to please their owners.",
+        "stem": "What is characteristic of Savannah cats?",
+        "answerKey": "A"
       },
       {
-        "text": "Q21. A) They shake their front paws.21.A)They shake their front paws. B) They teach them to dive.) They teach them to dive. C) They shower with them.) They shower with them. D) They shout at them.D) They shout at them."
+        "text": "Q21. A) They shake their front paws. B) They teach them to dive. C) They shower with them. D) They shout at them.",
+        "stem": "What do some people do with their Savannah cats?",
+        "answerKey": "C"
       },
       {
-        "text": "Q22. A) Anxious and depressed.22.A) Anxious and depressed. B) Contented and relieved.) Contented and relieved. C) Excited but somewhat sad.) Excited but somewhat sad. D) Proud but a bit nervous.D) Proud but a bit nervous."
+        "text": "Q22. A) Anxious and depressed. B) Contented and relieved. C) Excited but somewhat sad. D) Proud but a bit nervous.",
+        "stem": "How do parents feel when their children start going to school?",
+        "answerKey": "C"
       },
       {
-        "text": "Q23. A) It is becoming parents’ biggest concern.23.A)It is becoming parents'biggest concern. B) It is gaining increasing public attention.)It is gaining increasing public attention. C) It is depends on their parents for success.)It is depends on their parents for success. D) It starts the moment they are born.D)It starts the moment they are born."
+        "text": "Q23. A) It is becoming parents' biggest concern. B) It is gaining increasing public attention. C) It depends on their parents for success. D) It starts the moment they are born.",
+        "stem": "What does the passage say about children's education?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) Set a good example for them to follow.4.A) Set a good example for them to follow. B) Read books and magazines to them.)Read books and magazines to them. C) Help them to learn by themselves.)Help them to learn by themselves. D) Choose the right school for them.D)Choose the right school for them."
+        "text": "Q24. A) Set a good example for them to follow. B) Read books and magazines to them. C) Help them to learn by themselves. D) Choose the right school for them.",
+        "stem": "What should parents do for the success of their children's education?",
+        "answerKey": "A"
       },
       {
-        "text": "Q25. A) Their intelligence.25.A) Their intelligence. B) Their home life.) Their home life. C) The effort they put in learning.)The effort they put in leaming. D) The quality of their school.)The quality of their school."
+        "text": "Q25. A) Their intelligence. B) Their home life. C) The effort they put in learning. D) The quality of their school.",
+        "stem": "What does the passage say is the key factor of children's academic success?",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "C",
-      "2": "A",
-      "3": "B",
-      "4": "B",
-      "5": "D",
-      "6": "C",
-      "7": "A",
-      "8": "C",
-      "9": "D",
-      "10": "A",
-      "11": "B",
-      "12": "A",
-      "13": "A",
-      "14": "D",
-      "15": "B",
-      "16": "C",
-      "17": "B",
-      "18": "D",
-      "19": "C",
-      "20": "A",
-      "21": "C",
-      "22": "C",
-      "23": "D",
-      "24": "A"
-    },
     "source": "CET-4 2018.12 第1套",
     "materials": [
       {
@@ -2316,108 +2387,131 @@ const listeningData = [
     "title": "CET-4 听力 2018122",
     "sentences": [
       {
-        "text": "Q1. A) A man was pulled to safety after a building collapse.1.A) A man was pulled to safety after a building collapse. B) A beam about ten feet long collapsed to the ground.)A beam about ten feet long collapsed to the ground. C) A rescue worker got trapped in the basement.) A rescue worker got trapped in the basement. D) A deserted 100-year-old building caught fire.) A deserted 100-year-old building caught fire."
+        "text": "Q1. A) A man was pulled to safety after a building collapse. B) A beam about ten feet long collapsed to the ground. C) A rescue worker got trapped in the basement. D) A deserted 100-year-old building caught fire.",
+        "stem": "What happened at a construction site in Brooklyn on Tuesday?",
+        "answerKey": "A"
       },
       {
-        "text": "Q2. A) He suffered a fatal injury in an accident.2.A) He suffered a fatal injury in an accident. B) He once served in a fire department.B) He once served in a fire department. C) He was collecting building materials.) He was collecting building materials. D) He moved into his neighbor’s old house.D) He moved into his neighbor's old house."
+        "text": "Q2. A) He suffered a fatal injury in an accident. B) He once served in a fire department. C) He was collecting building materials. D) He moved into his neighbor's old house.",
+        "stem": "What does the report say about the non-worker civilian?",
+        "answerKey": "C"
       },
       {
-        "text": "Q3. A) Improve the maths skills of high school teachers.3.A) Improve the maths skills of high school teachers. B) Change British people’s negative view of maths.) Change British people's negative view of maths. C) Help British people understand their paychecks.) Help British people understand their paychecks. D) Launch a campaign to promote maths teaching.D) Launch a campaign to promote maths teaching."
+        "text": "Q3. A) Improve the maths skills of high school teachers. B) Change British people's negative view of maths. C) Help British people understand their paychecks. D) Launch a campaign to promote maths teaching.",
+        "stem": "What does the organization National Numeracy aim to do?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) Children take maths courses at an earlier age.4.A)Children take maths courses at an earlier age. B) The public sees the value of maths in their life.)The public sees the value of maths in their life. C) British people know how to do elementary calculations.)British people know how to do elementary calculations. D) Primary school teachers understand basic maths concepts.)Primary school teachers understand basic maths concepts."
+        "text": "Q4. A) Children take maths courses at an earlier age. B) The public sees the value of maths in their life. C) British people know how to do elementary calculations. D) Primary school teachers understand basic maths concepts.",
+        "stem": "What is vital according to the chief executive of National Numeracy?",
+        "answerKey": "D"
       },
       {
-        "text": "Q5. A) He owns a fleet of aircraft.5.A)He owns a fleet of aircraft. B) He is learning to be a pilot.) He is learning to be a pilot. C) He regards his royal duties as a burden.) He regards his royal duties as a burden. D) He held a part-time job for over 20 years.)He held a part-time job for over 20 years."
+        "text": "Q5. A) He owns a fleet of aircraft. B) He is learning to be a pilot. C) He regards his royal duties as a burden. D) He held a part-time job for over 20 years.",
+        "stem": "What does the report say about the Dutch king?",
+        "answerKey": "D"
       },
       {
-        "text": "Q6. A) He can demonstrate his superior piloting skills.6.A) He can demonstrate his superior piloting skills. B) He can change his focus of attention and relax.)He can change his focus of attention and relax. C) He can show his difference from other royalty.) He can show his difference from other royalty. D) He can come into closer contact with his people.D)He can come into closer contact with his people."
+        "text": "Q6. A) He can demonstrate his superior piloting skills. B) He can change his focus of attention and relax. C) He can show his difference from other royalty. D) He can come into closer contact with his people.",
+        "stem": "Why does the king say he likes flying?",
+        "answerKey": "B"
       },
       {
-        "text": "Q7. A) They enjoyed his company.7.A)They enjoyed his company. B) They liked him in his uniform.) They liked him in his uniform. C) They rarely recognised him.) They rarely recognised him. D) They were surprised to see him.)They were surprised to see him."
+        "text": "Q7. A) They enjoyed his company. B) They liked him in his uniform. C) They rarely recognised him. D) They were surprised to see him.",
+        "stem": "What does the king say about passengers at the airport?",
+        "answerKey": "C"
       },
       {
-        "text": "Q8. A) They were skilled carpenters themselves..A) They were skilled carpenters themselves. B) It didn’t need much capital to start with.) It didn't need much capital to start with. C) Wood supply was plentiful in Romania.) Wood supply was plentiful in Romania. D) They saw a business opportunity there.) They saw a business opportunity there."
+        "text": "Q8. A) They were skilled carpenters themselves. B) It didn't need much capital to start with. C) Wood supply was plentiful in Romania. D) They saw a business opportunity there.",
+        "stem": "Why did Samino's grandparents start a furniture plant in Bucharest?",
+        "answerKey": "D"
       },
       {
-        "text": "Q9. A) Provide quality furniture at affordable prices.9.A) Provide quality furniture at affordable prices. B) Attract foreign investment to expand business.) Attract foreign investment to expand business. C) Enlarge their company by hiring more workers.) Enlarge their company by hiring more workers. D) Open some more branch companies in Germany.D) Open some more branch companies in Germany."
+        "text": "Q9. A) Provide quality furniture at affordable prices. B) Attract foreign investment to expand business. C) Enlarge their company by hiring more workers. D) Open some more branch companies in Germany.",
+        "stem": "What was Samino's grandfather trying to do?",
+        "answerKey": "A"
       },
       {
-        "text": "Q10. A) They are from her hometown.10.A) They are from her hometown. B) They are imported from Germany.) They are imported from Germany. C) They all come from Romania.) They all come from Romania. D) They come from all over the continent.)They come from all over the continent."
+        "text": "Q10. A) They are from her hometown. B) They are imported from Germany. C) They all come from Romania. D) They come from all over the continent.",
+        "stem": "What does Samino say about her company's raw materials?",
+        "answerKey": "C"
       },
       {
-        "text": "Q11. A) All across Europe. 11.A)All across urope. B) Throughout the world.) Throughout the world. C) Mostly in Bucharest. ) Mostly in Bucharest. D) In Romania only.) In Romania only."
+        "text": "Q11. A) All across Europe. B) Throughout the world. C) Mostly in Bucharest. D) In Romania only.",
+        "stem": "Where does Samino's company sell their products?",
+        "answerKey": "A"
       },
       {
-        "text": "Q12. A) Go to a concert with him and his girlfriend.12.A) Go to a concert with him and his girlfriend. B) Try out a new restaurant together in town.) Try out a new restaurant together in town. C) Go with him to choose a pearl for Susan.) Go with him to choose a pearl for Susan. D) Attend the opening of a local restaurant.)Attend the opening of a local restaurant."
+        "text": "Q12. A) Go to a concert with him and his girlfriend. B) Try out a new restaurant together in town. C) Go with him to choose a pearl for Susan. D) Attend the opening of a local restaurant.",
+        "stem": "What does the man invite the woman to do this weekend?",
+        "answerKey": "B"
       },
       {
-        "text": "Q13. A) It is sponsored by local restaurants.13.A) It is sponsored by local restaurants. B) It specializes in food advertizing.B) It specializes in food advertizing. C) It is especially popular with the young.) It is especially popular with the young. D) It provides information on local events.D)It provides information on local events."
+        "text": "Q13. A) It is sponsored by local restaurants. B) It specializes in food advertizing. C) It is especially popular with the young. D) It provides information on local events.",
+        "stem": "What does the man say about 614 Magazine?",
+        "answerKey": "D"
       },
       {
-        "text": "Q14. A) They design a special set of menus for themselves.14.A)They design a special set of menus for themselves. B) They treat themselves to various entertainments.)They treat themselves to various entertainments. C) They go to eat at different stylish restaurants.C) They go to eat at different stylish restaurants. D) They participate in a variety of social events.) They participate in a variety of social events."
+        "text": "Q14. A) They design a special set of menus for themselves. B) They treat themselves to various entertainments. C) They go to eat at different stylish restaurants. D) They participate in a variety of social events.",
+        "stem": "What does the man usually do with Susan during Restaurant Week?",
+        "answerKey": "C"
       },
       {
-        "text": "Q15. A) More restaurants will join Restaurant Week.15.A) More restaurants will join Restaurant Week. B) This year’s Restaurant Week will start soon.)This year's Restaurant Week will start soon. C) Bigger discounts will be offered this Restaurant Week.C) Bigger discounts will be offered this Restaurant Week. D) More types of food will be served this Restaurant Week.) More types of food will be served this Restaurant Week."
+        "text": "Q15. A) More restaurants will join Restaurant Week. B) This year's Restaurant Week will start soon. C) Bigger discounts will be offered this Restaurant Week. D) More types of food will be served this Restaurant Week.",
+        "stem": "Why does the man say the woman is in luck?",
+        "answerKey": "B"
       },
       {
-        "text": "Q16. A) Rewarding them for eating vegetables.16.A)Rewarding them for eating vegetables. B) Exposing them to vegetables repeatedly.) Exposing them to vegetables repeatedly. C) Improving the taste of vegetable dishes for them.C) Improving the taste of vegetable dishes for them. D) Explaining the benefits of eating vegetables to them.)Explaining the benefits of eating vegetables to them."
+        "text": "Q16. A) Rewarding them for eating vegetables. B) Exposing them to vegetables repeatedly. C) Improving the taste of vegetable dishes for them. D) Explaining the benefits of eating vegetables to them.",
+        "stem": "What is the best way to get children to eat vegetables according to a recent study?",
+        "answerKey": "B"
       },
       {
-        "text": "Q17. A) They were disliked most by children.17.A) They were disliked most by children. B) They were considered most nutritious.) They were considered most nutritious. C) They were least used in Belgian cooking.)They were least used in Belgian cooking. D) They were essential to children’s health.)They were essential to children's health."
+        "text": "Q17. A) They were disliked most by children. B) They were considered most nutritious. C) They were least used in Belgian cooking. D) They were essential to children's health.",
+        "stem": "What did the researchers find about carrots?",
+        "answerKey": "A"
       },
       {
-        "text": "Q18. A) Vegetables differ in their nutritional value.8.A)Vegetables differ in their nutritional value. B) Children’s eating habits can be changed.)Children's eating habits can be changed. C) Parents watch closely what children eat.) Parents watch closely what children eat. D) Children’s choices of food vary greatly.D) Children's choices of food vary greatly."
+        "text": "Q18. A) Vegetables differ in their nutritional value. B) Children's eating habits can be changed. C) Parents watch closely what children eat. D) Children's choices of food vary greatly.",
+        "stem": "What does the result of this research show?",
+        "answerKey": "B"
       },
       {
-        "text": "Q19. A) Space exploration has serous consequences.9.A) Space exploration has serous consequences. B) India has many space exploration programs.)India has many space exploration programs. C) There is quite a lot to learn about the moon.) There is quite a lot to learn about the moon. D) A lot of garbage has been left on the moon.)A lot of garbage has been left on the moon."
+        "text": "Q19. A) Space exploration has serious consequences. B) India has many space exploration programs. C) There is quite a lot to learn about the moon. D) A lot of garbage has been left on the moon.",
+        "stem": "What does the passage say may be unknown to many people?",
+        "answerKey": "D"
       },
       {
-        "text": "Q20. A) It is costly to bring back. 0.A)It is costly to bring back. B) It is risky to destroy.B) It is risky to destroy. C) It is of no use on Earth.) It is of no use on Earth. D) It is damaged by radiation.D) It is damaged by radiation."
+        "text": "Q20. A) It is costly to bring back. B) It is risky to destroy. C) It is of no use on Earth. D) It is damaged by radiation.",
+        "stem": "Why has a lot of equipment been left on the moon?",
+        "answerKey": "A"
       },
       {
-        "text": "Q21. A) Record details of space exploration.21.A) Record details of space exploration. B) Monitor the change of lunar weather.B) Monitor the change of lunar weather. C) Study the effect of radiation and vacuum on its materials.) Study the effect of radiation and vacuum on its materials. D) Explore the possibility of human settlement on the moon.) Explore the possibility of human settlement on the moon."
+        "text": "Q21. A) Record details of space exploration. B) Monitor the change of lunar weather. C) Study the effect of radiation and vacuum on its materials. D) Explore the possibility of human settlement on the moon.",
+        "stem": "What can researchers do with the garbage on the moon?",
+        "answerKey": "C"
       },
       {
-        "text": "Q22. A) It is likely to remain a means of business communication.2.A)It is likely to remain a means of business communication. B) It is likely to be a competitor of various messaging apps.)It is likely to be a competitor of various messaging apps. C) It will gradually be replaced by social media.) It will gradually be replaced by social media. D) It will have to be governed by specific rules.)It will have to be governed by specific rules."
+        "text": "Q22. A) It is likely to remain a means of business communication. B) It is likely to be a competitor of various messaging apps. C) It will gradually be replaced by social media. D) It will have to be governed by specific rules.",
+        "stem": "What does the passage say about email?",
+        "answerKey": "A"
       },
       {
-        "text": "Q23. A) Save the message in their file.23.A) Save the message in their file. B) Make a timely response.) Make a timely response. C) Examine the information carefully.)Examine the information carefully. D) See is any action needs to be taken.) See is any action needs to be taken."
+        "text": "Q23. A) Save the message in their file. B) Make a timely response. C) Examine the information carefully. D) See if any action needs to be taken.",
+        "stem": "What should one do upon receiving a personalized email?",
+        "answerKey": "B"
       },
       {
-        "text": "Q24. A) It is to be passed on. 4.A) It is to be passed on. B) It is mostly junk.) It is mostly junk. C) It requires no reply. ) It requires no reply. D) It causes no concern.D) It causes no concern."
+        "text": "Q24. A) It is to be passed on. B) It is mostly junk. C) It requires no reply. D) It causes no concern.",
+        "stem": "What does the passage say about a mass email?",
+        "answerKey": "C"
       },
       {
-        "text": "Q25. A) Make it as short as possible.5.A) Make it as short as possible. B) Use simple and clear language.B) Use simple and clear language. C) Adopt an informal style of writing.C) Adopt an informal style of writing. D) Avoid using capitals for emphasis.) Avoid using capitals for emphasis."
+        "text": "Q25. A) Make it as short as possible. B) Use simple and clear language. C) Adopt an informal style of writing. D) Avoid using capitals for emphasis.",
+        "stem": "What should one do when writing a business email?",
+        "answerKey": "D"
       }
     ],
-    "correctAnswers": {
-      "1": "A",
-      "2": "C",
-      "3": "B",
-      "4": "D",
-      "5": "D",
-      "6": "B",
-      "7": "C",
-      "8": "D",
-      "9": "A",
-      "10": "C",
-      "11": "A",
-      "12": "B",
-      "13": "D",
-      "14": "C",
-      "15": "B",
-      "16": "B",
-      "17": "A",
-      "18": "B",
-      "19": "D",
-      "20": "A",
-      "21": "C",
-      "22": "A",
-      "23": "B",
-      "24": "C",
-      "25": "D"
-    },
     "source": "CET-4 2018.12 第2套",
     "materials": [
       {
@@ -3036,33 +3130,133 @@ const listeningData = [
     "sentences": [
       {
         "text": "CET-4 Listening 2020.07 Set 1"
+      },
+      {
+        "text": "Q1. A) watch the weather forecast. B) Evacuate the area with the orange alert. C) avoid travel on Wednesday. D) Prepare enough food and drink.",
+        "stem": "What were people in parts of Scotland advised to do?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q2. A) Pay more attention to the roads. B) Stay at a safer place. C) Bring more mobile Phones. D) Take a train home.",
+        "stem": "What did the head of road policing urge drivers to do?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q3. A) There is only one ecosystem in Europe. B) Romania's wetlands thrive again. C) The wildlife in Romania isn't well protected. D) There are 200 species of birds in Romania's wetlands.",
+        "stem": "What is the news report mainly about?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q4. A) Block the waterways. B) Restore the fishing ban. C) Use monitoring equipment. D) Prohibit fishing in the next 10 years.",
+        "stem": "What did government officials propose to do to protect the endangered fish?",
+        "answerKey": "D"
+      },
+      {
+        "text": "Q5. A) He had a car accident. B) He attended his graduation ceremony. C) He had a heart attack. D) He gave a performance in the auditorium.",
+        "stem": "What happened to Scott a month ago?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q6. A) what happened to him. B) what date it was. C) when the graduation ceremony was. D) where he was.",
+        "stem": "What did Scott ask about when he regained consciousness?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q7. A) He was really touched by his classmates. B) He didn't know what happened at all. C) He couldn't remember what to say. D) His Parents wore caps and gowns.",
+        "stem": "Why was Scott speechless at the graduation ceremony?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q8. A) Her children's disruption. B) quiet atmosphere. C) A sense of isolation. D) Longer working hours.",
+        "stem": "What does the woman say is the disadvantage of working from home?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q9. A) It doesn't offer coffee. B) It's too quiet. C) It doesn't have free Wi-Fi. D) It lacks the material he needs.",
+        "stem": "What does the man say is counterproductive to getting work done in the library?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q10. A) The sense of being out in the world. B) The coffee it provides. C) The coffee table. D) The comfortable working condition.",
+        "stem": "What does the woman like about doing one's work in a cafe?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q11. A) People don't order anything. B) People bring their laptops and paperwork. C) People occupy valuable table space in quiet times. D) People of two occupy a table for six.",
+        "stem": "What is most annoying for cafe owners according to the woman?",
+        "answerKey": "D"
+      },
+      {
+        "text": "Q12. A) She is not satisfied with the salary. B) She is not capable of the job. C) She often works overtime. D) She's received a job offer from another company.",
+        "stem": "What makes the woman think about changing her job?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q13. A) They may be considered as less loyal. B) They won't get the promotion opportunities. C) They should take more responsibility at work. D) They will be given hiring priority.",
+        "stem": "What does the man say about people who keep changing their jobs?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q14. A) She might have to do extra work everyday. B) She might not get a pay rise. C) She might not get enough vacation. D) She might not gain more experience.",
+        "stem": "What does the woman say would happen even if she got promoted in her current company?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q15. A) Experience. B) Confidence. C) Fortune. D) Opportunity.",
+        "stem": "What benefit has the woman gained from changing her jobs frequently?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q16. A) It's a horrible feeling. B) It can be a blessing. C) It's boring and dangerous. D) It's the most comfortable state.",
+        "stem": "What does the speaker say about being alone?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q17. A) To be active. B) To meet up with your friends. C) To travel abroad. D) To seek advice from others.",
+        "stem": "What does the speaker say helps reduce one's feeling of loneliness?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q18. A) It provides a chance for people to think deeply. B) It makes us treasure the time. C) It enables one to identify true friends. D) It helps us take care of problems more efficiently.",
+        "stem": "What is an advantage of spending one's time alone?",
+        "answerKey": "D"
+      },
+      {
+        "text": "Q19. A) He is a harsh person. B) He is mean to others. C) He is very demanding in his work. D) He usually works very late.",
+        "stem": "What do we learn about the speaker's father?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q20. A) He moved out and divorced. B) It was plagued by drugs and gang violence. C) He lived there for 20 years. D) His parents would move into his new house.",
+        "stem": "What does the speaker say about the housing project?",
+        "answerKey": "B"
+      },
+      {
+        "text": "Q21. A) He was only responsible for unloading food. B) He had to sign his name on every label. C) It was a hard and tedious job. D) He was required to work at Friday night.",
+        "stem": "What do we learn about the speaker as a stock clerk?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q22. A) By recording the time people spend on TV. B) By tracking people's living habits. C) By using memory and fluency tests. D) By scanning people's brains.",
+        "stem": "By what means did scientists at University College London measure memory loss?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q23. A) watching television for hours. B) Playing video games. C) Reading books and magazines. D) Surfing the Internet.",
+        "stem": "What contributed to memory decline in the participants?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q24. A) Television viewing may be a potential factor for Alzheimer's disease. B) Alzheimer's patients tend to watch television more than 3 hours a day. C) Some research has confirmed the link between them. D) Television watching is beneficial to Alzheimer's patients.",
+        "stem": "What do the researchers say about their finding concerning the link between TV viewing and Alzheimer's disease?",
+        "answerKey": "A"
+      },
+      {
+        "text": "Q25. A) watch television no more than 3 hours each day. B) Balance television viewing with other contrasting activities. C) watch some educational TV programs. D) Take more physical exercise.",
+        "stem": "What do the researchers suggest older people do?",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "C",
-      "2": "A",
-      "3": "B",
-      "4": "D",
-      "5": "A",
-      "6": "B",
-      "7": "A",
-      "8": "C",
-      "9": "B",
-      "10": "A",
-      "11": "D",
-      "12": "A",
-      "13": "A",
-      "14": "B",
-      "15": "A",
-      "16": "B",
-      "17": "A",
-      "18": "D",
-      "19": "C",
-      "20": "B",
-      "21": "C",
-      "22": "C",
-      "23": "B"
-    },
     "source": "CET-4 2020.07 第1套"
   },
   {
@@ -3070,105 +3264,131 @@ const listeningData = [
     "title": "CET-4 听力 2020091",
     "sentences": [
       {
-        "text": "Q1. A) Ship traffic in the Atlantic. B) Warm currents in the ocean. C) Exhaust from cars in Europe. D) Particles emitted by power plants."
+        "text": "Q1. A) Ship traffic in the Atlantic. B) Warn currents in the ocean. C) Exhaust from cars in Europe. D) Particles emitted by power plants.",
+        "stem": "What has caused the thick clouds in the photos taken by a NASA satellite?",
+        "answerKey": "A"
       },
       {
-        "text": "Q2. A) They need to be taken seriously. C) They might be causing trouble to air flights. B) They have a huge effect on fishery. D) They may be affecting the world's climate."
+        "text": "Q2. A) They need to be taken seriously. B) They have a huge effect on fishery. C) They might be causing trouble to air flights. D) They may be affecting the world's climate.",
+        "stem": "What do NASA officials think about the thick clouds?",
+        "answerKey": "D"
       },
       {
-        "text": "Q3. A) To appeal for higher wages. C) To call for a permanent security guard. B) To demand better health care. D) To dismiss the bad-tempered supervisor."
+        "text": "Q3. A) To appeal for higher wages. B) To demand better health care. C) To call for a permanent security guard. D) To dismiss the bad-tempered supervisor.",
+        "stem": "For what purpose did the staff at a supermarket in Melbourne sign a letter?",
+        "answerKey": "C"
       },
       {
-        "text": "Q4. A) ft had already taken strong action. C) It would take their appeal seriously. B) It would put customers' needs first. D) It was seeking help from the police."
+        "text": "Q4. A) It had already taken strong action. B) It would put customers' needs first. C) It would take their appeal seriously. D) It was seeking help from the police.",
+        "stem": "What did the spokesman of the supermarket say regarding the employees' demand?",
+        "answerKey": "A"
       },
       {
-        "text": "Q5. A) The road was flooded. C) The road was frozen with snow. B) The road was blocked. D) The road was covered with spilled gas."
+        "text": "Q5. A) The road was flooded. B) The road was blocked. C) The road was frozen with snow. D) The road was covered with spilled gas.",
+        "stem": "What did drivers on the motorway to Warsaw find?",
+        "answerKey": "B"
       },
       {
-        "text": "Q6. A) A truck plunged into a pool of liquid chocolate. B) The heavy snow made driving very difficult. C) The truck driver dozed off while driving. D) A truck hit a barrier and overturned."
+        "text": "Q6. A) A truck plunged into a pool of liquid chocolate. B) The heavy snow made driving very difficult. C) The truck driver dozed off while driving. D) A truck hit a barrier and overturned.",
+        "stem": "What does the report say about the accident?",
+        "answerKey": "D"
       },
       {
-        "text": "Q7. A) It was a long time before the cleanup was finished. B) It was a hard task to remove the spilled substance. C) rt was fortunate that no passenger got injured. D) It was difficult to contact the manufacturer."
+        "text": "Q7. A) It was a long time before the cleanup was finished. B) It was a hard task to remove the spilled substance. C) It was fortunate that no passenger got injured. D) It was difficult to contact the manufacturer.",
+        "stem": "What did the firefighters' representative tell the local TV?",
+        "answerKey": "B"
       },
       {
-        "text": "Q8. A) She wanted to save for a new phone. C) She could enjoy discounts with cash. B) She found it much safer to use cash. D) She had been cheated using phone apps."
+        "text": "Q8. A) She wanted to save for a new phone. B) She found it much safer to use cash. C) She could enjoy discounts with cash. D) She had been cheated using phone apps.",
+        "stem": "Why did the woman decide to go back to cash for payment?",
+        "answerKey": "A"
       },
       {
-        "text": "Q9. A) They can save a lot more time and trouble. B) They find it less difficult to make purchases. C) They derive greater pleasure from buying things. D) They are less aware of the value of their money."
+        "text": "Q9. A) They can save a lot more time and trouble. B) They find it less difficult to make purchases. C) They derive greater pleasure from buying things. D) They are less aware of the value of their money.",
+        "stem": "What happens when people use apps for payment according to the woman?",
+        "answerKey": "D"
       },
       {
-        "text": "Q10. A) More valuable items. C) Everyday necessities. B) More non-essential things. D) Electronic devices. ll. A) It can improve shopping efficiency. C) It may lead to excessive spending. B) It is altering the way of shopping. D) It appeals more to younger people."
+        "text": "Q10. A) More valuable items. B) More non-essential things. C) Everyday necessities. D) Electronic devices.",
+        "stem": "What might the man tend to buy with payment apps?",
+        "answerKey": "B"
       },
       {
-        "text": "Q11. A) He wanted to order some wooden furniture. B) He had to change the furniture delivery time. C) He had a problem with the furniture delivered. D) He wanted the furniture store to give him a refund."
+        "text": "Q11. A) It can improve shopping efficiency. B) It is altering the way of shopping. C) It may lead to excessive spending. D) It appeals more to younger people.",
+        "stem": "What does the man think of electronic payment?",
+        "answerKey": "C"
       },
       {
-        "text": "Q12. A) Send the furniture back to the store. C) Collect the furniture he ordered. B) Describe the furniture he received. D) Buy another brand of furniture."
+        "text": "Q12. A) He wanted to order some wooden furniture. B) He had to change the furniture delivery time. C) He had a problem with the furniture delivered. D) He wanted the furniture store to give him a refund.",
+        "stem": "Why did Mr. Brown call the furniture store?",
+        "answerKey": "C"
       },
       {
-        "text": "Q13. A) Correct their mistake. C) Apologize to his wife. B) Improve their service. D) Give the money back."
+        "text": "Q13. A) Send the furniture back to the store. B) Describe the furniture he received. C) Collect the furniture he ordered. D) Buy another brand of furniture.",
+        "stem": "What did the woman ask Mr. Brown to do?",
+        "answerKey": "B"
       },
       {
-        "text": "Q14. A) She recommended a new style. B) She offered some gift to the man. C) She apologized to the man once more. D) She checked all the items with the man."
+        "text": "Q14. A) Correct their mistake. B) Improve their service. C) Apologize to his wife. D) Give the money back.",
+        "stem": "What would the store do to solve the problem?",
+        "answerKey": "A"
       },
       {
-        "text": "Q15. A) Reading books of wisdom. C) Sharing with others. B) Tidying up one's home. D) Donating to charity."
+        "text": "Q15. A) She recommended a new style. B) She offered some gift to the man. C) She apologized to the man once more. D) She checked all the items with the man.",
+        "stem": "What did the woman do at the end of the conversation?",
+        "answerKey": "C"
       },
       {
-        "text": "Q16. A) Things that make one happy. C) Things that occupy little space. B) Things that are becoming rare. D) Things that cost a lot of money."
+        "text": "Q16. A) Reading books of wisdom. B) Tidying up one's home. C) Sharing with others. D) Donating to charity.",
+        "stem": "What is Marie Kondo's TV show about?",
+        "answerKey": "B"
       },
       {
-        "text": "Q17. A) It joined the city's clean-up campaign. B) It sold as many as fifty boxes of books. C) It received an incredibly large number of donated books. D) It did little business because of the unusual cold weather."
+        "text": "Q17. A) Things that make one happy. B) Things that are becoming rare. C) Things that occupy little space. D) Things that cost a lot of money.",
+        "stem": "What things can be kept in one's home, according to Marie Kondo?",
+        "answerKey": "A"
       },
       {
-        "text": "Q18. A) Give free meals to the homeless. C) Help the vulnerable to cook lunches. B) Provide shelter for the homeless. D) Call for change in the local government."
+        "text": "Q18. A) It joined the city's clean-up campaign. B) It sold as many as fifty boxes of books. C) It received an incredibly large number of donated books. D) It did little business because of the unusual cold weather.",
+        "stem": "What do we learn about one used bookstore this January?",
+        "answerKey": "C"
       },
       {
-        "text": "Q19. A) Strengthen co-operation. C) Win national support. B) Promote understanding. D) Follow his example."
+        "text": "Q19. A) Give free meals to the homeless. B) Provide shelter for the homeless. C) Help the vulnerable to cook lunches. D) Call for change in the local government.",
+        "stem": "What does Mike Hannon do to help people in his town?",
+        "answerKey": "A"
       },
       {
-        "text": "Q20. A) Spreading news of his deeds. C) Following the example he sets. B) Writing him thank-you notes. D) Sending him hand-made bags."
+        "text": "Q20. A) Strengthen co-operation. B) Promote understanding. C) Win national support. D) Follow his example.",
+        "stem": "What does Mike hope others will do?",
+        "answerKey": "D"
       },
       {
-        "text": "Q21. A) To solve word search puzzles. B) To send smartphone messages. C) To test their eyesight using a phone app. D) To install some audio equipment in a lab."
+        "text": "Q21. A) Spreading news of his deeds. B) Writing him thank-you notes. C) Following the example he sets. D) Sending him hand-made bags.",
+        "stem": "How are people all over the country responding to what Mike is doing?",
+        "answerKey": "D"
       },
       {
-        "text": "Q22. A) They could not go on until the ringing stopped. B) They could no longer concentrate on their task. C) They grabbed the phone and called back right away. D) They asked their experimenter to hang up the phone."
+        "text": "Q22. A) To solve word search puzzles. B) To send smartphone messages. C) To test their eyesight using a phone app. D) To install some audio equipment in a lab.",
+        "stem": "What were the college students in both groups required to do in the study?",
+        "answerKey": "A"
       },
       {
-        "text": "Q23. A) A rise in emotional problems. C) A reduction in the amount of sleep. B) A decline in sports activities. D) A decline in academic performance."
+        "text": "Q23. A) They could not go on until the ringing stopped. B) They could no longer concentrate on their task. C) They grabbed the phone and called back right away. D) They asked their experimenter to hang up the phone.",
+        "stem": "What do we learn about many of the students in the second test group after the phone rang?",
+        "answerKey": "B"
       },
       {
-        "text": "Q24. A) Protect the eyesight of the younger generation. B) Take effective measures to raise productivity. C) Realize the disruptive effects of technology. D) Ensure they have sufficient sleep every day."
+        "text": "Q24. A) A rise in emotional problems. B) A decline in sports activities. C) A reduction in the amount of sleep. D) A decline in academic performance.",
+        "stem": "According to the passage, what is the most dramatic impact of smartphone use?",
+        "answerKey": "C"
+      },
+      {
+        "text": "Q25. A) Protect the eyesight of the younger generation. B) Take effective measures to raise productivity. C) Realize the disruptive effects of technology. D) Ensure they have sufficient sleep every day.",
+        "stem": "What does the speaker suggest people do?",
+        "answerKey": "C"
       }
     ],
-    "correctAnswers": {
-      "1": "A",
-      "2": "D",
-      "3": "C",
-      "4": "A",
-      "5": "B",
-      "6": "D",
-      "7": "B",
-      "8": "A",
-      "9": "D",
-      "10": "B",
-      "11": "C",
-      "12": "C",
-      "13": "B",
-      "14": "A",
-      "15": "C",
-      "16": "B",
-      "17": "A",
-      "18": "C",
-      "19": "A",
-      "20": "D",
-      "21": "D",
-      "22": "A",
-      "23": "B",
-      "24": "C",
-      "25": "C"
-    },
     "source": "CET-4 2020.09 第1套",
     "materials": [
       {
@@ -3275,7 +3495,8 @@ const listeningData = [
         "questions": [
           22,
           23,
-          24
+          24,
+          25
         ],
         "highlights": {
           "22": "In a recent study carried out by psychologists on the disruptive effects of smartphones, two groups of college students were given word search puzzles.",
@@ -3934,168 +4155,131 @@ const listeningData = [
     "title": "CET-4 听力 2021121",
     "sentences": [
       {
-        "text": "Q1. A) It found a pet dog on board a plane to a city in Texas. B) It had one of its cargo planes land at a wrong airport. C) It sent two dogs to the wrong destinations. D) It had two of its domestic flights mixed up."
+        "text": "Q1. A) It found a pet dog on board a plane to a city in Texas. B) It had one of its cargo planes land at a wrong airport. C) It sent two dogs to the wrong destinations. D) It had two of its domestic flights mixed up.",
+        "stem": "What does the news report say about United Airlines?",
+        "answerKey": "C"
       },
       {
-        "text": "Q2. A) Correct their mistake as soon as possible. B) Give the two pets a physical checkup. C) Hire a charter jet to bring the pets back. D) Send another plane to continue the flight."
+        "text": "Q2. A) Correct their mistake as soon as possible. B) Give the two pets a physical checkup C) Hire a charter jet to bring the pets back D) Send another plane to continue the flight.",
+        "stem": "What did the spokesperson for United Airlines say they would do after the incident?",
+        "answerKey": "A"
       },
       {
-        "text": "Q3. A) She weighs 130 kilograms. C) She was brought from Africa. B) She has had babies before. D) She has a big family of six."
+        "text": "Q3. A) She weighs 130 kilograms B) She has had babies before. C) She was brought from Africa. D) She has a big family of six",
+        "stem": "What do we learn about the mother elephant Semba?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) It took 22 hours. C) It was smooth. B) It had some complications. D) It was monitored by Dr.Sue Tygielski."
+        "text": "Q4. A) It took 22 hours. B) It had some complications. C) It was smooth. D) It was monitored by Dr. Sue Tygielski",
+        "stem": "What does the report say about the birth of the new baby elephant?",
+        "answerKey": "C"
       },
       {
-        "text": "Q5. A) It enjoyed great popularity. C) It was frequented by newly-weds. B) It started business three years ago. D) It was built above the sea-water."
+        "text": "Q5. A) It enjoyed great popularity. B) It started business three years ago. C) It was frequented by newly-weds. D) It was built above the sea-water.",
+        "stem": "What do we learn about the restaurant?",
+        "answerKey": "D"
       },
       {
-        "text": "Q6. A) Expand his business on the beach. B) Replace the restaurant's wooden deck. C) Post a picture of his restaurant online. D) Celebrate his silver wedding anniversary."
+        "text": "Q6. A) Expand his business on the beach. B) Replace the restaurant's wooden deck. C) Post a picture of his restaurant online. D) Celebrate his silver wedding anniversary.",
+        "stem": "What did the restaurant manager decide to do recently?",
+        "answerKey": "B"
       },
       {
-        "text": "Q7. A) She sold it for two thousand dollars. C) She posted its picture on Facebook. B) She took it to the restaurant manager. D) She returned it to its owner right away."
+        "text": "Q7. A) She sold it for two thousand dollars. B) She took it to the restaurant manager. C) She posted its picture on Facebook. D) She returned it to its owner right away.",
+        "stem": "What did the waitress do about the recovered ring?",
+        "answerKey": "C"
       },
       {
-        "text": "Q8. A) The number of ducks has declined sharply in recent years. B) Climate change has little effect on the lives of wild ducks. C) Duck meat is not eaten in Australia, Canada and the U.S. D) Duck hunting remains legal in many parts of the world."
+        "text": "Q8. A) The number of ducks has declined sharply in recent years. B) Climate change has little effect on the lives of wild ducks. C) Duck meat is not eaten in Australia, Canada and the U.S. D) Duck hunting remains legal in many parts of the world.",
+        "stem": "What does the woman find unbelievable?",
+        "answerKey": "D"
       },
       {
-        "text": "Q9. A) Droughts. B) Bushfires. C) Farming. D) Hunting."
+        "text": "Q9. A) Droughts. B) Bushfires. C) Farming. D) Hunting.",
+        "stem": "What does the woman say has caused the shrinking of ducks' habitats in Australia?",
+        "answerKey": "A"
       },
       {
-        "text": "Q10. A) They are not easy to domesticate. C) It is not environmentally friendly. B) Their meat is not that popular. D) It is not considered cost-effective."
+        "text": "Q10. A) They are not easy to domesticate. B) Their meat is not that popular. C) It is not environmentally friendly. D) It is not considered cost-effective.",
+        "stem": "Why is there no commercial farming of ducks and geese in Western countries?",
+        "answerKey": "B"
       },
       {
-        "text": "Q11. A) They hunted ducks as a traditional sport. B) They killed wild ducks and geese for food. C) They raised ducks and geese for their eggs. D) They poisoned wild ducks in large numbers."
+        "text": "Q11. A) They hunted ducks as a traditional sport. B) They killed wild ducks and geese for food. C) They raised ducks and geese for their eggs D) They poisoned wild ducks in large numbers.",
+        "stem": "What does the woman say about farmers in her grandfather's time?",
+        "answerKey": "D"
       },
       {
-        "text": "Q12. A) Have her house repainted. C) Move into a newly-painted house. B) Replace some of her old furniture. D) Calculate the cost of the paint job."
+        "text": "Q12. A) Have her house repainted. B) Replace some of her old furniture. C) Move into a newly-painted house. D) Calculate the cost of the paint job.",
+        "stem": "What is the woman planning to do?",
+        "answerKey": "A"
       },
       {
-        "text": "Q13. A) How long the work will take. C) How the paint job is to be done. B) How much the work will cost. D) How many workers are needed."
+        "text": "Q13. A) How long the work will take. B) How much the work will cost. C) How the paint job is to be done. D) How many workers are needed.",
+        "stem": "What is the woman's chief concern?",
+        "answerKey": "B"
       },
       {
-        "text": "Q14. A) Cover up her furniture. C) Stay somewhere else. B) Ask some friends for help. D) Oversee the work herself."
+        "text": "Q14. A) Cover up her furniture. B) Ask some friends for help. C) Stay somewhere else. D) Oversee the work herself.",
+        "stem": "What does the woman have to do while the paint job is being done?",
+        "answerKey": "C"
       },
       {
-        "text": "Q15. A) She could have asked a friend for help with the paint job. B) Painting a house involves more trouble than she thought. C) She should have repainted her house much earlier. D) Moving her furniture is harder than the paint job."
+        "text": "Q15. A) She could have asked a friend for help with the paint job. B) Painting a house involves more trouble than she thought. C) She should have repainted her house much earlier. D) Moving her furniture is harder than the paint job.",
+        "stem": "What has the woman come to realize at the end of the conversation?",
+        "answerKey": "B"
       },
       {
-        "text": "Q16. A) To cultivate good habits. C) To review what is learned in class. B) To prepare for secondary school. D) To stimulate interest in learning."
+        "text": "Q16. A) To cultivate good habits. B) To prepare for secondary school. C) To review what is learned in class. D) To stimulate interest in learning.",
+        "stem": "What is the main aim of homework for primary school kids?",
+        "answerKey": "A"
       },
       {
-        "text": "Q17. A) Discuss their academic achievements with them. B) Create an ideal study environment for them. C) Allow them to learn independently. D) Check their homework promptly."
+        "text": "Q17. A) Discuss their academic achievements with them. B) Create an ideal study environment for them. C) Allow them to learn independently. D) Check their homework promptly.",
+        "stem": "What does the passage suggest parents do to help their children?",
+        "answerKey": "B"
       },
       {
-        "text": "Q18. A) Finish them before they get tired. B) Tackle the most difficult task first. C) Start with something they enjoy. D) Focus on the most important ones."
+        "text": "Q18. A) Finish them before they get tired. B) Tackle the most difficult task first. C) Start with something they enjoy D) Focus on the most important ones.",
+        "stem": "What should children do to deal with multiple assignments?",
+        "answerKey": "C"
       },
       {
-        "text": "Q19. A) Workers who meet its body weight standards. B) Workers who can lose 30 pounds in a year. C) Workers who try the hardest to lose weight. D) Workers who are in the top $10 \\%$ of the slimmest."
+        "text": "Q19. A) Workers who meet its body weight standards. B) Workers who can lose 30 pounds in a year C) Workers who try the hardest to lose weight D) Workers who are in the top 10% of the slimmest.",
+        "stem": "Who will qualify for the bonus in Mexican oil company?",
+        "answerKey": "A"
       },
       {
-        "text": "Q20. A) Impractical. C) Unmanageable. B) Inconsistent. D) Unfair."
+        "text": "Q20. A) Impractical. B) Inconsistent. C) Unmanageable. D) Unfair.",
+        "stem": "What do critics think of Mexican oil company's bonus policy?",
+        "answerKey": "D"
       },
       {
-        "text": "Q21. A) Offer them much fatter bonuses. C) Encourage healthy behaviors. B) Improve working environment. D) Provide free lunch and snacks."
+        "text": "Q21. A) Offer them much fatter bonuses. B) Improve working environment. C) Encourage healthy behaviors. D) Provide free lunch and snacks.",
+        "stem": "What do experts propose companies do about workers' well-being?",
+        "answerKey": "C"
       },
       {
-        "text": "Q22. A) It has not done enough to help left-handed children. B) It has treated left-handed children as being disabled. C) It has not built facilities specially for the left-handed. D) It has ignored campaigns on behalf of the left-handed."
+        "text": "Q22. A) It has not done enough to help left-handed children. B) It has treated left-handed children as being disabled. C) It has not built facilities specially for the left-handed. D) It has ignored campaigns on behalf of the left-handed.",
+        "stem": "Why are some people criticizing the British government?",
+        "answerKey": "A"
       },
       {
-        "text": "Q23. A) They are as intelligent as other children. B) They have a distinctive style of handwriting. C) They sometimes have psychological problems. D) They tend to have more difficulties in learning."
+        "text": "Q23. A) They are as intelligent as other children. B) They have a distinctive style of handwriting C) They sometimes have psychological problems D) They tend to have more difficulties in learning.",
+        "stem": "What do studies in recent years show about left-handed children?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) Punish teachers discriminating against left-handed students. B) Lay more emphasis on improving children's mental health. C) Encourage students to develop various professional skills. D) Keep track of left-handed children's school performance."
+        "text": "Q24. A) Punish teachers discriminating against left-handed students. B) Lay more emphasis on improving children's mental health. C) Encourage students to develop various professional skills D) Keep track of left-handed children's school performance.",
+        "stem": "What do the campaigners demand the Department of Education do?",
+        "answerKey": "D"
       },
       {
-        "text": "Q25. A) How they can be reduced in number. C) What percentage they account for. B) Why their numbers are so high. D) If their percentage keeps increasing."
-      },
-      {
-        "text": "Some career women who aim high tend to feel guilty if they fail to achieve their goals."
-      },
-      {
-        "text": "The unpaid housework done by women is triple that done by men."
-      },
-      {
-        "text": "It is reported that women consistently suffer more from severe stress than men."
-      },
-      {
-        "text": "Women are advised to identify the specific causes of their stress so that steps can be taken to deal with it."
-      },
-      {
-        "text": "One study showed that women managers often expressed positive emotions that they didn't really feel."
-      },
-      {
-        "text": "Women tend to mistake signs of heart attacks for symptoms of stress."
-      },
-      {
-        "text": "For a time an app developer in America was so busy attending to work and family that she suffered from sleeplessness."
-      },
-      {
-        "text": "The emotional labor women do is noticed only when it is not done."
-      },
-      {
-        "text": "Dr. Joyce suggests that apart from self-care, women should seek professional support if they experience severe stress."
-      },
-      {
-        "text": "Some people believe that there may not exist a stress gap between men and women."
-      },
-      {
-        "text": "What does the author say about working from home? A) It will become the norm sooner or later. B) It requires employees to adapt promptly. C) It benefits employers at the expense of employees. D) It will force cities to transform their infrastructure."
-      },
-      {
-        "text": "Why do some people oppose working from home? A) It discourages team spirit. C) It undermines traditional values. B) It invades employees' privacy. D) It negatively impacts productivity."
-      },
-      {
-        "text": "Why did the author run the estimates for Montreal? A) To provide convincing data for serious discussion. B) To illustrate the ongoing change in working patterns. C) To show the impact of remote working on productivity. D) To exemplify how remote working affects the economy."
-      },
-      {
-        "text": "What can we conclude from the author's calculations? A) There is no point in transferring office work to working from home. B) Employees can benefit as much from remote working as their employers. C) Employers' gain from remote working should go to employees as compensation. D) Effective measures should be taken to motivate employees to set up offices at home."
-      },
-      {
-        "text": "What is the author's opinion on working from home? A) It should be avoided if possible. B) It is only a temporary measure. C) It can reduce companies' real estate costs. D) It may affect employees' corporate loyalty."
-      },
-      {
-        "text": "What does the author say about curiosity? A) It is too complex for non-scientists to understand. B) It is the force that pushes human society forward. C) It is a unique trait specific to the human race. D) It is often the major cause for human failures."
-      },
-      {
-        "text": "What is the general understanding of curiosity? A) It motivates people to seek information. B) It is destined to transform human genes. C) It does people more good than harm. D) It underlies all human behaviors."
-      },
-      {
-        "text": "What do we learn about how genes shape people's behavior? A) They determine people's way of thinking. B) They account for age differences in learning. C) They enable people to undertake massive tasks. D) They work in conjunction with the environment."
-      },
-      {
-        "text": "What do numerous studies show about infants? A) They are far more curious than adults. B) They prefer to go after all that is novel. C) They have different interests than adults. D) They show non-human animal behaviors."
-      },
-      {
-        "text": "What does the example of the Inuit people of the Arctic regions illustrate? A) The cost of humans' curiosity to explore. B) The incredible harshness of cold weather. C) The innovative ideas stemming from curiosity. D) The importance of learning from past failures."
+        "text": "Q25. A) How they can be reduced in number. B) Why their numbers are so high. C) What percentage they account for. D) If their percentage keeps increasing",
+        "stem": "What do the campaigners want to know about left-handed prisoners?",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "C",
-      "2": "A",
-      "3": "B",
-      "4": "C",
-      "5": "D",
-      "6": "B",
-      "7": "C",
-      "8": "D",
-      "9": "A",
-      "10": "B",
-      "11": "D",
-      "12": "A",
-      "13": "B",
-      "14": "C",
-      "15": "B",
-      "16": "A",
-      "17": "B",
-      "18": "C",
-      "19": "A",
-      "20": "D",
-      "21": "C",
-      "22": "A",
-      "23": "D",
-      "24": "D",
-      "25": "B"
-    },
     "source": "CET-4 2021.12 第1套",
     "materials": [
       {
@@ -4219,168 +4403,131 @@ const listeningData = [
     "title": "CET-4 听力 2021122",
     "sentences": [
       {
-        "text": "Q1. A) She was pierced by a chicken bone. C) She suffered from lung cancer. B) She was coughing all the time. D) She suffered from shock."
+        "text": "Q1. A) She was pierced by a chicken bone. B) She was coughing all the time. C) She suffered from lung cancer. D) She suffered from shock.",
+        "stem": "What was the woman's problem?",
+        "answerKey": "B"
       },
       {
-        "text": "Q2. A) By eating chicken soup daily. C) Through a surgical operation. B) Through regular exercising. D) By using traditional Chinese medicine."
+        "text": "Q2. A) By eating chicken soup daily. B) Through regular exercising C) Through a surgical operation. D) By using traditional Chinese medicine.",
+        "stem": "How was the woman's problem eventually solved?",
+        "answerKey": "C"
       },
       {
-        "text": "Q3. A) It was born 13 years ago. C) It got injured in a big bushfire. B) It was Alice Gray's lovely pet. D) It ran away into a nearby forest."
+        "text": "Q3. A) It was born 13 years ago. B) It was Alice Gray's lovely pet. C) It got injured in a big bushfire. D) It ran away into a nearby forest.",
+        "stem": "What does the news report say about the white sheep Prickles?",
+        "answerKey": "D"
       },
       {
-        "text": "Q4. A) They rebuilt the fencing around their farm. B) They spent seven years replanting their farm. C) They claimed damages for their heavy losses. D) They installed a camera to monitor sheep activity."
+        "text": "Q4. A) They rebuilt the fencing around their farm. B) They spent seven years replanting their farm. C) They claimed damages for their heavy losses. D) They installed a camera to monitor sheep activity.",
+        "stem": "What did the family do after the bushfires?",
+        "answerKey": "A"
       },
       {
-        "text": "Q5. A) The disappearance of some gold and diamonds. B) The transfer of tons of precious metal by air. C) The crash of a Russian cargo airplane. D) The loss of gold from an airplane."
+        "text": "Q5. A) The disappearance of some gold and diamonds. B) The transfer of tons of precious metal by air. C) The crash of a Russian cargo airplane. D) The loss of gold from an airplane.",
+        "stem": "What is the news report mainly about?",
+        "answerKey": "D"
       },
       {
-        "text": "Q6. A) It made an emergency landing. C) It contacted the goldmine company. B) It informed the local police at once. D) It had a crew member fix the problem."
+        "text": "Q6. A) It made an emergency landing. B) It informed the local police at once. C) It contacted the goldmine company. D) It had a crew member fix the problem.",
+        "stem": "What did the aircraft do when the incident happened?",
+        "answerKey": "A"
       },
       {
-        "text": "Q7. A) They will cooperate with the police. B) They had checked the plane carefully. C) They will be questioned by the police. D) They took some gold bars and diamonds."
+        "text": "Q7. A) They will cooperate with the police B) They had checked the plane carefully. C) They will be questioned by the police. D) They took some gold bars and diamonds.",
+        "stem": "What does the news report say about the technical engineers who worked on the plane before take-off?",
+        "answerKey": "C"
       },
       {
-        "text": "Q8. A) For the company's records. C) To follow the company's rule. B) For future training purposes. D) To ensure information security."
+        "text": "Q8. A) For the company's records. B) For future training purposes. C) To follow the company's rule. D) To ensure information security.",
+        "stem": "Why does the man have his conversation with the woman recorded?",
+        "answerKey": "B"
       },
       {
-        "text": "Q9. A) To check her customer reference number. B) To inquire about the price of office chairs. C) To get her money back for the returned chair. D) To make complaints about its customer service."
+        "text": "Q9. A) To check her customer reference number. B) To inquire about the price of office chairs. C) To get her money back for the returned chair. D) To make complaints about its customer service.",
+        "stem": "What is the woman's purpose of calling the furniture company?",
+        "answerKey": "C"
       },
       {
-        "text": "Q10. A) She had to update its information. C) She lost it about three days ago. B) She forgot where she had left it. D) She was issued a new card."
+        "text": "Q10. A) She had to update its information. B) She forgot where she had left it. C) She lost it about three days ago. D) She was issued a new card.",
+        "stem": "What does the woman say about her bank card?",
+        "answerKey": "D"
       },
       {
-        "text": "Q11. A) Reconsider her options for payment methods. B) Make a specific note on the company's system. C) Update her bank card details on the company's website. D) Upload her personal information to the company's website."
+        "text": "Q11. A) Reconsider her options for payment methods. B) Make a specific note on the company's system. C) Update her bank card details on the company's website. D) Upload her personal information to the company's website.",
+        "stem": "What does the man advise the woman to do?",
+        "answerKey": "C"
       },
       {
-        "text": "Q12. A) He is feeling exhausted. C) He has to work late. B) He is tired of cooking. D) He wants to try Asian foods."
+        "text": "Q12. A) He is feeling exhausted. B) He is tired of cooking. C) He has to work late. D) He wants to try Asian foods.",
+        "stem": "Why isn't the man going to cook?",
+        "answerKey": "A"
       },
       {
-        "text": "Q13. A) Book a table. C) Download a menu. B) Order a delivery. D) Locate a restaurant."
+        "text": "Q13. A) Book a table. B) Order a delivery. C) Download a menu. D) Locate a restaurant.",
+        "stem": "What does the man say he'll do on his phone?",
+        "answerKey": "B"
       },
       {
-        "text": "Q14. A) It is not tasty. C) It is too oily. B) It is not healthy. D) It is too spicy."
+        "text": "Q14. A) It is not tasty. B) It is not healthy. C) It is too oily. D) It is too spicy.",
+        "stem": "What does the woman think of Indian food?",
+        "answerKey": "D"
       },
       {
-        "text": "Q15. A) She is too concerned about money. C) She is too picky about food. B) She is too weight-conscious. D) She is too eager to please."
+        "text": "Q15. A) She is too concerned about money. B) She is too weight-conscious. C) She is too picky about food. D) She is too eager to please.",
+        "stem": "What does the man think of the woman?",
+        "answerKey": "C"
       },
       {
-        "text": "Q16. A) Owners' personalities affect their cats' behaviour and wellbeing. B) Parents' personalities can affect the personalities of their children. C) Parents and cat owners alike experience high levels of anxiety. D) More and more people are treating pet cats like their children."
+        "text": "Q16. A) Owners' personalities affect their cats' behaviour and wellbeing. B) Parents' personalities can affect the personalities of their children. C) Parents and cat owners alike experience high levels of anxiety. D) More and more people are treating pet cats like their children.",
+        "stem": "What do we learn from the new study by the University of Lincoln?",
+        "answerKey": "A"
       },
       {
-        "text": "Q17. A) Give their pets behavioural training. B) Provide their pets with the best care. C) Know their pets' feelings and desires. D) Interact with their pets in novel ways."
+        "text": "Q17. A) Give their pets behavioural training. B) Provide their pets with the best care. C) Know their pets' feelings and desires. D) Interact with their pets in novel ways.",
+        "stem": "What does the passage say most pet owners want to do?",
+        "answerKey": "B"
       },
       {
-        "text": "Q18. A) More convincing explanation. C) Collection of more data. B) More extensive sampling. D) Further investigation."
+        "text": "Q18. A) More convincing explanation. B) More extensive sampling. C) Collection of more data. D) Further investigation.",
+        "stem": "What does the passage say is still needed to understand the effects of owners' personalities on their pets?",
+        "answerKey": "D"
       },
       {
-        "text": "Q19. A) People should do more running than mere walking. B) Running is the best exercise for extending one's life. C) People should exercise at least 60 minutes every day. D) Running is the easiest form of exercise for most people."
+        "text": "Q19. A) People should do more running than mere walking. B) Running is the best exercise for extending one's life. C) People should exercise at least 60 minutes every day. D) Running is the easiest form of exercise for most people.",
+        "stem": "What did the new review of studies claim?",
+        "answerKey": "B"
       },
       {
-        "text": "Q20. A) Improving their brain function. B) Regulating their breathing rate. C) Slowing down their ageing process. D) Accelerating their blood circulation."
+        "text": "Q20. A) Improving their brain function. B) Regulating their breathing rate. C) Slowing down their ageing process. D) Accelerating their blood circulation.",
+        "stem": "What is one effect that running has on people according to recent research?",
+        "answerKey": "A"
       },
       {
-        "text": "Q21. A) They found it easy to control their emotions. B) They struggled to handle negative emotions. C) They were more eager to enjoy a movie. D) They were less affected by sad movies."
+        "text": "Q21. A) They found it easy to control their emotions. B) They struggled to handle negative emotions. C) They were more eager to enjoy a movie. D) They were less affected by sad movies.",
+        "stem": "What did another study find about the participants after they had a 30-minute jog?",
+        "answerKey": "D"
       },
       {
-        "text": "Q22. A) He is a tour guide. B) He is a famous architect. C) He is a local entrepreneur. D) He is the owner of the Hill House."
+        "text": "Q22. A) He is a tour guide. B) He is a famous architect. C) He is a local entrepreneur. D) He is the owner of the Hill House.",
+        "stem": "What do we learn about the speaker?",
+        "answerKey": "A"
       },
       {
-        "text": "Q23. A) He studied the blueprints of other famous buildings. B) He inquired about his client's family background. C) He observed his client's life and habits. D) He took a tour of his client's old home."
+        "text": "Q23. A) He studied the blueprints of other famous buildings. B) He inquired about his client's family background. C) He observed his client's life and habits. D) He took a tour of his client's old home.",
+        "stem": "What did the architect do before beginning his design?",
+        "answerKey": "C"
       },
       {
-        "text": "Q24. A) A house made of timber and brick. B) A house with a lot of free space. C) A house of the current fashion. D) A house of a unique design."
+        "text": "Q24. A) A house made of timber and brick. B) A house with a lot of free space. C) A house of the current fashion. D) A house of a unique design.",
+        "stem": "What did the architect's client mainly want?",
+        "answerKey": "D"
       },
       {
-        "text": "Q25. A) They are well preserved and in pretty good shape. B) They are copies built to the architect's designs. C) They were designed by another architect. D) They were badly damaged but restored."
-      },
-      {
-        "text": "Pirson claims that some ordinary things may often prove to be miraculously interesting."
-      },
-      {
-        "text": "To make a conversation interesting, it is important that you listen to the other party attentively."
-      },
-      {
-        "text": "A person who is unable to stimulate others' curiosity or make their life enjoyable may appear somewhat boring."
-      },
-      {
-        "text": "Interesting people usually possess certain unique qualities, according to a TV program producer."
-      },
-      {
-        "text": "Be interested in others and they are sure to be interested in you."
-      },
-      {
-        "text": "The author considers himself usually good at conducting conversations."
-      },
-      {
-        "text": "Interesting people are always full of curiosity."
-      },
-      {
-        "text": "Falling into a routine can turn a person into an utter bore."
-      },
-      {
-        "text": "One strategy to be a good conversationalist is to motivate your partner to tell their own stories."
-      },
-      {
-        "text": "Interesting as it might appear, a made-up conversation will probably turn out to be dull."
-      },
-      {
-        "text": "What does Professor John Wilding argue about obesity? A) Its impact on society is expected to rise. B) It is now too widespread to be neglected. C) It should be regarded as a genetic disease. D) Its dictionary definition should be updated."
-      },
-      {
-        "text": "What is the popular view of obesity? A) It is difficult to define. B) It is a modern disease. C) It has much to do with one's genes. D) It results from a lack of self-control."
-      },
-      {
-        "text": "Why are some people opposed to labelling obesity as a disease? A) Obese people would not feel responsible to take any action. B) Obese people would not be able to afford the medical costs. C) Obese people would be overwhelmed with anxiety. D) Obese people would be discriminated against."
-      },
-      {
-        "text": "What does Dr. Richard Pile think of the dictionary definition of disease? A) It is of no use in understanding obesity. B) It is too inclusive and thus lacks clarity. C) It helps little to solve patients' problems. D) It matters little to the debate over obesity."
-      },
-      {
-        "text": "What is Dr. Richard Pile's concern about classifying obesity as a disease? A) It may affect obese people's quality of life. B) It may accelerate the spread of obesity. C) It may cause a shortage of doctors. D) It may do little good to patients."
-      },
-      {
-        "text": "What do we learn from the first paragraph about early childhood education in the U.S.? A) It helps raise children's awareness of gender roles. B) It exposes children to different ways of interaction. C) It is negatively impacted by a lack of male teachers. D) It clearly aims to form children's identity through play."
-      },
-      {
-        "text": "What does Mindi Reich-Shapiro emphasize in her comment on childhood education? A) The importance of broadening children's horizons. B) The responsibilities of fathers for children's growth. C) The urgency of creating teacher education programs. D) The role of teachers in motivating children to learn."
-      },
-      {
-        "text": "What do we learn about male teachers from their responses in the study? A) Some of them find it awkward when hugging children. B) They feel pressured to keep up with female colleagues. C) They find it hard to meet the expectations of kids' parents. D) Many of them feel prejudiced against socially and culturally."
-      },
-      {
-        "text": "What is needed for men to commit to early childhood education? A) Higher pay. B) Job security. C) Social recognition. D) Better working conditions."
-      },
-      {
-        "text": "What do the authors of the study recommend to bridge the gender gap in early childhood education? A) Recruiting young men who have a passion for education young children. B) Taking measures to attract prospective male teachers to work in the field. C) Persuading prospective fathers to consider a change in their career. D) Providing male teachers with more opportunities for advancement."
+        "text": "Q25. A) They are well preserved and in pretty good shape. B) They are copies built to the architect's designs. C) They were designed by another architect. D) They were badly damaged but restored.",
+        "stem": "What do we learn about the pieces of furniture in the children's bedrooms? That's the end of Listening Comprehension.",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "C",
-      "2": "A",
-      "3": "B",
-      "4": "C",
-      "5": "D",
-      "6": "B",
-      "7": "C",
-      "8": "D",
-      "9": "A",
-      "10": "B",
-      "11": "D",
-      "12": "A",
-      "13": "B",
-      "14": "C",
-      "15": "B",
-      "16": "A",
-      "17": "B",
-      "18": "C",
-      "19": "A",
-      "20": "D",
-      "21": "C",
-      "22": "A",
-      "23": "D",
-      "24": "D",
-      "25": "B"
-    },
     "source": "CET-4 2021.12 第2套"
   },
   {
@@ -4388,108 +4535,131 @@ const listeningData = [
     "title": "CET-4 听力 2022061",
     "sentences": [
       {
-        "text": "Q1. A) It studied the effects of exercise on sleep. B) Its participants came from various walks of life. C) Its findings confirmed those of previous studies. D) It ran for as long as some thirty years."
+        "text": "Q1. A) It studied the effects of exercise on sleep. B) Its participants came from various walks of life. C) Its findings confirmed those of previous studies. D) It ran for as long as some thirty years",
+        "stem": "What do we learn about the new study from the news report?",
+        "answerKey": "D"
       },
       {
-        "text": "Q2. A) Eating more vegetables instead of meats. B) Drinking water instead of beverages with added sugar. C) Consuming more energy drinks and sports drinks. D) Forming the habit of exercising regularly."
+        "text": "Q2. A) Eating more vegetables instead of meats. B) Drinking water instead of beverages with added sugar C) Consuming more energy drinks and sports drinks D) Forming the habit of exercising regularly.",
+        "stem": "What is the scientist's recommendation?",
+        "answerKey": "B"
       },
       {
-        "text": "Q3. A) He asked them about his lost paintings. B) He knew the owner of two missing paintings. C) He left his paintings at a highway rest stop. D) He found two 17th-century oil paintings."
+        "text": "Q3. A) He asked them about his lost paintings. B) He knew the owner of two missing paintings. C) He left his paintings at a highway rest stop D) He found two 17th-century oil paintings",
+        "stem": "What did German police say about a 64-year-old man?",
+        "answerKey": "D"
       },
       {
-        "text": "Q4. A) They are imitations. C) They were stolen by an Italian boy. B) They are originals. D) They came from the same artist."
+        "text": "Q4. A) They are imitations. B) They are originals. C) They were stolen by an Italian boy D) They came from the same artist.",
+        "stem": "What is the art expert's conclusion about the two framed paintings?",
+        "answerKey": "B"
       },
       {
-        "text": "Q5. A) Look after her grandfather. C) Save her sick grandmother. B) Leave the remote cold region. D) Flee from the threat of bears."
+        "text": "Q5. A) Look after her grandfather. B) Leave the remote cold region. C) Save her sick grandmother. D) Flee from the threat of bears.",
+        "stem": "What did the four-year-old girl attempt to do?",
+        "answerKey": "C"
       },
       {
-        "text": "Q6. A) She has to face a criminal charge. B) She was found lying motionless in the snow. C) She searched for her daughter in freezing cold. D) She works in childcare services."
+        "text": "Q6. A) She has to face a criminal charge. B) She was found lying motionless in the snow. C) She searched for her daughter in freezing cold D) She works in childcare services.",
+        "stem": "What do we learn from the news report about the girl's mother?",
+        "answerKey": "A"
       },
       {
-        "text": "Q7. A) She was found in a forest after three days. B) She lay totally unconscious for three days. C) She suffered from the effects of severe cold. D) She was finally rescued by her relatives."
+        "text": "Q7. A) She was found in a forest after three days. B) She lay totally unconscious for three days C) She suffered from the effects of severe cold. D) She was finally rescued by her relatives",
+        "stem": "What happened to the little girl according to the news report?",
+        "answerKey": "C"
       },
       {
-        "text": "Q8. A) She shows a real passion for taking photos. B) She has just returned from her hometown. C) She comes from the city of Cape Town. D) She has a truly amazing appearance."
+        "text": "Q8. A) She shows a real passion for taking photos B) She has just returned from her hometown. C) She comes from the city of Cape Town D) She has a truly amazing appearance.",
+        "stem": "What does the woman say about her new friend Susan?",
+        "answerKey": "C"
       },
       {
-        "text": "Q9. A) It is as famous as Cape Town. B) It has a flat surface at the top. C) It is green and free from pollution. D) It was named by European settlers."
+        "text": "Q9. A) It is as famous as Cape Town. B) It has a flat surface at the top. C) It is green and free from pollution. D) It was named by European settlers",
+        "stem": "What does the woman say about Table Mountain?",
+        "answerKey": "B"
       },
       {
-        "text": "Q10. A) She has British ancestors. B) She is of mixed blood. C) She grew up in India. D) She speaks several languages."
+        "text": "Q10. A) She has British ancestors. B) She is of mixed blood. C) She grew up in India. D) She speaks several languages.",
+        "stem": "What do we learn from the conversation about the woman's friend Susan?",
+        "answerKey": "A"
       },
       {
-        "text": "Q11. A) It is an extremely violent sport. B) It is becoming a national sport. C) It is originated in New Zealand. D) It is more popular than football."
+        "text": "Q11. A) It is an extremely violent sport B) It is becoming a national sport C) It is originated in New Zealand. D) It is more popular than football.",
+        "stem": "What does the woman say about rugby in South Africa?",
+        "answerKey": "D"
       },
       {
-        "text": "Q12. A) Prepare a study guide. B) Consult his advisors. C) Go over his notes regularly. D) Take stress-relief sessions."
+        "text": "Q12. A) Prepare a study guide. B) Consult his advisors. C) Go over his notes regularly. D) Take stress-relief sessions.",
+        "stem": "What does the woman advise the man do?",
+        "answerKey": "A"
       },
       {
-        "text": "Q13. A) His worksheets are terribly messy. B) He finds the workload too heavy. C) His study folder is badly disorganized. D) He has difficulty taking notes quickly."
+        "text": "Q13. A) His worksheets are terribly messy. B) He finds the workload too heavy. C) His study folder is badly disorganized D) He has difficulty taking notes quickly",
+        "stem": "What is the biggest problem the man has with his studies?",
+        "answerKey": "C"
       },
       {
-        "text": "Q14. A) A visual learner. B) An emotional learner. C) An organized learner. D) A logical learner."
+        "text": "Q14. A) A visual learner. B) An emotional learner. C) An organized learner. D) A logical learner.",
+        "stem": "What kind of learner does the woman say she is?",
+        "answerKey": "B"
       },
       {
-        "text": "Q15. A) Arrange them using color and pictures. B) Restructure them in a logical way. C) Commit them to memory after class. D) Organize them into a well-connected story."
+        "text": "Q15. A) Arrange them using color and pictures B) Restructure them in a logical way. C) Commit them to memory after class. D) Organize them into a well-connected story.",
+        "stem": "What does the woman think the man can do with his notes?",
+        "answerKey": "A"
       },
       {
-        "text": "Q16. A) It is mainly based on a society's religion. B) It is interpreted differently in different times. C) It is a code of conduct based on laws and ethics. D) It is a moral principle to guide people's behavior."
+        "text": "Q16. A) It is mainly based on a society's religion. B) It is interpreted differently in different times. C) It is a code of conduct based on laws and ethics. D) It is a moral principle to guide people's behavior",
+        "stem": "What do we learn from the passage about the Golden Rule?",
+        "answerKey": "D"
       },
       {
-        "text": "Q17. A) It may lead to misunderstanding despite good intentions. B) It assumes that human beings are all good-natured. C) It may sometimes produce undesirable outcomes. D) It fails to consider the complexity of human relationships."
+        "text": "Q17. A) It may lead to misunderstanding despite good intentions B) It assumes that human beings are all good-natured C) It may sometimes produce undesirable outcomes. D) It fails to consider the complexity of human relationships",
+        "stem": "What is a notable criticism of the Golden Rule?",
+        "answerKey": "C"
       },
       {
-        "text": "Q18. A) The golden rule is often in conflict with certain laws and ethical principles. B) The golden rule must sometimes give way to more important principles. C) Failure to follow the golden rule may lead to violation of laws and ethics. D) Observing the golden rule is the first step to becoming a responsible citizen."
+        "text": "Q18. A) The golden rule is often in conflict with certain laws and ethical principles. B) The golden rule must sometimes give way to more important principles C) Failure to follow the golden rule may lead to violation of laws and ethics. D) Observing the golden rule is the first step to becoming a responsible citizen",
+        "stem": "What does the example of someone breaking the law serve to show?",
+        "answerKey": "B"
       },
       {
-        "text": "Q19. A) Many of them find it rather difficult to manage. B) They have not seen as much diversity as desired. C) Many of them have an increasingly diversified staff. D) They have not quite grasped the concept of diversity."
+        "text": "Q19. A) Many of them find it rather difficult to manage. B) They have not seen as much diversity as desired. C) Many of them have an increasingly diversified staff D) They have not quite grasped the concept of diversity",
+        "stem": "What do we learn from the current statistics about diversity in large corporations?",
+        "answerKey": "B"
       },
       {
-        "text": "Q20. A) Initiatives to achieve diversity in large corporations. B) Advantages and disadvantages of a diversified team. C) People's attitudes towards diversity at the workplace. D) Innovative ideas and solutions resulting from diversity."
+        "text": "Q20. A) Initiatives to achieve diversity in large corporations B) Advantages and disadvantages of a diversified team. C) People's attitudes towards diversity at the workplace D) Innovative ideas and solutions resulting from diversity",
+        "stem": "What is the newly published study focused on?",
+        "answerKey": "C"
       },
       {
-        "text": "Q21. A) People prefer to work with team members similar to themselves. B) Employers attach great importance to their corporations' diversity. C) Employers differ, from employees in their perspectives on diversity. D) Doubts about the practicability of diversity are gradually disappearing."
+        "text": "Q21. A) People prefer to work with team members similar to themselves. B) Employers attach great importance to their corporations' diversity C) Employers differ, from employees in their perspectives on diversity D) Doubts about the practicability of diversity are gradually disappearing",
+        "stem": "What do the findings of the new study show?",
+        "answerKey": "A"
       },
       {
-        "text": "Q22. A) Choosing the best time for signing a business contract. B) Changing one's form of communication from time to time. C) Laying equal stress on written and spoken communication. D) Using different forms of communication appropriately."
+        "text": "Q22. A) Choosing the best time for signing a business contract B) Changing one's form of communication from time to time. C) Laying equal stress on written and spoken communication. D) Using different forms of communication appropriately",
+        "stem": "What is a major key to success in international business, according to the passage?",
+        "answerKey": "D"
       },
       {
-        "text": "Q23. A) They are regarded as seriously binding. B) They are seldom honored by business partners. C) They are taken as memos of understanding. D) They are to be confirmed in written form."
+        "text": "Q23. A) They are regarded as seriously binding. B) They are seldom honored by business partners C) They are taken as memos of understanding. D) They are to be confirmed in written form.",
+        "stem": "What does the passage say about spoken word agreements in some Middle East countries?",
+        "answerKey": "A"
       },
       {
-        "text": "Q24. A) It has reached the highest level of evolution. B) It places a high value on written contracts. C) It regards written contracts as unalterable. D) It has seen a decline in verbal agreements."
+        "text": "Q24. A) It has reached the highest level of evolution. B) It places a high value on written contracts. C) It regards written contracts as unalterable. D) It has seen a decline in verbal agreements.",
+        "stem": "What do we learn about the Western working culture?",
+        "answerKey": "B"
       },
       {
-        "text": "Q25. A) Its details cannot be renegotiated. B) It has to be carried out to the letter. C) It strengthens business partnerships. D) Its terms may not be strictly binding."
+        "text": "Q25. A) Its details cannot be renegotiated. B) It has to be carried out to the letter. C) It strengthens business partnerships. D) Its terms may not be strictly binding",
+        "stem": "How does a Japanese firm tend to view a written contract? That's the end of Listening Comprehension.",
+        "answerKey": "D"
       }
     ],
-    "correctAnswers": {
-      "1": "D",
-      "2": "B",
-      "3": "D",
-      "4": "B",
-      "5": "C",
-      "6": "A",
-      "7": "C",
-      "8": "C",
-      "9": "B",
-      "10": "A",
-      "11": "D",
-      "12": "A",
-      "13": "C",
-      "14": "B",
-      "15": "A",
-      "16": "D",
-      "17": "C",
-      "18": "B",
-      "19": "B",
-      "20": "C",
-      "21": "A",
-      "22": "D",
-      "23": "A",
-      "24": "B",
-      "25": "D"
-    },
     "source": "CET-4 2022.06 第1套",
     "materials": [
       {
@@ -4613,108 +4783,131 @@ const listeningData = [
     "title": "CET-4 听力 2022121",
     "sentences": [
       {
-        "text": "Q1. A) Part of its dam wall collapsed. C) It was destroyed by an earthquake. B) It released a lot of harmful gases. D) Some miners were trapped underground."
+        "text": "Q1. A) Part of its dam wall collapsed. B) It released a lot of harmful gases. C) It was destroyed by an earthquake. D) Some miners were trapped underground.",
+        "stem": "What happened at one of Australia's largest gold mines?",
+        "answerKey": "A"
       },
       {
-        "text": "Q2. A) It posed a safety threat to the miners. C) It brought the mine's operations to a halt. B) It caused damage too heavy to assess. D) It was followed by two more earthquakes."
+        "text": "Q2. A) It posed a safety threat to the miners. B) It caused damage too heavy to assess. C) It brought the mine's operations to a halt. D) It was followed by two more earthquakes.",
+        "stem": "What did the spokesperson say about the incident?",
+        "answerKey": "C"
       },
       {
-        "text": "Q3. A) It prepared beds for all the six new citizens. B) It assigned a team of doctors for each expected baby. C) It made ample preparations for various possibilities. D) It brought in the most advanced instruments."
+        "text": "Q3. A) It prepared beds for all the six new citizens. B) It assigned a team of doctors for each expected baby. C) It made ample preparations for various possibilities. D) It brought in the most advanced instruments.",
+        "stem": "What did the hospital do for the delivery of the babies?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) They had to undergo 2-3 physical checkups. B) They were all of normal size except the sixth. C) They could go home together with their mother a day later. D) They needed to stay in the hospital for a couple of months."
+        "text": "Q4. A) They had to undergo 2-3 physical checkups. B) They were all of normal size except the sixth. C) They could go home together with their mother a day later. D) They needed to stay in the hospital for a couple of months.",
+        "stem": "What did the doctors say about the newborns?",
+        "answerKey": "D"
       },
       {
-        "text": "Q5. A) It is owned by the local government. C) It has been bought by an American. B) It has been turned into a public park. D) It is a perfect tourist destination."
+        "text": "Q5. A) It is owned by the local government. B) It has been turned into a public park. C) It has been bought by an American. D) It is a perfect tourist destination.",
+        "stem": "What do we learn from the news report about the Spanish island Palmador?",
+        "answerKey": "D"
       },
       {
-        "text": "Q6. A) Its seafood. C) Its unspoiled beaches. B) Its unusual coastline. D) Its architecture."
+        "text": "Q6. A) Its seafood. B) Its unusual coastline. C) Its unspoiled beaches. D) Its architecture.",
+        "stem": "What do holidaymakers come to Palmador to enjoy?",
+        "answerKey": "C"
       },
       {
-        "text": "Q7. A) It has an unmatched location. C) It has beautiful weather all year round. B) It is worth over 18 million euros. D) It is an ideal place to meet famous stars."
+        "text": "Q7. A) It has an unmatched location. B) It is worth over 18 million euros. C) It has beautiful weather all year round. D) It is an ideal place to meet famous stars.",
+        "stem": "What do estate agents say about Palmador?",
+        "answerKey": "A"
       },
       {
-        "text": "Q8. A) She has been attending some group classes. B) She has registered for two new gym classes. C) She became a member of the gym two months ago. D) She is entitled to a discount on all the gym exercises."
+        "text": "Q8. A) She has been attending some group classes. B) She has registered for two new gym classes. C) She became a member of the gym two months ago. D) She is entitled to a discount on all the gym exercises.",
+        "stem": "What do we learn about the woman from the conversation?",
+        "answerKey": "C"
       },
       {
-        "text": "Q9. A) Considering the promotion of its regular classes. B) Taking measures to expand its exercise programs. C) Recruiting coaches for hot yoga and advanced spinning. D) Offering existing members a discount off two new classes."
+        "text": "Q9. A) Considering the promotion of its regular classes. B) Taking measures to expand its exercise programs. C) Recruiting coaches for hot yoga and advanced spinning. D) Offering existing members a discount off two new classes.",
+        "stem": "What is the gym center doing right now?",
+        "answerKey": "D"
       },
       {
-        "text": "Q10. A) She missed the deadline for the 10-week course. B) She missed out on the gym's general discount. C) She didn't sign up for membership in time. D) She wasn't so much interested in hot yoga."
+        "text": "Q10. A) She missed the deadline for the 10-week course. B) She missed out on the gym's general discount. C) She didn't sign up for membership in time. D) She wasn't so much interested in hot yoga.",
+        "stem": "What does the man say is a pity for the woman?",
+        "answerKey": "B"
       },
       {
-        "text": "Q11. A) She doesn't want to reveal her card details over the phone. B) She doesn't think it wise to pay before attending any class. C) She might have to cancel her registration any minute. D) She prefers to have the fee added to her monthly bill."
+        "text": "Q11. A) She doesn't want to reveal her card details over the phone. B) She doesn't think it wise to pay before attending any class. C) She might have to cancel her registration any minute. D) She prefers to have the fee added to her monthly bill.",
+        "stem": "Why is the woman unwilling to pay in advance?",
+        "answerKey": "A"
       },
       {
-        "text": "Q12. A) To make investments. B) To sign a business contract. C) To research new markets. D) To open a new office."
+        "text": "Q12. A) To make investments. B) To sign a business contract. C) To research new markets. D) To open a new office.",
+        "stem": "Why are the speakers in China?",
+        "answerKey": "C"
       },
       {
-        "text": "Q13. A) Dubai. B) Beijing. C) Amsterdam. D) Earl's Court."
+        "text": "Q13. A) Dubai. B) Beijing. C) Amsterdam. D) Earl's Court.",
+        "stem": "Where will the man stop over on his way to London?",
+        "answerKey": "A"
       },
       {
-        "text": "Q14. A) Rent a bike for him to get around the town C)Help him prepare his presentation. B) Reserve a meeting room in the head office. D) Send him a map of the hotel area."
+        "text": "Q14. A) Rent a bike for him to get around the town. B) Reserve a meeting room in the head office. C) Help him prepare his presentation. D) Send him a map of the hotel area.",
+        "stem": "What does the man ask the woman to do?",
+        "answerKey": "D"
       },
       {
-        "text": "Q15. A) Bring his projector. C) Submit his claims form. B) Keep all his receipts. D) Pay with his credit card."
+        "text": "Q15. A) Bring his projector. B) Keep all his receipts. C) Submit his claims form. D) Pay with his credit card.",
+        "stem": "What did the woman remind the man to do at the end of the conversation?",
+        "answerKey": "B"
       },
       {
-        "text": "Q16. A) Whether a country's educational level is linked to women's rights. B) Whether women's rights are making good progress around the world. C) Whether a country's protection of women's rights is related to its public health. D) Whether women's rights are more often overlooked in less-developed countries."
+        "text": "Q16. A) Whether a country's educational level is linked to women's rights. B) Whether women's rights are making good progress around the world. C) Whether a country's protection of women's rights is related to its public health. D) Whether women's rights are more often overlooked in less-developed countries.",
+        "stem": "What did the researchers of the new study try to determine?",
+        "answerKey": "C"
       },
       {
-        "text": "Q17. A) Their people still have better health if women's rights are respected. B) They must make efforts to increase women's access to health care. C) Their people tend to attach importance to women's rights. D) They need to invest more in hospital staff and facilities."
+        "text": "Q17. A) Their people still have better health if women's rights are respected. B) They must make efforts to increase women's access to health care. C) Their people tend to attach importance to women's rights. D) They need to invest more in hospital staff and facilities.",
+        "stem": "What does the passage say about countries lacking in medical resources?",
+        "answerKey": "A"
       },
       {
-        "text": "Q18. A) Their link with a country's public health. B) Their potential impact on social progress. C) Their value to a country's international image. D) Their positive effect on economic development."
+        "text": "Q18. A) Their link with a country's public health. B) Their potential impact on social progress. C) Their value to a country's international image. D) Their positive effect on economic development.",
+        "stem": "What has often been questioned regarding women's rights?",
+        "answerKey": "D"
       },
       {
-        "text": "Q19. A) It creates a wonderful setting for dating. C) It turns parks into picnic sites. B) It may cause strange physical reactions. D) It may result in a crowded beach."
+        "text": "Q19. A) It creates a wonderful setting for dating. B) It may cause strange physical reactions. C) It turns parks into picnic sites. D) It may result in a crowded beach.",
+        "stem": "What does the passage say about hot sunshine?",
+        "answerKey": "B"
       },
       {
-        "text": "Q20. A) Breathing difficulty. C) Excessive sweating. B) Bad breath. D) High blood pressure."
+        "text": "Q20. A) Breathing difficulty. B) Bad breath. C) Excessive sweating. D) High blood pressure.",
+        "stem": "What does the passage say is a negative side effect of water loss?",
+        "answerKey": "B"
       },
       {
-        "text": "Q21. A) It protects people against bacteria. C) It accelerates people's blood circulation. B) It enables people to build up endurance. D) It provides people with extra energy."
+        "text": "Q21. A) It protects people against bacteria. B) It enables people to build up endurance. C) It accelerates people's blood circulation. D) It provides people with extra energy.",
+        "stem": "What is said to be a positive effect of sunshine?",
+        "answerKey": "D"
       },
       {
-        "text": "Q22. A) They are more likely to win in combat sports. B) They are in the minority among the population. C) They have a higher chance of joining sports teams. D) They have more disadvantages in getting ahead."
+        "text": "Q22. A) They are more likely to win in combat sports. B) They are in the minority among the population. C) They have a higher chance of joining sports teams. D) They have more disadvantages in getting ahead.",
+        "stem": "What does the passage say about left-handed people?",
+        "answerKey": "A"
       },
       {
-        "text": "Q23. A) Their brain is more powerful than that of right-handed people. B) The left side of their brain is more powerful than its right side. C) They tend to be a lot more aggressive than right-handed people. D) Their brain has a stronger connection between its two sides."
+        "text": "Q23. A) Their brain is more powerful than that of right-handed people. B) The left side of their brain is more powerful than its right side. C) They tend to be a lot more aggressive than right-handed people. D) Their brain has a stronger connection between its two sides.",
+        "stem": "What is said to be special about left-handed people?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) They have a larger brain. C) It is related to their genes. B) It still remains unknown. D) They are better at reasoning."
+        "text": "Q24. A) They have a larger brain. B) It still remains unknown. C) It is related to their genes. D) They are better at reasoning.",
+        "stem": "Why are left-handed people better at solving more difficult problems?",
+        "answerKey": "B"
       },
       {
-        "text": "Q25. A) Teach them how to perform tasks with their right hand. B) Help them fully develop their mathematical abilities. C) Encourage them to play fast-paced interactive sports. D) Advise them to choose jobs that require quick reactions."
+        "text": "Q25. A) Teach them how to perform tasks with their right hand. B) Help them fully develop their mathematical abilities. C) Encourage them to play fast-paced interactive sports. D) Advise them to choose jobs that require quick reactions.",
+        "stem": "What should parents do about a left-handed child? That's the end of Listening Comprehension.",
+        "answerKey": "C"
       }
     ],
-    "correctAnswers": {
-      "1": "A",
-      "2": "C",
-      "3": "B",
-      "4": "D",
-      "5": "D",
-      "6": "C",
-      "7": "A",
-      "8": "C",
-      "9": "D",
-      "10": "B",
-      "11": "A",
-      "12": "C",
-      "13": "A",
-      "14": "D",
-      "15": "B",
-      "16": "C",
-      "17": "A",
-      "18": "D",
-      "19": "B",
-      "20": "B",
-      "21": "D",
-      "22": "A",
-      "23": "D",
-      "24": "B",
-      "25": "C"
-    },
     "source": "CET-4 2022.12 第1套",
     "materials": [
       {
@@ -4838,108 +5031,131 @@ const listeningData = [
     "title": "CET-4 听力 2022122",
     "sentences": [
       {
-        "text": "Q1. A) A free car show. B) A yearly concert. C) A sports competition. D) A pipe band contest."
+        "text": "Q1. A) A free car show. B) A yearly concert. C) A sports competition. D) A pipe band contest.",
+        "stem": "What event will take place in Glasgow?",
+        "answerKey": "D"
       },
       {
-        "text": "Q2. A) Improve the image of Glasgow city. B) Enrich the local culture of Glasgow. C) Contribute a lot to the local economy. D) Entertain people in local communities."
+        "text": "Q2. A) Improve the image of Glasgow city. B) Enrich the local culture of Glasgow. C) Contribute a lot to the local economy. D) Entertain people in local communities.",
+        "stem": "What does Glasgow City Council say the event will do?",
+        "answerKey": "C"
       },
       {
-        "text": "Q3. A) Surprising rise in global sea levels. B) Dangerous ice melts in Greenland. C) Changing weather patterns in summer. D) Record growth of Greenland's ice sheets."
+        "text": "Q3. A) Surprising rise in global sea levels. B) Dangerous ice melts in Greenland. C) Changing weather patterns in summer. D) Record growth of Greenland's ice sheets.",
+        "stem": "What is scientists' warning in the news report?",
+        "answerKey": "B"
       },
       {
-        "text": "Q4. A) It began in late May. B) It lasted three months. C) It started a month earlier than usual. D) It ended a month earlier than before."
+        "text": "Q4. A) It began in late May. B) It lasted three months. C) It started a month earlier than usual. D) It ended a month earlier than before.",
+        "stem": "What do we learn about this year's ice melting season in Greenland?",
+        "answerKey": "C"
       },
       {
-        "text": "Q5. A) Bundles of ￡20 notes kept turning up. B) A villager was searching for his lost cash. C) Local policemen came across bundles of ￡20 notes. D) A bundle containing thousands of pounds got stolen."
+        "text": "Q5. A) Bundles of £ 20 notes kept turning up. B) A villager was searching for his lost cash. C) Local policemen came across bundles of £ 20 notes. D) A bundle containing thousands of pounds got stolen.",
+        "stem": "What happened on the streets of Blackhall Colliery?",
+        "answerKey": "A"
       },
       {
-        "text": "Q6. A) They give it to charity. B) They return it to the finder. C) They hand it over to the local government. D) They place a notice in The Northern Echo."
+        "text": "Q6. A) They give it to charity. B) They return it to the finder. C) They hand it over to the local government. D) They place a notice in The Northern Echo.",
+        "stem": "What did the local police do with the money, if not claimed, in two weeks?",
+        "answerKey": "B"
       },
       {
-        "text": "Q7. A) They cooperated well with the police. B) They enjoyed a fairly affluent life. C) They were puzzled by the mystery. D) They had a strong community spirit."
+        "text": "Q7. A) They cooperated well with the police. B) They enjoyed a fairly affluent life. C) They were puzzled by the mystery. D) They had a strong community spirit.",
+        "stem": "What did the policeman John Forster say about the villagers?",
+        "answerKey": "D"
       },
       {
-        "text": "Q8. A) Excited. B) Delighted. C) Indifferent. D) Strange."
+        "text": "Q8. A) Excited. B) Delighted. C) Indifferent. D) Strange.",
+        "stem": "How does the man often feel on his birthday?",
+        "answerKey": "D"
       },
       {
-        "text": "Q9. A) Search for the meaning of their life. B) Look back on their years at school. C) Call on their relatives and friends. D) Talk about future plans with friends."
+        "text": "Q9. A) Search for the meaning of their life. B) Look back on their years at school. C) Call on their relatives and friends. D) Talk about future plans with friends.",
+        "stem": "What does the woman say many people tend to do on their birthday?",
+        "answerKey": "A"
       },
       {
-        "text": "Q10. A) He prefers to have them shown on social media. B) He loves them but does not want to make a fuss. C) He enjoys celebrating others' birthdays rather than his own. D) He looks forward to receiving presents from his close friends."
+        "text": "Q10. A) He prefers to have them shown on social media. B) He loves them but does not want to make a fuss. C) He enjoys celebrating others' birthdays rather than his own. D) He looks forward to receiving presents from his close friends.",
+        "stem": "What does the man say about birthday celebrations?",
+        "answerKey": "C"
       },
       {
-        "text": "Q11. A) Hold it on a modest scale to remove birthday anxieties. B) View it as a chance for people to socialize and have fun. C) Extend invitation to those he trusts most. D) Make it an occasion to collect donations."
+        "text": "Q11. A) Hold it on a modest scale to remove birthday anxieties. B) View it as a chance for people to socialize and have fun. C) Extend invitation to those he trusts most. D) Make it an occasion to collect donations.",
+        "stem": "What does the woman suggest the man do about his birthday celebration at the end of the conversation?",
+        "answerKey": "B"
       },
       {
-        "text": "Q12. A) It was absolutely exhausting. B) There was a terrible smell. C) There was too long a delay. D) She got off at the wrong station."
+        "text": "Q12. A) It was absolutely exhausting. B) There was a terrible smell. C) There was too long a delay. D) She got off at the wrong station.",
+        "stem": "What does the woman say about her subway ride?",
+        "answerKey": "A"
       },
       {
-        "text": "Q13. A) She hasn't saved enough money. B) She is worried about traffic jams. C) She hasn't passed the driving test yet. D) She is used to taking public transport."
+        "text": "Q13. A) She hasn't saved enough money. B) She is worried about traffic jams. C) She hasn't passed the driving test yet. D) She is used to taking public transport.",
+        "stem": "Why hasn't the woman got her own car?",
+        "answerKey": "A"
       },
       {
-        "text": "Q14. A) They are popular. B) They are dangerous. C) They are a bit expensive for her. D) They are environmentally friendly."
+        "text": "Q14. A) They are popular. B) They are dangerous. C) They are a bit expensive for her. D) They are environmentally friendly.",
+        "stem": "What does the woman say about electric motorbikes?",
+        "answerKey": "B"
       },
       {
-        "text": "Q15. A) By bus. B) By jogging. C) By renting a bike. D) By sharing a ride."
+        "text": "Q15. A) By bus. B) By jogging. C) By renting a bike. D) By sharing a ride.",
+        "stem": "How is the woman going to get to work?",
+        "answerKey": "D"
       },
       {
-        "text": "Q16. A) He is a sign language interpreter. B) He is a deaf person working in IT. C) He doesn't like speaking at meetings. D) He doesn't use email or text messages."
+        "text": "Q16. A) He is a sign language interpreter. B) He is a deaf person working in IT. C) He doesn't like speaking at meetings. D) He doesn't use email or text messages.",
+        "stem": "What do we learn about Steve Miller?",
+        "answerKey": "B"
       },
       {
-        "text": "Q17. A) Improved communication skills. B) Speech recognition technology. C) Big advances in sign language. D) Transformation in the IT industry."
+        "text": "Q17. A) Improved communication skills. B) Speech recognition technology. C) Big advances in sign language. D) Transformation in the IT industry.",
+        "stem": "What does Miller say is making things better for people like him?",
+        "answerKey": "B"
       },
       {
-        "text": "Q18. A) He can avoid being mistaken. B) He can take notes on the spot. C) He can understand with ease. D) He can see the speakers' images."
+        "text": "Q18. A) He can avoid being mistaken. B) He can take notes on the spot. C) He can understand with ease. D) He can see the speakers' images.",
+        "stem": "In what way can Miller benefit from attending meetings via video?",
+        "answerKey": "C"
       },
       {
-        "text": "Q19. A) To find pure white walls shining. B) To enter a house well looked after. C) To get a hug from family members. D) To see cheerful colours all around."
+        "text": "Q19. A) To find pure white walls shining. B) To enter a house well looked after. C) To get a hug from family members. D) To see cheerful colours all around.",
+        "stem": "What do people want upon returning home, according to the passage?",
+        "answerKey": "D"
       },
       {
-        "text": "Q20. A) Choosing a colour because it is fashionable. B) Painting the interior of their cupboards. C) Doing the painting job all by themselves. D) Designing all window frames the same way."
+        "text": "Q20. A) Choosing a colour because it is fashionable. B) Painting the interior of their cupboards. C) Doing the painting job all by themselves. D) Designing all window frames the same way.",
+        "stem": "What does the passage say people should avoid doing in home decoration?",
+        "answerKey": "A"
       },
       {
-        "text": "Q21. A) Fit most of the cupboards into walls. B) Hang landscape paintings all around. C) Match the room's ceiling with all the furniture in colour. D) Paint the wooden frameworks and walls the same colour."
+        "text": "Q21. A) Fit most of the cupboards into walls. B) Hang landscape paintings all around. C) Match the room's ceiling with all the furniture in colour. D) Paint the wooden frameworks and walls the same colour.",
+        "stem": "What can one do to make a room look bigger?",
+        "answerKey": "D"
       },
       {
-        "text": "Q22. A) Children must read at least 3 times a week. B) Reading is a habit every child can develop. C) Reading to their children is important. D) Children should start reading at age 3."
+        "text": "Q22. A) Children must read at least 3 times a week. B) Reading is a habit every child can develop. C) Reading to their children is important. D) Children should start reading at age 3.",
+        "stem": "What does the passage say parents increasingly understand?",
+        "answerKey": "C"
       },
       {
-        "text": "Q23. A) The number of books they have read by age four. B) The speed of their brain development in infancy. C) The number and quality of books parents read to them in infancy. D) The quality and quantity of time parents spend playing with them."
+        "text": "Q23. A) The number of books they have read by age four. B) The speed of their brain development in infancy. C) The number and quality of books parents read to them in infancy. D) The quality and quantity of time parents spend playing with them.",
+        "stem": "What can predict children's reading skills according to recent research?",
+        "answerKey": "C"
       },
       {
-        "text": "Q24. A) Books with specifically labeled images. C) Books describing the lives of animals. B) Books with pictures of dolls and toys. D) Books telling very interesting stories."
+        "text": "Q24. A) Books with specifically labeled images. B) Books with pictures of dolls and toys. C) Books describing the lives of animals. D) Books telling very interesting stories.",
+        "stem": "What kind of books are said to help babies learn more?",
+        "answerKey": "A"
       },
       {
-        "text": "Q25. A) Read as many books as possible to their children. B) Choose carefully what to read to their children. C) Share experience with other parents. D) Create picture books for their children."
+        "text": "Q25. A) Read as many books as possible to their children. B) Choose carefully what to read to their children. C) Share experience with other parents. D) Create picture books for their children.",
+        "stem": "What are parents advised to do at the end of the passage? That's the end of Listening Comprehension.",
+        "answerKey": "B"
       }
     ],
-    "correctAnswers": {
-      "1": "D",
-      "2": "C",
-      "3": "B",
-      "4": "C",
-      "5": "A",
-      "6": "B",
-      "7": "D",
-      "8": "D",
-      "9": "A",
-      "10": "C",
-      "11": "B",
-      "12": "A",
-      "13": "A",
-      "14": "B",
-      "15": "D",
-      "16": "B",
-      "17": "B",
-      "18": "C",
-      "19": "D",
-      "20": "A",
-      "21": "D",
-      "22": "C",
-      "23": "C",
-      "24": "A",
-      "25": "B"
-    },
     "source": "CET-4 2022.12 第2套",
     "materials": [
       {
@@ -5443,108 +5659,131 @@ const listeningData = [
     "title": "CET-4 听力 2023062",
     "sentences": [
       {
-        "text": "Q1. A) A man was bitten by a snake. C) A man kept a 4-foot snake as a pet. B) A man was taken to a hospital. D) A man fell off his toilet seat."
+        "text": "Q1. A) A man was bitten by a snake. B) A man was taken to a hospital. C) A man kept a 4-foot snake as a pet. D) A man fell off his toilet seat.",
+        "stem": "What do we learn from the police report?",
+        "answerKey": "A"
       },
       {
-        "text": "Q2. A) Where the snake had been taken. C) How the snake was captured. B) Whether the snake was infected. D) Who owned the snake."
+        "text": "Q2. A) Where the snake had been taken. B) Whether the snake was infected. C) How the snake was captured. D) Who owned the snake.",
+        "stem": "What does the report say was still unclear?",
+        "answerKey": "D"
       },
       {
-        "text": "Q3. A) Taking her trash out in fancy dresses. C) Sharing her photos with famous movie stars. B) Amusing herself by going to ball parties. D) Posting her daughter's photos on social media."
+        "text": "Q3. A) Taking her trash out in fancy dresses. B) Amusing herself by going to ball parties. C) Sharing her photos with famous movie stars. D) Posting her daughter's photos on social media.",
+        "stem": "What has Andrea Belcher been doing since last April?",
+        "answerKey": "A"
       },
       {
-        "text": "Q4. A) To make herself popular. C) To please her daughter. B) To amuse people. D) To record her achievements."
+        "text": "Q4. A) To make herself popular. B) To amuse people. C) To please her daughter. D) To record her achievements.",
+        "stem": "Why has Andrea Belcher kept up her videos?",
+        "answerKey": "B"
       },
       {
-        "text": "Q5. A) Eat as much as they want for \\$10. C) Have a meal even if they have no money. B) Have a chance of winning a \\$ 100 prize. D) Get a free meal after answering some questions."
+        "text": "Q5. A) Eat as much as they want for $10. B) Have a chance of winning a $ 100 prize. C) Have a meal even if they have no money. D) Get a free meal after answering some questions.",
+        "stem": "What does the owner of the restaurant say about the idea for the board of free meals?",
+        "answerKey": "C"
       },
       {
-        "text": "Q6. A) It was brought up by two staffers. C) It originated from a donation to her staff. B) It helped to popularize her restaurant. D) It was suggested by some of her customers."
+        "text": "Q6. A) It was brought up by two staffers. B) It helped to popularize her restaurant. C) It originated from a donation to her staff. D) It was suggested by some of her customers.",
+        "stem": "What has happened at Frank's restaurant since the board of free meals was created?",
+        "answerKey": "C"
       },
       {
-        "text": "Q7. A) Fifty customers have offered donations. C) Many people have come to eat at the restaurant. B) More people have been giving than taking. D) Most staffers have received messages of kindness."
+        "text": "Q7. A) Fifty customers have offered donations. B) More people have been giving than taking. C) Many people have come to eat at the restaurant. D) Most staffers have received messages of kindness.",
+        "stem": "What does the owner of the restaurant say about the idea for the board of free meals?",
+        "answerKey": "B"
       },
       {
-        "text": "Q8. A) He is a psychologist. C) He is a host for a TV program. B) He is a famous writer. D) He is a primary school teacher."
+        "text": "Q8. A) He is a psychologist. B) He is a famous writer. C) He is a host for a TV program. D) He is a primary school teacher.",
+        "stem": "What do we learn about the man?",
+        "answerKey": "A"
       },
       {
-        "text": "Q9. A) Why social media accounts vanish without a trace. B) Why parents raise their children in different ways. C) Why people fail to respond to emails promptly. D) Why friends break off contact all of a sudden."
+        "text": "Q9. A) Why social media accounts vanish without a trace. B) Why parents raise their children in different ways. C) Why people fail to respond to emails promptly. D) Why friends break off contact all of a sudden.",
+        "stem": "What are the speakers mainly talking about?",
+        "answerKey": "D"
       },
       {
-        "text": "Q10. A) They simply shut themselves down. C) They scream to get their parents back. B) They avoid showing their emotions. D) They attempt to ignore the whole situation."
+        "text": "Q10. A) They simply shut themselves down. B) They avoid showing their emotions. C) They scream to get their parents back. D) They attempt to ignore the whole situation.",
+        "stem": "How do children with an anxious attachment style react to a breakdown in their relationship with parents?",
+        "answerKey": "C"
       },
       {
-        "text": "Q11. A) They may regard any difference as the end of a relationship. B) They are on better terms with friends and romantic partners. C) They try to express their feelings and thoughts effectively. D) They attach more value to their relationships with others."
+        "text": "Q11. A) They may regard any difference as the end of a relationship. B) They are on better terms with friends and romantic partners. C) They try to express their feelings and thoughts effectively. D) They attach more value to their relationships with others.",
+        "stem": "What does the man say about insecurely attached people?",
+        "answerKey": "A"
       },
       {
-        "text": "Q12. A) Their price. C) Their quality. B) Their color. D) Their design."
+        "text": "Q12. A) Their price. B) Their color. C) Their quality. D) Their design.",
+        "stem": "What makes the man choose to buy jeans made in Japan?",
+        "answerKey": "C"
       },
       {
-        "text": "Q13. A) Jeans are a typical American garment. B). America makes the best-known brands of jeans. C) America has the best weaving tools in the world. D) Jeans are available in a greater variety in America."
+        "text": "Q13. A) Jeans are a typical American garment. B) America makes the best-known brands of jeans. C) America has the best weaving tools in the world. D) Jeans are available in a greater variety in America.",
+        "stem": "Why is the woman puzzled by the man's request?",
+        "answerKey": "A"
       },
       {
-        "text": "Q14. A) They are artificial. C) They are unique. B) They are natural. D) They are special."
+        "text": "Q14. A) They are artificial. B) They are natural. C) They are unique. D) They are special.",
+        "stem": "What does the man say about the dyes of Japanese jeans?",
+        "answerKey": "B"
       },
       {
-        "text": "Q15. A) They are for casual wearing. C) They are much too pricey. B) They are popular with boys. D) They are worth the price."
+        "text": "Q15. A) They are for casual wearing. B) They are popular with boys. C) They are much too pricey. D) They are worth the price.",
+        "stem": "What does the man say about Japanese jeans at the end of the conversation?",
+        "answerKey": "D"
       },
       {
-        "text": "Q16. A) He desires more in life. C) He feels as inspired as other audience members. B) He wants to see it again. D) He longs to become a superstar himself."
+        "text": "Q16. A) He desires more in life. B) He wants to see it again. C) He feels as inspired as other audience members. D) He longs to become a superstar himself.",
+        "stem": "How does the speaker feel every time he walks out of a superhero movie?",
+        "answerKey": "A"
       },
       {
-        "text": "Q17. A) It is rather unrealistic. C) It is somewhat complicated. B) It is extremely artistic. D) It is relatively predictable."
+        "text": "Q17. A) It is rather unrealistic. B) It is extremely artistic. C) It is somewhat complicated. D) It is relatively predictable.",
+        "stem": "What does the passage say about the plot of all superhero movies?",
+        "answerKey": "D"
       },
       {
-        "text": "Q18. A) They are biased against women. C) They are full of shootings. B) They are basically misleading. D) They are too simple."
+        "text": "Q18. A) They are biased against women. B) They are basically misleading. C) They are full of shootings. D) They are too simple.",
+        "stem": "What do the elites of American society think of superhero movies?",
+        "answerKey": "D"
       },
       {
-        "text": "Q19. A) It can highlight leadership. C) It is a means to inspire creative thinking. B) It can help connect people. D) It is an intuitive way to solidify friendship."
+        "text": "Q19. A) It can highlight leadership. B) It can help connect people. C) It is a means to inspire creative thinking. D) It is an intuitive way to solidify friendship.",
+        "stem": "What does the passage say about storytelling?",
+        "answerKey": "B"
       },
       {
-        "text": "Q20. A) Allow them to recite data points. C) Enable them to remember the main idea. B) Make them more open to learning. D) Stimulate them to engage in discussions."
+        "text": "Q20. A) Allow them to recite data points. B) Make them more open to learning. C) Enable them to remember the main idea. D) Stimulate them to engage in discussions.",
+        "stem": "What can good stories do to listeners according to the passage?",
+        "answerKey": "B"
       },
       {
-        "text": "Q21. A) Inspire listeners' imagination. C) Convey fundamental values. B) Enrich their own experience. D) Explain insightful ideas."
+        "text": "Q21. A) Inspire listeners' imagination. B) Enrich their own experience. C) Convey fundamental values. D) Explain insightful ideas.",
+        "stem": "What can leaders do with a simple, personal story?",
+        "answerKey": "C"
       },
       {
-        "text": "Q22. A) Immigrants outnumber U.S.-born Americans. B) Immigrants have been contributing to the U.S. C) Another wave of immigrants is hitting the U.S. D) The number of immigrants to the U.S. is declining."
+        "text": "Q22. A) Immigrants outnumber U.S.-born Americans. B) Immigrants have been contributing to the U.S. C) Another wave of immigrants is hitting the U.S. D) The number of immigrants to the U.S. is declining.",
+        "stem": "What does the passage say statistics prove?",
+        "answerKey": "B"
       },
       {
-        "text": "Q23. A) More of them expect their children to succeed in business. B) They have fewer chances to be hired by U.S. companies. C) They have founded most Fortune 500 companies. D) More of them are successful business people."
+        "text": "Q23. A) More of them expect their children to succeed in business. B) They have fewer chances to be hired by U.S. companies. C) They have founded most Fortune 500 companies. D) More of them are successful business people.",
+        "stem": "What do we learn about immigrants in the U. S. compared with native-born Americans?",
+        "answerKey": "D"
       },
       {
-        "text": "Q24. A) They have higher installment loan debt than native-born Americans. B) Nineteen percent of them borrow money from friends and family. C) Their level of debt is lower than that of native-born Americans. D) Thirty-four percent of them use credit for their daily purchases."
+        "text": "Q24. A) They have higher installment loan debt than native-born Americans. B) Nineteen percent of them borrow money from friends and family. C) Their level of debt is lower than that of native-born Americans. D) Thirty-four percent of them use credit for their daily purchases.",
+        "stem": "What does the passage say about immigrants in the U. S. in terms of financial strength?",
+        "answerKey": "C"
       },
       {
-        "text": "Q25. A) Keep their traditional values and old habits. C) Borrow money from financial institutions. B) Find employment in competitive businesses. D) Collaborate with native-born Americans."
+        "text": "Q25. A) Keep their traditional values and old habits. B) Find employment in competitive businesses. C) Borrow money from financial institutions. D) Collaborate with native-born Americans.",
+        "stem": "What do immigrants do to achieve their goals in the U. S.? That's the end of Listening Comprehension.",
+        "answerKey": "A"
       }
     ],
-    "correctAnswers": {
-      "1": "A",
-      "2": "D",
-      "3": "A",
-      "4": "B",
-      "5": "C",
-      "6": "C",
-      "7": "B",
-      "8": "A",
-      "9": "D",
-      "10": "C",
-      "11": "A",
-      "12": "C",
-      "13": "A",
-      "14": "B",
-      "15": "D",
-      "16": "A",
-      "17": "D",
-      "18": "D",
-      "19": "B",
-      "20": "B",
-      "21": "C",
-      "22": "B",
-      "23": "D",
-      "24": "C",
-      "25": "A"
-    },
     "source": "CET-4 2023.06 第2套",
     "materials": [
       {
