@@ -14,7 +14,7 @@
         <view class="rc-badge rc-{{item.sectionType}}">{{item.sectionType === 'A' ? '选词' : item.sectionType === 'B' ? '匹配' : '精读'}}</view>
         <view class="rc-body">
           <text class="rc-title">{{item.title}}</text>
-          <text class="rc-meta">{{item.sectionType === 'A' ? '10空 · 15选项' : item.sectionType === 'B' ? '10题匹配' : (item.questions.length + '题' + (item.choices[0] ? ' · ' + item.choices[0].length + '选项' : ''))}}</text>
+          <text class="rc-meta">{{item.sectionType === 'A' ? '10空 · ' + item.options.length + '选项' : item.sectionType === 'B' ? item.questions.length + '题匹配' : (item.questions.length + '题' + (item.choices[0] ? ' · ' + item.choices[0].length + '选项' : ''))}}</text>
         </view>
         <view class="rc-status">
           <view class="rcs-dot {{completionMap[item.id] && completionMap[item.id].submitted ? 'done' : ''}}"></view>
