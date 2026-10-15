@@ -255,3 +255,32 @@
 
     修法：删掉全部 31 个 `.js`，`miniprogram/` 下只留 `.ts`（与 `data/` 一致），
     并把 `.opencode.md` 里那条错误结论改成正确的机制说明。
+
+55. **"源码里已经没有了，却还在报这个路径"——这时要怀疑工具链的缓存，而不是继续翻代码**：
+    删掉 31 个过期 `.js` 之后，DevTools **仍然**报同一个
+    `ENOENT ... open '.../miniprogram/pages/exam/exam-reading/exam-reading.wxml'`。
+    我把工作区翻了个遍（`app.json`、所有 `.json` 的 `usingComponents`、WXML 的 `<import>`、
+    `project.config.json`、`project.private.config.json`、BOM、JSON 合法性）——全部干净。
+
+    真正的元凶在 DevTools 自己的 User Data 里，而且**不止一处**：
+
+    - `WeappCache\dirCache\<hash>\fileCache.cfg` —— 逐字记录了那条旧路径
+    - `WeappLocalData\localstorage_<hash>.json`（key = `reduxPersist:window`）——
+      DevTools 持久化的窗口状态里**夹带了一份小程序文件清单快照**。
+      **只删前一个，报错照样复现**，因为每次启动都会从这份状态恢复旧清单。
+
+    两个方法上的收获：
+    - **用"证据检索"代替"猜目录"**：直接在整个 User Data 里 `Select-String` 那条报错路径，
+      一次就列出了 155 个命中文件，比逐个猜缓存目录快得多。
+      再用 `hash_key_map_2.json`（哈希→storage key 的映射）精确定位要删的文件，
+      不必反推哈希算法（我试过 md5，不是）。
+    - **先确认要删的东西不含用户数据**：那份 `reduxPersist:window` 里没有
+      `studyData`/`readingAnswers` 等键，只存 IDE 面板布局，所以删它是安全的。
+      **删缓存前先证明它不是数据。**
+
+    另外两个小坑：
+    - **必须让 DevTools 完全退出再删**，否则退出时会把内存里的旧缓存写回来。
+      关它用 `taskkill /IM wechatdevtools.exe`（**不加 `/F`**，发的是关闭请求）；
+      那个中文名的 `微信开发者工具` 进程是无窗口的启动器，不该算"IDE 在运行"。
+    - **`.ps1` 保持纯 ASCII**：Windows PowerShell 5.1 把无 BOM 的 `.ps1` 按 GBK 读，
+      中文字符串会把脚本解析坏。需要中文进程名就用字符码拼：`-join ([char]0x5FAE, ...)`。
