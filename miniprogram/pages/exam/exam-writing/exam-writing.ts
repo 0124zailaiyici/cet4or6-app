@@ -1,20 +1,34 @@
 import writingsData from '../../../data/writings'
 import { applyTheme, getDarkMode } from '../../../utils/theme'
+import { examSetToSource } from '../../../utils/stats'
 
 Page({
   data: {
     prompt: null as any,
     answer: '',
+    missing: false,
+    setLabel: '',
     darkMode: false,
   },
 
   onLoad() {
     applyTheme(getDarkMode())
     this.setData({ darkMode: getDarkMode() })
+    const app = getApp<IAppOption>()
+    // 必须按**当前套题**取写作题，不能写死 writings[0]：
+    // 那样不管从哪一套进模拟考，看到的都是同一条老练习数据，与当前套题无关。
+    const setId = String(app.globalData.examSet || '')
+    const src = examSetToSource(setId)
     const writings = writingsData as any[]
-    const prompt = writings[0] || null
-    const saved = ((getApp<IAppOption>().globalData.studyData as any).writingAnswers || {})[prompt && prompt.id || 0] || ''
-    this.setData({ prompt, answer: saved })
+    const prompt = (src && writings.find((w: any) => w.source === src)) || null
+    const saved = ((app.globalData.studyData as any).writingAnswers || {})[prompt && prompt.id || 0] || ''
+    const m = /^(\d{4})(\d{2})(\d)$/.exec(setId)
+    this.setData({
+      prompt,
+      answer: saved,
+      missing: !prompt,
+      setLabel: m ? `${m[1]}年${m[2]}月 第${m[3]}套` : '',
+    })
   },
 
   onInput(e: any) {
@@ -22,6 +36,7 @@ Page({
   },
 
   save() {
+    if (!this.data.prompt) { wx.showToast({ title: '本套暂无写作题目', icon: 'none' }); return }
     if (!this.data.answer.trim()) { wx.showToast({ title: '请先写内容', icon: 'none' }); return }
     const app = getApp<IAppOption>()
     const sd = app.globalData.studyData as any

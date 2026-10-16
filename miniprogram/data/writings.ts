@@ -39,18 +39,10 @@ const writingsData = [
     "keywords": ["stress relief", "exercise", "positive attitude", "communication", "relaxation", "mental health", "hobby", "support"],
     "patterns": [2, 7, 12]
   },
-  {
-    "id": 1779359813892,
-    "title": "English. You should write your answer on Answer Sheet 2.",
-    "prompt": "English. You should write your answer on Answer Sheet 2. 舞狮作为中国传统民间表演已有2000多年历史。在狮子舞中，两位表演者同披一件 狮子服，一个舞动头部，另一个舞动身体和尾巴。他们熟练配合，模仿狮子的各种动作。 狮子是兽中之王，象征幸福和好运，所以人们通常在春节和其他节日期间表演狮子舞。狮 子舞也可能出现在其他重要场合，如商店开业和结婚典礼，往往吸引许多人观赏。 2019年6月英语四级真题第1套 第10页 共10页",
-    "reference": "",
-    "keywords": ["lion dance", "traditional", "folk performance", "symbol", "celebration", "festival"],
-    "patterns": [4, 9, 8]
-  },
 {
   "id": 1779350000001,
   "title": "写作 CET-4 2015.06 第1套",
-  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on this kind of modern life. You should write at least 120 words but no more than 180 words.\n![](images/b18acdadbcdd2b264dc2eb56864780da285544639cecb57aa96557c3642c10dd.jpg)\n<details>\n<summary>text_image</summary>\nTHIS MODERN LIFE\nWORK\nHOME\nPLAY\nSLEEP\n</details>",
+  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on this kind of modern life. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -58,12 +50,13 @@ const writingsData = [
     9,
     8
   ],
-  "source": "CET-4 2015.06 第1套"
+  "source": "CET-4 2015.06 第1套",
+  "image": "/images/writing/b18acdadbcdd2b264dc2eb56864780da285544639cecb57aa96557c3642c10dd.jpg"
 },
 {
   "id": 1779350000002,
   "title": "写作 CET-4 2015.06 第2套",
-  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on the kid's understanding of going to school. You should write at least 120 words but no more than 180 words. Write your essay on Answer Sheet 1.\n![](images/f634ec5614d60eda4199a2bc5961eb606bc1fea27d98c12d7f91862ddeccdf05.jpg)\n<details>\n<summary>natural_image</summary>\nCartoon illustration of a man and two children near a door, one holding a tablet (no text or symbols present)\n</details>\n“Why am I going to school if my phone already knows everything?”",
+  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on the kid's understanding of going to school. You should write at least 120 words but no more than 180 words. Write your essay on Answer Sheet 1.\n“Why am I going to school if my phone already knows everything?”",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -71,12 +64,13 @@ const writingsData = [
     9,
     8
   ],
-  "source": "CET-4 2015.06 第2套"
+  "source": "CET-4 2015.06 第2套",
+  "image": "/images/writing/f634ec5614d60eda4199a2bc5961eb606bc1fea27d98c12d7f91862ddeccdf05.jpg"
 },
 {
   "id": 1779350000003,
   "title": "写作 CET-4 2015.06 第3套",
-  "prompt": "Writing\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on parents’ role in their children’s growth. You should write at least 120 words but no more than 180 words.\n![](images/2f15601e67c71ba9a1f44df5b354db998366973e1ca5563cce3da2c6d72f6e33.jpg)\n<details>\n<summary>natural_image</summary>\nIllustration of two women in a living room, one holding a document and the other reading a book (no text or symbols present)\n</details>\n“Good news mom! I was accepted to the college of your choice. \"\nPart I\nListening\n(30 minutes)\nSection A\nDirections: In this section, you will hear three news reports. At the end of each news report, you will hear two or three",
+  "prompt": "Writing\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay based on the picture below. You should start your essay with a brief description of the picture and then comment on parents’ role in their children’s growth. You should write at least 120 words but no more than 180 words.\n“Good news mom! I was accepted to the college of your choice. \"",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -84,7 +78,8 @@ const writingsData = [
     9,
     8
   ],
-  "source": "CET-4 2015.06 第3套"
+  "source": "CET-4 2015.06 第3套",
+  "image": "/images/writing/2f15601e67c71ba9a1f44df5b354db998366973e1ca5563cce3da2c6d72f6e33.jpg"
 },
 {
   "id": 1779350000004,
@@ -167,7 +162,7 @@ const writingsData = [
 {
   "id": 1779350000010,
   "title": "写作 CET-4 2017.06 第2套",
-  "prompt": "Writing\n(25 minutes)\n(请于正式开考后半小时内完成该部分，之后将进行听力考试)\nDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus websiteDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus website to to sell a bicycle you used at college. Your advertisement may include its brand, features,condition ansell some of the course books you used at college. Your advertisement may include a brief description of price, and your contact information. You should write at least 120 words but no more than 180 words.their content,their condition ,their price and your contact information. You should write at least 120 words but no more than 180 words.",
+  "prompt": "Writing\n(30 minutes)\n(请于正式开考后半小时内完成该部分，之后将进行听力考试)\nDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus website to sell some of the course books you used at college. Your advertisement may include a brief description of their content, their condition and price, and your contact information. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -180,7 +175,7 @@ const writingsData = [
 {
   "id": 1779350000011,
   "title": "写作 CET-4 2017.06 第3套",
-  "prompt": "Writing\n(30 minutes)\n(请于正式开考后半小时内完成该部分，之后将进行听力考试)\nDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus websiDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus website to sell a computer you used at college. Your advertisement may include its brand, specifications/features, condition and price, and your contact information. You should write at least 120 words but no more than 180 words.",
+  "prompt": "Writing\n(30 minutes)\n(请于正式开考后半小时内完成该部分，之后将进行听力考试)\nDirections: For this part, you are allowed 30 minutes to write an advertisement on your campus website to sell a computer you used at college. Your advertisement may include its brand, specifications/features, condition and price, and your contact information. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -245,7 +240,7 @@ const writingsData = [
 {
   "id": 1779350000018,
   "title": "写作 CET-4 2018.12 第1套",
-  "prompt": "Writing riting\n(30minutes)(30minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on the challenges of living in a big city. YouDirections: For this part,you are allowed 30 minutes to write a short essay on the challenges of living in a big city. You should write at least120 words but no more than 180 words.should write at least120 words but no more than 180 words.",
+  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on the challenges of living in a big city. You should write at least120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -258,7 +253,7 @@ const writingsData = [
 {
   "id": 1779350000019,
   "title": "写作 CET-4 2018.12 第2套",
-  "prompt": "Writing riting\n(30minutes)(30minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on the challenges of studying abroad. YouDirections: For this part,you are allowed 30 minutes to write a short essay on the challenges of studying abroad. You should write at least120 words but no more than 180 words.should write at least120 words but no more than 180 words.",
+  "prompt": "Writing\n(30minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on the challenges of studying abroad. You should write at least120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -271,7 +266,7 @@ const writingsData = [
 {
   "id": 1779350000020,
   "title": "写作 CET-4 2018.12 第3套",
-  "prompt": "Writing Writing\n(30 minutes)(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on theirections:For this part, you are allowed 30 minutes to write a short essay on the challenges o f starting a career after graduation. You should yvrite at least 120 words buthallenges of starting a career after graduation.You should write at least 120 words but no more than 180 words.no more than 180 words.",
+  "prompt": "Writing\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a short essay on the challenges of starting a career after graduation. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -284,7 +279,7 @@ const writingsData = [
 {
   "id": 1779350000021,
   "title": "写作 CET-4 2019.12 第1套",
-  "prompt": "Writing Writing\n( 30 minutes) (30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a letter to a foreign friend whoDirections:For this part, you are allowed 30 mimutes to write a letter to a foreign friend who wants to teach English in China. Please recommend a city to him. You should write wants to teach English in China.Please recommend a city to him. Yow showld write at least 120 words but no more than 180 words. at least 120 words but no more than 180 words.",
+  "prompt": "Writing\n( 30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a letter to a foreign friend who wants to teach English in China. Please recommend a city to him. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -297,7 +292,7 @@ const writingsData = [
 {
   "id": 1779350000022,
   "title": "写作 CET-4 2019.12 第2套",
-  "prompt": "Writing Writing\nDirections: For this part, you are allowed 30 minutes to write a letter to a foreign frl,end whoirections: For this part,you are allowed 30 minates to write a letter to a foreign friend who wants to learn Chinese. Please recommend a place to him. You should write at least wants to learn Chinese. Please recommend a place to him. You should write at least 120 words but no more th.an 180 words.120 words but mno more than 180 words.\nPart Il Part Ⅱ\nListening ComprehensionListening Comprehension\n( 25 minutes) (25 minutes)\nSection A ection A\nDirections: In this section, you will hear three news reports. At the end of each news Directions:In this section,you will hear three mews reports.At the end of each newus report, you will hear two or three questions. Both the news report and ",
+  "prompt": "Writing\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a letter to a foreign friend who wants to learn Chinese. Please recommend a place to him. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -310,7 +305,7 @@ const writingsData = [
 {
   "id": 1779350000023,
   "title": "写作 CET-4 2019.12 第3套",
-  "prompt": "Writing Writing\n( 30 minutes) (30 minutes)\nDirections: For this part, you are aJlowed 30 minutes to write a letter to a foreign friend whoirections:For this part,you are alowed 30 minutes to write a letter to aforeign friend who wants to study in China. Please recommend a university to him. You slwuul writewants to study in China. Please recommend a university to him.Yo should write at least 120 words but no more than 180 words.at least 120 wordls but no more than 180 words.",
+  "prompt": "Writing\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to write a letter to a foreign friend who wants to study in China. Please recommend a university to him. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -349,7 +344,7 @@ const writingsData = [
 {
   "id": 1779350000026,
   "title": "写作 CET-4 2020.09 第3套",
-  "prompt": "Writing\n(30 minutes)\nDirections: For this part , you are allowed 30 minutes to write an essay on online dictionaries . You can start your essay with the sentence \"Online dictionaries are becoming increasingly popular”. You should write at least 120 words but no more than 180 words.\nPart IV Translation\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.\n你如果到北京旅游，必须做两件事：一件是登长城，另一件是吃北京烤鸭。闻名遐迩的北京烤鸭曾仅限于宫廷，而现在北京数百家餐厅均有供应。\n北京烤鸭源于600 年前的明代。来自全国各地的厨师被挑选出来到京城为皇帝做饭。人们认为在皇宫做饭是一种莫大的荣誉，只有厨艺出众者才能获得这份工作。事实上,正是这些宫廷厨师使北京烤鸭的烹饪艺术日臻完善。",
+  "prompt": "Writing\n(30 minutes)\nDirections: For this part , you are allowed 30 minutes to write an essay on online dictionaries . You can start your essay with the sentence \"Online dictionaries are becoming increasingly popular”. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -414,7 +409,7 @@ const writingsData = [
 {
   "id": 1779350000031,
   "title": "写作 CET-4 2021.06 第2套",
-  "prompt": "Writing ( 30 minutes)\nDirections: For this part, you are allowed 80 minutes to write an essay titled \"Is technology making people lazy?\". The statement given below is for your reference. You should write at least  words but no more than 180 words.\nMany studies claim that computers distract people, make them lazy tmnkers and even lower their work efficiency.\nPart ]I Listening Comprehension ( 25 minutes)\nSection A\nDirections: In this section, you will hear three news reports. At the end of each news report, you will hear two or three questions. Both the news report and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through",
+  "prompt": "Writing\n( 30 minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay titled \"Is technology making people lazy?\". The statement given below is for your reference. You should write at least 120 words but no more than 180 words.\nMany studies claim that computers distract people, make them lazy thinkers and even lower their work efficiency.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -427,7 +422,7 @@ const writingsData = [
 {
   "id": 1779350000032,
   "title": "写作 CET-4 2021.06 第3套",
-  "prompt": "Writing ( 30 minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay titled \"Do violent video games lead to violence ? \". The statement given below is for your ref ere nee . You should write at least 120 words but no more than 180 words.\nA growing body of research finds that violent video games can make kids act aggressively in their real world relationships, causing an increase in violence.\nPart :U: Listening Comprehension (25 minutes)\n&�: Eil=f 2021 � 6 � IZQ���OO��TWI�l!Jrfl •\\*�;l'.lml!Jrfl!§fi!WI���fflfRJ,J=U!JZtl3i!flll¥�1EJ, 1!1 JtttE\\*�·-r:p�ff :m:�tll :\\$\nPart I Reading Comprehension ( 40 minutes)\nSection A\nDirections: In this section , there is a passage with ten blanks. You are required to select one. word for each blank from a list of choices given in a",
+  "prompt": "Writing\n( 30 minutes)\nDirections: For this part, you are allowed 30 minutes to write an essay titled \"Do violent video games lead to violence ? \". The statement given below is for your reference. You should write at least 120 words but no more than 180 words.\nA growing body of research finds that violent video games can make kids act aggressively in their real world relationships, causing an increase in violence.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -518,7 +513,7 @@ const writingsData = [
 {
   "id": 1779350000039,
   "title": "写作 CET-4 2022.09 第2套",
-  "prompt": "Writing\n(30 minutes)\nDirections： Suppose your class has just finished celebrating the Teachers’ Day. You are now to write a report to the university newspaper on the celebration activities organized by your class. You will have 30 minutes to write the report. You should write at least 120 words but no more than 180 words.\n提示：2022年 9月四级考试仅考了1套听力和1套阅读。本套试卷，听力和阅读部分和第1套完全相同，所以不再单独列出。\nPart IV\nTranslation\n(30 minutes)\nDirections： For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.\n按照中国民间的传统习俗,春节期间长辈通常会给孩子发红包，俗称发压岁钱(lucky money),以表达 对孩子的祝福，祝他们好运。如今，红包不仅是给孩子的礼物，而且经常也是给长辈或亲朋好友的礼物。近年来，随着微信用户数量的增加，微信红包变得愈加流行。欢度春节时，人们经常互发微信红包表达问候。这无疑是一种与远方亲友联系的便捷方式。",
+  "prompt": "Writing\n(30 minutes)\nDirections： Suppose your class has just finished celebrating the Teachers’ Day. You are now to write a report to the university newspaper on the celebration activities organized by your class. You will have 30 minutes to write the report. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -531,7 +526,7 @@ const writingsData = [
 {
   "id": 1779350000040,
   "title": "写作 CET-4 2022.09 第3套",
-  "prompt": "Writing\n(30 minutes)\nDirections： Suppose your class plans to invite some former graduates to share their job experiences with the students. As the organizer of the activity ， you are now to write an invitation letter to the invited speakers on behalf of your class. You will have 30 minutes to write the letter. You should write at least 120 words but no more than 180 words.\n提示：2022 年 9 月四级考试仅考了 1 套听力和 1 套阅读。本套试卷，听力阅读部分和第 1套完全相同，所以不再单独列出。\nPart IV\nTranslation\n(30 minutes)\nDirections ： For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.\n戏曲是一种中国传统的艺术形式，可以追溯到唐朝。中国戏曲吸引观众的一大特色是其独具风格的脸谱(facialPainting) 。脸谱代表不同角色的性格和命运。观众通过观察脸谱能够更好地理解这些角色的 故事。欣赏戏曲是中国人特别是老年人的一大乐趣。为了吸引更多的年轻观众，传统戏曲正在不断地发 展和创新。如今,越来越多的外国观众也喜欢中国戏曲。",
+  "prompt": "Writing\n(30 minutes)\nDirections： Suppose your class plans to invite some former graduates to share their job experiences with the students. As the organizer of the activity ， you are now to write an invitation letter to the invited speakers on behalf of your class. You will have 30 minutes to write the letter. You should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -596,7 +591,7 @@ const writingsData = [
 {
   "id": 1779350000045,
   "title": "写作 CET-4 2023.03 第2套",
-  "prompt": "Writing\n(30 minutes)\nDirections: Suppose you have attended a lecture delivered by a famous scholar. Write a report to the campus newspaper, summarizing its most important points. You will have 30 minutes for this task and should write at least 120 words but no more than 180 words.\nPart IV Translation\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.\n随着生活水平的提高，更多人开始加入到自驾游的行列之中。自驾游者既可驾驶自家车也可借车或租车出游。司机可能是车主或结伴出游者。自驾游与传统的组团旅游不同,它能够更好地满足旅游者的个性化需求，使他们更好地享受旅游的过程。自驾游尤其受到年轻出游者的欢迎。年轻人追求独立自由的生活,而自驾游恰好满足了他们的这一需求。",
+  "prompt": "Writing\n(30 minutes)\nDirections: Suppose you have attended a lecture delivered by a famous scholar. Write a report to the campus newspaper, summarizing its most important points. You will have 30 minutes for this task and should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [
@@ -609,7 +604,7 @@ const writingsData = [
 {
   "id": 1779350000046,
   "title": "写作 CET-4 2023.03 第3套",
-  "prompt": "Writing\n(30 minutes)\nDirections: Suppose you have taken part in a career planning seminar. Write an account of the seminar and summarize what you have learned from it. You will have 30 minutes for this task and should write at least 120 words but no more than 180 words.\nPart IV Translation\n(30 minutes)\nDirections: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.\n近年来，越来越多的城市居民为农村的田园风光所吸引,利用节假日到乡村旅游。他们住在农民家中,品尝具有当地风味的农家饭菜。有些游客还参与采摘瓜果等活动,亲身感受收获的喜悦。乡村旅游能够有效地帮助游客舒缓压力,放松心情,增进身心健康。实际上,这种旅游形式不仅能使城市游客受益,同时也能增加农民的收入,促进农村经济发展。",
+  "prompt": "Writing\n(30 minutes)\nDirections: Suppose you have taken part in a career planning seminar. Write an account of the seminar and summarize what you have learned from it. You will have 30 minutes for this task and should write at least 120 words but no more than 180 words.",
   "reference": "",
   "keywords": [],
   "patterns": [

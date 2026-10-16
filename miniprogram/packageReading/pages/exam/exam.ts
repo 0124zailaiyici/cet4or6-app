@@ -4,7 +4,7 @@ import writingsData from '../../../data/writings'
 import translationsData from '../../../data/translations'
 import { scoreWriting, scoreTranslation } from '../../../utils/scorer'
 import { applyTheme, getDarkMode } from '../../../utils/theme'
-import { listeningAnswerMap, LETTER_IDX, isAnswerableReading } from '../../../utils/stats'
+import { listeningAnswerMap, listeningQuestionNos, isAnswerableListening, LETTER_IDX, examSetToSource, readingIdsForSet } from '../../../utils/stats'
 
 interface IExamSet {
   id: string
@@ -85,21 +85,20 @@ Page<IExamData, IExamMethods>({
     const rData = readingsData as any[]
     // Build exam sets from available listening data
     for (const l of lData) {
-      // 音频下线后 audioUrl 已被剥离，不能再拿它当条件；老数据也没有顶层 correctAnswers。
-      // 判据改成"这套听力到底有没有可作答的答案"。
-      const am = listeningAnswerMap(l)
-      const listeningCount = Object.keys(am).length
-      if (listeningCount === 0) continue
+      // 音频下线后 audioUrl 已被剥离，不能再拿它当条件。
+      // 判据是"这套听力有没有**可作答的题**"（有题目 + 有答案），不是"有没有答案键"：
+      // 2015063 有 25 个答案键却 0 道题，用答案键数当判据会把空套题列出来，
+      // 点进去是空白页。与 isAnswerableReading 对称。
+      if (!isAnswerableListening(l)) continue
+      const listeningCount = listeningQuestionNos(l).length
       // Extract year-month-set from title
       const m = l.title.match(/(\d{4})(\d{2})(\d)/)
       if (!m) continue
       const y = m[1], mo = m[2], s = m[3]
       const prefix = `${y}${mo}${s}`
       const label = `${y}年${mo}月 第${s}套`
-      // Find matching reading entries by title, skipping ones with incomplete answer keys
-      const rIds = rData
-        .filter((r: any) => r.title && r.title.includes(prefix) && isAnswerableReading(r))
-        .map((r: any) => r.id)
+      // 本套的阅读篇目：规则与"阅读理解"页共用 readingIdsForSet，避免两处漂移
+      const rIds = readingIdsForSet(rData, prefix)
       // If no reading match found, still try to include the set (with empty reading)
       const setId = prefix
       if (!sets.find((x: IExamSet) => x.id === setId)) {
@@ -203,11 +202,11 @@ Page<IExamData, IExamMethods>({
       const lans = la[lid]
       const passage = (listeningData as any[]).find((l: any) => l.id === lid)
       if (passage) {
-        const am = listeningAnswerMap(passage)
-        lt = Object.keys(am).length
+        const nos = listeningQuestionNos(passage)
+        lt = nos.length
         if (lans) {
-          for (const k of Object.keys(am)) {
-            if (lans[Number(k)] !== undefined) ld++
+          for (const qi of nos) {
+            if (lans[qi] !== undefined) ld++
           }
         }
       }
@@ -274,6 +273,9 @@ Page<IExamData, IExamMethods>({
       ;(ans as any).submitted = true
       ;(ans as any).score = correct
       ;(ans as any).totalScore = total
+      // 必须写回：没作答过的篇目 ans 是新对象，不写回的话 submitted/score 会丢，
+      // computeTakenSets 就认不出"这套已考过"。
+      ra[rid] = ans
     }
 
     let listeningScore = 0, listeningTotal = 0
@@ -283,10 +285,10 @@ Page<IExamData, IExamMethods>({
       const passage = lData.find((l: any) => l.id === set.listeningId)
       if (passage) {
         const am = listeningAnswerMap(passage)
+        const nos = listeningQuestionNos(passage)
         const lans = la[set.listeningId] || {}
-        listeningTotal = Object.keys(am).length
-        for (const k of Object.keys(am)) {
-          const qi = Number(k)
+        listeningTotal = nos.length
+        for (const qi of nos) {
           if (lans[qi] === LETTER_IDX[am[qi]]) listeningScore++
         }
         if (listeningTotal > 0) {
@@ -294,32 +296,36 @@ Page<IExamData, IExamMethods>({
           ;(lans as any).submitted = true
           ;(lans as any).score = listeningScore
           ;(lans as any).totalScore = listeningTotal
+          // 同上：写回，否则未作答过的套题 submitted 保存不下来
+          la[set.listeningId] = lans
         }
       }
     }
 
+    // 写作/翻译按**当前套题**取，不能取 Object.keys(...)[0]：
+    // 那样做完两套之后会拿错那套的作文去评分。
+    const src = examSetToSource(set.id)
+
     let writingScore = 0, writingTotal = 100
     const writingResults: { title: string; score: number; total: number }[] = []
     const wa = (sd as any).writingAnswers || {}
-    const wKey = Object.keys(wa)[0]
-    if (wKey) {
-      const ws = scoreWriting(wa[wKey])
+    const wData = (writingsData as any[]).find((w: any) => w.source === src) || null
+    const wAns = wData ? wa[wData.id] : undefined
+    if (wData && wAns) {
+      const ws = scoreWriting(wAns)
       writingScore = ws.score
-      const wData = (writingsData as any[]).find((w: any) => w.id === Number(wKey))
-      writingResults.push({ title: wData && wData.title || '写作', score: writingScore, total: writingTotal })
+      writingResults.push({ title: wData.title || '写作', score: writingScore, total: writingTotal })
     }
 
     let translationScore = 0, translationTotal = 100
     const translationResults: { title: string; score: number; total: number }[] = []
     const ta = (sd as any).translationAnswers || {}
-    const tKey = Object.keys(ta)[0]
-    if (tKey) {
-      const tItem = (translationsData as any[]).find((t: any) => t.id === Number(tKey))
-      if (tItem) {
-        const ts = scoreTranslation(ta[tKey], { reference: tItem.reference, keywords: tItem.keywords, acceptableAnswers: tItem.acceptableAnswers })
-        translationScore = ts.total
-        translationResults.push({ title: tItem.title || '翻译', score: translationScore, total: translationTotal })
-      }
+    const tItem = (translationsData as any[]).find((t: any) => t.source === src) || null
+    const tAns = tItem ? ta[tItem.id] : undefined
+    if (tItem && tAns) {
+      const ts = scoreTranslation(tAns, { reference: tItem.reference, keywords: tItem.keywords, acceptableAnswers: tItem.acceptableAnswers })
+      translationScore = ts.total
+      translationResults.push({ title: tItem.source || '翻译', score: translationScore, total: translationTotal })
     }
 
     wx.setStorageSync('studyData', sd)
@@ -378,29 +384,32 @@ Page<IExamData, IExamMethods>({
       const p = lData.find((l: any) => l.id === set.listeningId)
       if (p) {
         const am = listeningAnswerMap(p)
-        lt = Object.keys(am).length
+        const nos = listeningQuestionNos(p)
+        lt = nos.length
         const lans = la[set.listeningId] || {}
-        for (const k of Object.keys(am)) {
-          const qi = Number(k)
+        for (const qi of nos) {
           if (lans[qi] === LETTER_IDX[am[qi]]) ls++
         }
         if (lt > 0) lRes.push({ title: '听力理解', score: ls, total: lt })
       }
     }
 
+    // 同样按当前套题取，见 submitExam 的说明
+    const src2 = examSetToSource(set.id)
+
     let ws = 0, wt = 100
     const wRes: { title: string; score: number; total: number }[] = []
     const wa = (sd as any).writingAnswers || {}
-    const wK = Object.keys(wa)[0]
-    if (wK) { ws = scoreWriting(wa[wK]).score; wRes.push({ title: '写作', score: ws, total: wt }) }
+    const wData2 = (writingsData as any[]).find((w: any) => w.source === src2) || null
+    if (wData2 && wa[wData2.id]) { ws = scoreWriting(wa[wData2.id]).score; wRes.push({ title: wData2.title || '写作', score: ws, total: wt }) }
 
     let ts2 = 0, tt = 100
     const tRes: { title: string; score: number; total: number }[] = []
     const ta = (sd as any).translationAnswers || {}
-    const tK = Object.keys(ta)[0]
-    if (tK) {
-      const ti = (translationsData as any[]).find((t: any) => t.id === Number(tK))
-      if (ti) { ts2 = scoreTranslation(ta[tK], { reference: ti.reference, keywords: ti.keywords, acceptableAnswers: ti.acceptableAnswers }).total; tRes.push({ title: ti.title || '翻译', score: ts2, total: tt }) }
+    const ti = (translationsData as any[]).find((t: any) => t.source === src2) || null
+    if (ti && ta[ti.id]) {
+      ts2 = scoreTranslation(ta[ti.id], { reference: ti.reference, keywords: ti.keywords, acceptableAnswers: ti.acceptableAnswers }).total
+      tRes.push({ title: ti.source || '翻译', score: ts2, total: tt })
     }
 
     this.setData({
@@ -426,9 +435,13 @@ Page<IExamData, IExamMethods>({
         const la = sd.listeningAnswers || {}
         for (const rid of set.readingIds) delete ra[rid]
         if (set.listeningId) delete la[set.listeningId]
+        // 只清本套的写作/翻译作答。原先写成整个清空，会连带删掉别的套题的作文和翻译。
         const sdAny = sd as any
-        if (sdAny.writingAnswers) sdAny.writingAnswers = {}
-        if (sdAny.translationAnswers) sdAny.translationAnswers = {}
+        const src = examSetToSource(set.id)
+        const w = (writingsData as any[]).find((x: any) => x.source === src)
+        const t = (translationsData as any[]).find((x: any) => x.source === src)
+        if (w && sdAny.writingAnswers) delete sdAny.writingAnswers[w.id]
+        if (t && sdAny.translationAnswers) delete sdAny.translationAnswers[t.id]
         wx.setStorageSync('studyData', sd)
         this.setData({ _takenSets: { ...this.data._takenSets, [setId]: false }, phase: 'list' })
       },

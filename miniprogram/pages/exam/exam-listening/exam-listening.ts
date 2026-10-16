@@ -71,14 +71,22 @@ Page({
       if (idx != null) correctIdxs[qi] = idx
     }
 
+    // 只保留**有答案**的题：没有答案的题作答后无法判定对错（2015062 的第 16/17/18 题），
+    // 留着会让"页面上 25 题"和"分母 22"对不上。这个口径与 utils/stats.ts 的
+    // listeningQuestionNos 一致，列表显示的题数、作答的题数、判分的分母必须是同一个数。
+    const answerable = questions.filter(q => correctIdxs[q.qi] != null)
+    if (!answerable.length) {
+      wx.showToast({ title: '本套题目数据缺失，暂无法作答', icon: 'none' })
+      return
+    }
+
     const saved = (app.globalData.studyData.listeningAnswers && app.globalData.studyData.listeningAnswers[passage.id]) || {}
     const submitted = !!(saved as any).submitted
     let correctCount = 0
     const results: Record<number, boolean> = {}
     if (submitted) {
-      for (const q of questions) {
+      for (const q of answerable) {
         const ci = correctIdxs[q.qi]
-        if (ci == null) continue
         const isCorrect = saved[q.qi] === ci
         results[q.qi] = isCorrect
         if (isCorrect) correctCount++
@@ -87,13 +95,13 @@ Page({
 
     this.setData({
       passage,
-      questions,
+      questions: answerable,
       sel: saved,
       revealedMap: {},
       _submitted: submitted,
       showResult: false,
       _correctCount: correctCount,
-      _totalCount: Object.keys(correctIdxs).length,
+      _totalCount: answerable.length,
       _results: results,
       _correctIdxs: correctIdxs,
     })

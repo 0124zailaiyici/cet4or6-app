@@ -19,6 +19,34 @@ export interface IAnswerCount {
 export const LETTER_IDX: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 }
 
 /**
+ * 模拟考套题号（如 `2023062`）→ 写作/翻译数据的 `source` 标签（`CET-4 2023.06 第2套`）。
+ *
+ * 为什么需要它：写作页原先写死 `writings[0]`、翻译页写死"第一个 source 含『真题』的"，
+ * 两者都会返回同一条 2015 年的老练习数据——**不管从哪一套进模拟考，看到的题目都一样**，
+ * 而且和当前套题毫无关系。套题号到 source 标签的换算只留这一处，别再各写各的。
+ */
+export function examSetToSource(setId: string): string {
+  const m = /^(\d{4})(\d{2})(\d)$/.exec(String(setId || ''))
+  return m ? `CET-4 ${m[1]}.${m[2]} 第${m[3]}套` : ''
+}
+
+/**
+ * 从阅读数据里挑出某套题（如 `2023062`）的阅读篇目 id。
+ *
+ * 必须由模拟考首页和"阅读理解"页共用：原先 exam-reading.ts 写死成
+ * `rData.slice(0, 4)`（只对 2019062 特判），于是不管选哪一套，阅读页都打开同一批
+ * 前 4 篇文章，而 submitExam 只按**该套**的 readingIds 评分 —— 用户答的题和评分的题
+ * 不是同一批，阅读分直接算成 0。两处各写一份规则迟早会再漂移，所以只留这一处。
+ */
+export function readingIdsForSet(readings: any[], setId: string): number[] {
+  const key = String(setId || '')
+  if (!key) return []
+  return (readings || [])
+    .filter((r: any) => r && r.title && String(r.title).includes(key) && isAnswerableReading(r))
+    .map((r: any) => r.id)
+}
+
+/**
  * 听力答案有两种形态，必须都认：
  *   - 老数据：顶层 `correctAnswers = { 题号: 'A' }`（2015 年那 6 套）
  *   - 重建后的 24 套：答案在 `sentences[].answerKey`，题号从 text 的 `"Q5."` 里取
@@ -38,6 +66,40 @@ export function listeningAnswerMap(l: any): Record<number, string> {
     if (s.answerKey) out[Number(m[1])] = s.answerKey
   }
   return out
+}
+
+/**
+ * 这套听力**真正能作答**的题号：既要**有题目**（sentences 里的 `"Qn."`），
+ * 也要**有答案**（走 `listeningAnswerMap`，两种答案形态都算）。
+ *
+ * 为什么不能直接用答案键数当分母——老数据里存在"有答案没题目"的键：
+ *   - `2015063` 整套 **0 道题却有 25 个答案键**（占位条目）
+ *   - `2015061` 多出一个第 25 题答案，而它只有 24 道题
+ * 用答案键数当分母，用户把能答的全答对也拿不到满分。
+ *
+ * 反过来也不能用题目数当分母：`2015062` 的第 16/17/18 题没有答案，
+ * 拿它当分母会让这 3 题永远算错。所以取**两者都有**。
+ */
+export function listeningQuestionNos(l: any): number[] {
+  const am = listeningAnswerMap(l)
+  const nos: number[] = []
+  for (const s of ((l && l.sentences) || [])) {
+    const m = /^Q(\d+)\./.exec(String(s.text || ''))
+    if (!m) continue
+    const n = Number(m[1])
+    if (am[n] === undefined) continue
+    nos.push(n)
+  }
+  return nos
+}
+
+/**
+ * 有没有可作答的听力题。0 题的套题（如 `2015063`）不能进模拟考列表，
+ * 否则列表显示"听力 25 题"、点进去却是空白页。
+ * 与 `isAnswerableReading` 对称：列表、模拟考、统计必须用同一判据。
+ */
+export function isAnswerableListening(l: any): boolean {
+  return listeningQuestionNos(l).length > 0
 }
 
 /**
@@ -92,7 +154,8 @@ export function countReading(index: any[], answers: Record<number, any> | undefi
 
 /**
  * 听力作答统计。用户答案按**题号**存（值是选项下标），不是按 sentences 下标，
- * 所以必须走 `listeningAnswerMap` 拿题号，不能再拿题号去 `sentences[qi]` 里找。
+ * 所以必须走 `listeningQuestionNos` 拿"有题有答案"的题号，
+ * 不能再拿题号去 `sentences[qi]` 里找，也不能拿答案键数当分母。
  */
 export function countListening(passages: any[], answers: Record<number, any> | undefined): IAnswerCount {
   let correct = 0, total = 0
@@ -102,8 +165,7 @@ export function countListening(passages: any[], answers: Record<number, any> | u
     const p = (passages || []).find((l: any) => l.id === id)
     if (!p || !ans) continue
     const am = listeningAnswerMap(p)
-    for (const k of Object.keys(am)) {
-      const qi = Number(k)
+    for (const qi of listeningQuestionNos(p)) {
       total++
       if (ans[qi] === LETTER_IDX[am[qi]]) correct++
     }

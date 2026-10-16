@@ -230,6 +230,10 @@
     <!-- 题目 -->
     <view class="prompt-card">
       <view class="prompt-icon">📋 题目</view>
+      <!-- 看图作文的配图。数据里存的是 /images/writing/xxx.jpg，
+           原先题面里是 markdown 的 ![](images/xxx.jpg)，页面按纯文本渲染，
+           学生看到的是这串源码，图片也从未显示过。 -->
+      <image wx:if="{{currentWriting.image}}" class="prompt-img" src="{{currentWriting.image}}" mode="widthFix" show-menu-by-longpress />
       <view class="prompt-text">{{currentWriting.prompt}}</view>
     </view>
 

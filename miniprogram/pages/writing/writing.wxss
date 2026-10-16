@@ -325,6 +325,8 @@
 }
 .prompt-icon { font-size: 22rpx; color: #9c27b0; font-weight: 600; margin-bottom: 8rpx; }
 .prompt-text { font-size: 26rpx; line-height: 1.7; color: #3a2a4a; }
+/* 看图作文配图：宽度铺满题面卡，高度按比例自适应 */
+.prompt-img { width: 100%; margin: 6rpx 0 16rpx; border-radius: 8rpx; background: #f2f0f6; }
 
 /* ══ Tab 2: Ref Strip ══ */
 .ref-strip {

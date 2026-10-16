@@ -5,6 +5,8 @@
 .scroll { flex: 1; }
 .sec-label { font-size: 24rpx; font-weight: 600; color: #8a7a9a; padding: 16rpx 24rpx 8rpx; }
 .prompt { background: #fff; margin: 0 20rpx; border-radius: 14rpx; padding: 20rpx; font-size: 26rpx; color: #2d2d4e; line-height: 1.6; }
+/* 看图作文配图：与 .prompt 卡片同宽 */
+.prompt-img { display: block; margin: 0 20rpx 12rpx; width: auto; border-radius: 14rpx; background: #f2f0f6; }
 .ta { display: block; width: auto; margin: 8rpx 20rpx; padding: 20rpx; border-radius: 14rpx; background: #fff; font-size: 26rpx; min-height: 400rpx; }
 .btn-row { padding: 20rpx 20rpx 40rpx; }
 .btn { padding: 18rpx; border-radius: 14rpx; background: linear-gradient(135deg, #ff8fab, #ff6b8a); color: #fff; text-align: center; font-size: 28rpx; font-weight: 700; }
