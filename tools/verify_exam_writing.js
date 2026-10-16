@@ -39,6 +39,9 @@ function runPage(rel, setId) {
     'data/translations': translations,
     'utils/theme': { applyTheme: () => {}, getDarkMode: () => false },
     'utils/stats': statsUtil,
+    // 边写边存工具：这个门禁测的是"按套题号选对题目"，不测草稿，给空桩即可。
+    // 但**必须映射** —— 未映射的 require 会直接抛错把门禁打崩。
+    'utils/draft': { scheduleDraft: () => {}, flushDraft: () => false, saveDraft: () => false },
   };
   const req = (spec) => {
     for (const k of Object.keys(map)) if (spec.endsWith(k)) return map[k];

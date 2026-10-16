@@ -30,7 +30,51 @@ function ok(cond, label) {
 process.on('uncaughtException', (e) => {
   ok(false, '未捕获异常: ' + (e && e.message));
   out.push('');
-  out.push('检查项 ' + checks + '，失败 ' + fail.length);
+  // ---------------------------------------------------------------- 11. 边写边存
+section('11. 模拟考写作/翻译：写完直接点「返回」也不能丢（原来只有点「保存」才落盘）');
+{
+  // 把 setTimeout 变成空操作 —— 防抖定时器在这里不触发，于是**只有显式 flush**
+  // 这条路径能落盘，正好用来验证「返回前落盘」。
+  const realTimeout = global.setTimeout;
+  global.setTimeout = () => 0;
+  const draftMod = draftUtil;
+  wx.navigateBack = () => {};
+  wx.showToast = () => {};
+
+  const mkSetId = (src) => {
+    const m = /CET-4 (\d{4})\.(\d{2}) 第(\d)套/.exec(src || '');
+    return m ? m[1] + m[2] + m[3] : '';
+  };
+  const w0 = writings.find((w) => /^CET-4 \d{4}\.\d{2} 第\d套$/.test(w.source || ''));
+  const t0 = translations.find((t) => /^CET-4 \d{4}\.\d{2} 第\d套$/.test(t.source || ''));
+  ok(!!w0 && !!t0, '找到带套题来源的写作/翻译数据（写作 ' + (w0 && w0.source) + '，翻译 ' + (t0 && t0.source) + '）');
+
+  const cases = [
+    { rel: 'pages/exam/exam-writing/exam-writing.ts', field: 'writingAnswers', itemKey: 'prompt', src: w0 && w0.source, label: '写作' },
+    { rel: 'pages/exam/exam-translation/exam-translation.ts', field: 'translationAnswers', itemKey: 'item', src: t0 && t0.source, label: '翻译' },
+  ];
+  for (const c of cases) {
+    const page = loadPage(c.rel, {
+      'data/writings': writings, 'data/translations': translations,
+      'utils/stats': examSetInfo.stats, 'utils/theme': theme, 'utils/draft': draftMod,
+    }, wx, app);
+    page.onLoad.call(page, { setId: mkSetId(c.src) });
+    const it = page.data[c.itemKey];
+    ok(!!it, c.label + '页按套题号取到了题目（setId=' + mkSetId(c.src) + '）');
+    if (!it) continue;
+
+    page.onInput.call(page, { detail: { value: 'DRAFT-TEXT' } });
+    const before = (sd()[c.field] || {})[it.id];
+    ok(before !== 'DRAFT-TEXT', c.label + '：光输入还没落盘（防抖中，没写 storage）');
+
+    page.goBack.call(page);
+    const after = (sd()[c.field] || {})[it.id];
+    ok(after === 'DRAFT-TEXT',
+      c.label + '：点「返回」后草稿已落盘（原来直接 navigateBack，用户白写）实测=' + JSON.stringify(after));
+  }
+  global.setTimeout = realTimeout;
+}
+out.push('检查项 ' + checks + '，失败 ' + fail.length);
   for (const f of fail) out.push('  FAIL: ' + f);
   fs.writeFileSync(path.join(root, 'tmp', 'verify_sanitizer_roundtrip.txt'), out.join('\n'), 'utf8');
   console.log('CRASHED -> tmp/verify_sanitizer_roundtrip.txt   checks=' + checks + ' failures=' + fail.length);
@@ -103,7 +147,9 @@ function emptyStudyData() {
 }
 const app = { globalData: { darkMode: false, examSet: '', examDeadline: 0, studyData: emptyStudyData() } };
 const sd = () => app.globalData.studyData;
-const theme = { applyTheme: () => {}, getDarkMode: () => false };
+const theme = { applyTheme: () => {}, getDarkMode: () => false }
+// 边写边存工具（exam-writing / exam-translation 依赖它，必须映射，否则 unmapped require 直接崩）
+const draftUtil = loadDefault(path.join(root, 'miniprogram/utils/draft.ts'), app, wx);
 const want = () => { storage['studyData'] = app.globalData.studyData };
 
 // ---------------------------------------------------------------- 1. 打卡
@@ -212,7 +258,7 @@ section('4. 模拟考 submitExam（会产生"没打开过的篇目"的裸阅读�
 section('5. 模拟考写作/翻译页保存作答');
 {
   const w = loadPage('pages/exam/exam-writing/exam-writing.ts',
-    { 'data/writings': writings, 'utils/stats': examSetInfo.stats, 'utils/theme': theme }, wx, app);
+    { 'data/writings': writings, 'utils/stats': examSetInfo.stats, 'utils/theme': theme, 'utils/draft': draftUtil }, wx, app);
   app.globalData.examSet = examSetInfo.sets[0].id;
   w.onLoad.call(w, {});
   if (w.data.prompt) {
@@ -225,7 +271,7 @@ section('5. 模拟考写作/翻译页保存作答');
   }
 
   const t = loadPage('pages/exam/exam-translation/exam-translation.ts',
-    { 'data/translations': translations, 'utils/stats': examSetInfo.stats, 'utils/theme': theme }, wx, app);
+    { 'data/translations': translations, 'utils/stats': examSetInfo.stats, 'utils/theme': theme, 'utils/draft': draftUtil }, wx, app);
   t.onLoad.call(t, {});
   if (t.data.item) {
     t.setData({ answer: 'My translation.' });
@@ -454,6 +500,50 @@ section('10. AI 返回的形状不符时，不许把坏形状存进 storage（�
 }
 
 out.push('');
+// ---------------------------------------------------------------- 11. 边写边存
+section('11. 模拟考写作/翻译：写完直接点「返回」也不能丢（原来只有点「保存」才落盘）');
+{
+  // 把 setTimeout 变成空操作 —— 防抖定时器在这里不触发，于是**只有显式 flush**
+  // 这条路径能落盘，正好用来验证「返回前落盘」。
+  const realTimeout = global.setTimeout;
+  global.setTimeout = () => 0;
+  const draftMod = draftUtil;
+  wx.navigateBack = () => {};
+  wx.showToast = () => {};
+
+  const mkSetId = (src) => {
+    const m = /CET-4 (\d{4})\.(\d{2}) 第(\d)套/.exec(src || '');
+    return m ? m[1] + m[2] + m[3] : '';
+  };
+  const w0 = writings.find((w) => /^CET-4 \d{4}\.\d{2} 第\d套$/.test(w.source || ''));
+  const t0 = translations.find((t) => /^CET-4 \d{4}\.\d{2} 第\d套$/.test(t.source || ''));
+  ok(!!w0 && !!t0, '找到带套题来源的写作/翻译数据（写作 ' + (w0 && w0.source) + '，翻译 ' + (t0 && t0.source) + '）');
+
+  const cases = [
+    { rel: 'pages/exam/exam-writing/exam-writing.ts', field: 'writingAnswers', itemKey: 'prompt', src: w0 && w0.source, label: '写作' },
+    { rel: 'pages/exam/exam-translation/exam-translation.ts', field: 'translationAnswers', itemKey: 'item', src: t0 && t0.source, label: '翻译' },
+  ];
+  for (const c of cases) {
+    const page = loadPage(c.rel, {
+      'data/writings': writings, 'data/translations': translations,
+      'utils/stats': examSetInfo.stats, 'utils/theme': theme, 'utils/draft': draftMod,
+    }, wx, app);
+    page.onLoad.call(page, { setId: mkSetId(c.src) });
+    const it = page.data[c.itemKey];
+    ok(!!it, c.label + '页按套题号取到了题目（setId=' + mkSetId(c.src) + '）');
+    if (!it) continue;
+
+    page.onInput.call(page, { detail: { value: 'DRAFT-TEXT' } });
+    const before = (sd()[c.field] || {})[it.id];
+    ok(before !== 'DRAFT-TEXT', c.label + '：光输入还没落盘（防抖中，没写 storage）');
+
+    page.goBack.call(page);
+    const after = (sd()[c.field] || {})[it.id];
+    ok(after === 'DRAFT-TEXT',
+      c.label + '：点「返回」后草稿已落盘（原来直接 navigateBack，用户白写）实测=' + JSON.stringify(after));
+  }
+  global.setTimeout = realTimeout;
+}
 out.push('检查项 ' + checks + '，失败 ' + fail.length);
 for (const f of fail) out.push('  FAIL: ' + f);
 fs.writeFileSync(path.join(root, 'tmp', 'verify_sanitizer_roundtrip.txt'), out.join('\n'), 'utf8');

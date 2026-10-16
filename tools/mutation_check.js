@@ -158,7 +158,15 @@ const MUTATIONS = {
       '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
       '      app.globalData.studyData.listeningAnswers[pid] = sa'],
   ],
-  // R1 AI 的 dimensions 不归一化直接采信（= 坏形状会存进 storage，下次启动被丢）
+  // D1 写作/翻译页「返回」前不落盘（= 写完点返回就白写）
+  d1: [
+    ['miniprogram/pages/exam/exam-writing/exam-writing.ts',
+      '    this.flushDraft()\n    wx.navigateBack()',
+      '    wx.navigateBack()'],
+    ['miniprogram/pages/exam/exam-translation/exam-translation.ts',
+      '    this.flushDraft()\n    wx.navigateBack()',
+      '    wx.navigateBack()'],
+  ],  // R1 AI 的 dimensions 不归一化直接采信（= 坏形状会存进 storage，下次启动被丢）
   r1: [
     ['miniprogram/pages/translation/translation.ts',
       '        const aiDim = pickDims(ai.dimensions, TRANSLATION_DIMS)',
