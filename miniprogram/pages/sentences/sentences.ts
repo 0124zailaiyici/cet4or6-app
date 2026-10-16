@@ -2,9 +2,23 @@ import sentencesData from '../../data/sentences'
 import { applyTheme, getDarkMode } from '../../utils/theme'
 import { doCheckIn } from '../../utils/checkin'
 import { generateSentence, parseSentences } from '../../utils/api'
+import { pruneSentenceIds } from '../../utils/backup'
 
 function computeHintGlows(selected: (number | null)[], hints: number[]): boolean[] {
   return selected.map(function(item) { return item !== null && hints.indexOf(item) >= 0 })
+}
+
+// 把新生成 / 粘贴导入的句子写进 studyData.customSentences。
+//
+// 原先这两个入口只往 this.data.allSentences 里塞，从不落盘，所以用户辛苦生成的内容
+// 一重启就没了。放进 studyData 而不是单独的 storage key，是为了让它一起被
+// "导出备份"带上、并走 utils/backup.ts 的结构校验。
+function persistCustomSentences(items: ISentence[]): void {
+  if (!items.length) return
+  const app = getApp<IAppOption>()
+  const sd = app.globalData.studyData
+  sd.customSentences = [...(sd.customSentences || []), ...items]
+  wx.setStorageSync('studyData', sd)
 }
 
 interface ISentence {
@@ -159,7 +173,26 @@ Page<ISentencesData, ISentencesMethods>({
     } catch (_) {}
 
     this.setData({ scrollHeight: scrollH })
-    const sentences = sentencesData as ISentence[]
+
+    // 静态句子 + 用户自己生成/导入的句子。
+    // 自定义句子原先只进内存（见 doGenerate/doParse），重启就没了；而给它们点的
+    // "已掌握"却会写进 storage，于是留下指向不存在句子的**孤儿 id**——
+    // "已掌握"计数虚高，而且列表里没有那条句子可以取消，永远清不掉。
+    const sd = app.globalData.studyData
+    const custom = (sd.customSentences || []) as ISentence[]
+    const sentences = [...(sentencesData as ISentence[]), ...custom]
+
+    // 顺手把孤儿 id 清掉（只保留真实存在的句子）
+    const existing = new Set(sentences.map(s => s.id))
+    const masteredIds = pruneSentenceIds(sd.masteredSentences || [], existing)
+    const favoriteIds = pruneSentenceIds(sd.favoriteSentenceIds || [], existing)
+    if (masteredIds.length !== (sd.masteredSentences || []).length ||
+        favoriteIds.length !== (sd.favoriteSentenceIds || []).length) {
+      sd.masteredSentences = masteredIds
+      sd.favoriteSentenceIds = favoriteIds
+      wx.setStorageSync('studyData', sd)
+    }
+
     const topics = [...new Set(sentences.map(s => s.topic))]
     topics.unshift('全部')
     const topicCounts: Record<string, number> = {}
@@ -167,20 +200,21 @@ Page<ISentencesData, ISentencesMethods>({
       topicCounts[s.topic] = (topicCounts[s.topic] || 0) + 1
     })
     topics.push('已掌握', '未掌握')
-    topicCounts['已掌握'] = 0
-    topicCounts['未掌握'] = sentences.length
+    // 这里原先写死 0 / 全部数量，导致重进页面"已掌握"胶囊恒显 0。
+    topicCounts['已掌握'] = masteredIds.length
+    topicCounts['未掌握'] = sentences.length - masteredIds.length
 
     this.setData({
       allSentences: sentences,
       filteredSentences: sentences,
       topics,
       topicCounts,
-      masteredIds: app.globalData.studyData.masteredSentences || [],
-      favoriteIds: app.globalData.studyData.favoriteSentenceIds || [],
-      favTexts: sentences.map(s => (app.globalData.studyData.favoriteSentenceIds || []).indexOf(s.id) >= 0 ? '已收藏' : '收藏'),
-      masterTexts: sentences.map(s => (app.globalData.studyData.masteredSentences || []).indexOf(s.id) >= 0 ? '已掌握' : '掌握'),
-      favStatus: sentences.map(s => (app.globalData.studyData.favoriteSentenceIds || []).indexOf(s.id) >= 0),
-      masterStatus: sentences.map(s => (app.globalData.studyData.masteredSentences || []).indexOf(s.id) >= 0),
+      masteredIds,
+      favoriteIds,
+      favTexts: sentences.map(s => favoriteIds.indexOf(s.id) >= 0 ? '已收藏' : '收藏'),
+      masterTexts: sentences.map(s => masteredIds.indexOf(s.id) >= 0 ? '已掌握' : '掌握'),
+      favStatus: sentences.map(s => favoriteIds.indexOf(s.id) >= 0),
+      masterStatus: sentences.map(s => masteredIds.indexOf(s.id) >= 0),
     })
 
     if (options.id) {
@@ -632,6 +666,8 @@ Page<ISentencesData, ISentencesMethods>({
       }))
 
       const allSentences = [...this.data.allSentences, ...newSentences]
+      // 落盘，否则重启就没了
+      persistCustomSentences(newSentences)
       const topics = [...new Set(allSentences.map(s => s.topic))]
       topics.unshift('全部')
       topics.push('已掌握', '未掌握')
@@ -699,6 +735,8 @@ Page<ISentencesData, ISentencesMethods>({
       }))
 
       const allSentences = [...this.data.allSentences, ...newSentences]
+      // 落盘，否则重启就没了
+      persistCustomSentences(newSentences)
       const topics = [...new Set(allSentences.map(s => s.topic))]
       topics.unshift('全部')
       topics.push('已掌握', '未掌握')

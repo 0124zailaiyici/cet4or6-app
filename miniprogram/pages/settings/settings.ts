@@ -1,4 +1,5 @@
 import { getDarkMode, toggleDarkMode } from '../../utils/theme'
+import { mergeStudyData } from '../../utils/backup'
 
 interface ISettingsData {
   listen: number
@@ -95,6 +96,7 @@ Page<ISettingsData, ISettingsMethods>({
             hardSentences: [],
             readingAnswers: {},
             listeningAnswers: {},
+            customSentences: [],
             todayActivity: { date: '', listen: 0, sentence: 0, translation: 0, writing: 0, total: 0 },
             vocabWords: [],
             dailyGoal: { listen: 1, sentence: 5, translation: 1, writing: 1 },
@@ -121,7 +123,14 @@ Page<ISettingsData, ISettingsMethods>({
     const json = JSON.stringify(app.globalData.studyData, null, 2)
     try {
       const fs = wx.getFileSystemManager()
-      const fileName = `cet4_backup_${new Date().toISOString().slice(0, 10)}.txt`
+      // 文件名用**本地日期**。原先用 toISOString()，那是 UTC，中国晚上 8 点以后
+      // 导出的文件名会写成"明天"。
+      const d = new Date()
+      const pad = (n: number) => (n < 10 ? '0' + n : String(n))
+      const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+      // 扩展名必须是 .json：内容是 JSON，而且导入侧只认 .json/.txt。
+      // 原先导出 .txt、导入只认 .json，导致"自己导出的备份自己恢复不了"。
+      const fileName = `cet4_backup_${today}.json`
       const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
       fs.writeFileSync(filePath, json, 'utf-8')
       ;(wx as any).shareFileMessage({ filePath, fileName })
@@ -138,18 +147,46 @@ Page<ISettingsData, ISettingsMethods>({
       type: 'file',
       success: (res) => {
         const file = res.tempFiles[0]
-        if (!file.name.endsWith('.json')) { wx.showToast({ title: '请选择 .json 文件', icon: 'none' }); return }
+        // 兼容历史备份：老版本导出的是 .txt（内容本来就是 JSON），
+        // 所以两种都收，否则用户手里已有的备份仍然恢复不了。
+        const lower = String(file.name || '').toLowerCase()
+        if (!lower.endsWith('.json') && !lower.endsWith('.txt')) {
+          wx.showToast({ title: '请选择 .json 备份文件', icon: 'none' })
+          return
+        }
+
+        let parsed: unknown
         try {
           const fs = wx.getFileSystemManager()
-          const content = fs.readFileSync(file.path, 'utf-8')
-          const data = JSON.parse(content as string)
-          const app = getApp<IAppOption>()
-          app.globalData.studyData = { ...app.globalData.studyData, ...data }
-          wx.setStorageSync('studyData', app.globalData.studyData)
-          wx.showToast({ title: '数据已恢复！', icon: 'success' })
+          parsed = JSON.parse(fs.readFileSync(file.path, 'utf-8') as string)
         } catch (_) {
-          wx.showToast({ title: '文件格式错误', icon: 'none' })
+          wx.showToast({ title: '文件不是有效的 JSON', icon: 'none' })
+          return
         }
+
+        // 逐字段校验后再合并。原先直接 `{...studyData, ...data}`，于是
+        //   - 导入 123 / null 也弹"数据已恢复！"（假成功，什么都没变）
+        //   - 导入 {"dailyGoal":null} 会让设置页下次打开直接崩
+        //   - 导入 {"favoriteSentenceIds":123} 会让例句页崩
+        const app = getApp<IAppOption>()
+        const { data, accepted, rejected } = mergeStudyData(app.globalData.studyData, parsed)
+        if (accepted.length === 0) {
+          wx.showToast({ title: '不是有效的备份文件，未改动数据', icon: 'none' })
+          return
+        }
+        app.globalData.studyData = data
+        wx.setStorageSync('studyData', data)
+        // 导入后本页显示的目标数字要跟着刷新（原先不刷新，用户看到的是导入前的值）
+        // 这里的 || 兜底是防御性的：mergeStudyData 保证 dailyGoal 合法，
+        // 但用户可见的事件处理函数不该有未捕获异常路径。
+        const g = data.dailyGoal || { listen: 1, sentence: 5, translation: 1, writing: 1 }
+        this.setData({ listen: g.listen, sentence: g.sentence, translation: g.translation, writing: g.writing })
+        wx.showToast({
+          title: rejected.length
+            ? `已恢复 ${accepted.length} 项，忽略 ${rejected.length} 项`
+            : `已恢复 ${accepted.length} 项`,
+          icon: 'none',
+        })
       },
     })
   },
