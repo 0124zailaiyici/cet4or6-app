@@ -1,6 +1,6 @@
 import { correctTranslation, checkHealth } from '../../utils/api'
 import translationsData from '../../data/translations'
-import { doCheckIn, getTodayActivity } from '../../utils/checkin'
+import { doCheckIn, getTodayActivity, calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
 import { scoreTranslation, ScorerResult } from '../../utils/scorer'
 
@@ -196,7 +196,10 @@ Page({
 
     /* 今日真实数据 */
     const act = getTodayActivity()
-    const streakDays = (app.globalData.studyData.checkInDates || []).length
+    // 用**连续**打卡天数，不是累计打卡天数（原来用 `checkInDates.length`）。
+    // 断签一次之后仍显示"连续学习 N 天"是错的 —— 统计页的同类问题（M9）已修过，
+    // 这里当时漏了。calcStreak 与统计页共用同一个实现，口径不会漂移。
+    const streakDays = calcStreak(app.globalData.studyData.checkInDates || [])
 
     /* 推荐理由 */
     let todayReason = ''
@@ -233,7 +236,12 @@ Page({
   switchPage(e: any) {
     const p = typeof e === 'string' ? e : e.currentTarget.dataset.page
     if (p === 'practice' && !this.data.currentItem) { wx.showToast({ title: '请先从列表选一题', icon: 'none' }); return }
-    this.setData({ page: p || 'dashboard', result: null, userAnswer: '', wordCount: 0 })
+    // 清 `result` 时必须同时保证 `step` 不停在 'compare'。
+    // 对比页整块由 `wx:if="{{step === 'compare' && result.show}}"` 守卫，
+    // result 一旦清空，'compare' 这一步就**没有任何内容可渲染** ——
+    // 于是"答完题 → 去仪表盘 → 再回答题"会得到一整屏空白（M14）。
+    const nextStep = this.data.step === 'compare' ? 'prepare' : this.data.step
+    this.setData({ page: p || 'dashboard', result: null, userAnswer: '', wordCount: 0, step: nextStep })
   },
 
   enterDetail(e: WechatMiniprogram.TouchEvent) {
@@ -290,26 +298,42 @@ Page({
     const words = scorable ? wordCompare(answer, reference) : []
     const record: ITranslationRecord = { id: currentItem.id, userAnswer: answer, score, dimensions, suggestions, reference, scorable, date: new Date().toISOString().slice(0, 10) }
     const app = getApp<IAppOption>()
-    const records = [...(app.globalData.studyData.translationRecords || []), record] as ITranslationRecord[]
-    app.globalData.studyData.translationRecords = records
-    wx.setStorageSync('studyData', app.globalData.studyData)
-    doCheckIn('translation')
-    const validIds = new Set(this.data.translations.map((t: any) => t.id))
-    const allIds = [...new Set(records.map(r => r.id))].filter(id => validIds.has(id))
-    const doneSet = new Set(allIds)
-    const questionHistory = records.filter(r => r.id === currentItem.id)
-    // 最高/最低/趋势只看**真正评过分**的记录：不计分的 0 分不该拉低历史最低分
-    const hScores = questionHistory.filter(r => (r as any).scorable !== false).map(r => r.score)
-    const histScores = scorable ? [...hScores, score] : hScores
-    this.setData({
-      result: { score, scorable, dimensions, suggestions, reference, show: true },
-      submitting: false, step: 'compare', history: records as ITranslationRecord[], completedIds: allIds, questionHistory,
-      hMax: histScores.length ? Math.max(...histScores) : 0,
-      hMin: histScores.length ? Math.min(...histScores) : 0,
-      hTrend: !scorable || histScores.length < 2 ? 'flat' : (score >= histScores[histScores.length - 2] ? 'up' : 'down'),
-      translations: this.data.translations.map((t: any) => ({ ...t, _done: doneSet.has(t.id) })),
-      words,
-    })
+    try {
+      const records = [...(app.globalData.studyData.translationRecords || []), record] as ITranslationRecord[]
+      app.globalData.studyData.translationRecords = records
+      wx.setStorageSync('studyData', app.globalData.studyData)
+      doCheckIn('translation')
+      const validIds = new Set(this.data.translations.map((t: any) => t.id))
+      const allIds = [...new Set(records.map(r => r.id))].filter(id => validIds.has(id))
+      const doneSet = new Set(allIds)
+      const questionHistory = records.filter(r => r.id === currentItem.id)
+      // 最高/最低/趋势只看**真正评过分**的记录：不计分的 0 分不该拉低历史最低分
+      const hScores = questionHistory.filter(r => (r as any).scorable !== false).map(r => r.score)
+      const histScores = scorable ? [...hScores, score] : hScores
+      this.setData({
+        result: { score, scorable, dimensions, suggestions, reference, show: true },
+        step: 'compare', history: records as ITranslationRecord[], completedIds: allIds, questionHistory,
+        hMax: histScores.length ? Math.max(...histScores) : 0,
+        hMin: histScores.length ? Math.min(...histScores) : 0,
+        hTrend: !scorable || histScores.length < 2 ? 'flat' : (score >= histScores[histScores.length - 2] ? 'up' : 'down'),
+        translations: this.data.translations.map((t: any) => ({ ...t, _done: doneSet.has(t.id) })),
+        words,
+      })
+    } catch (err) {
+      // `wx.setStorageSync` 会因**单键 1MB 上限**抛异常。原来没有 try/finally，
+      // 异常一抛出去 `submitting` 就永远卡在 true：转圈不消失、按钮永久失效、
+      // 而且数据静默没保存（M18）。
+      console.error('[translation] 提交保存失败:', err)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    } finally {
+      // 无论成功还是失败都必须把 submitting 放开 —— 它是按钮的禁用依据
+      this.setData({ submitting: false })
+    }
+    // 报告/仪表盘的数字（pct / levels / todayItems / weakPoints …）只在 loadData 里算，
+    // 提交后必须重算一次，否则整个会话都显示旧数字（M16）。
+    // 放在 try 之外：它失败不该被报成"保存失败"。loadData 不碰 result/step/currentItem，
+    // onLoad/onShow 也调它，重复调用是安全的。
+    try { this.loadData() } catch (_) {}
   },
 
   nextQ() {

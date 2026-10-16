@@ -288,7 +288,13 @@ Page<IWritingData, Record<string, any>>({
     const pats = patternsData as IPattern[]
     const writes = writingsData as IWriting[]
     const patternVisible = pats.map(() => true)
-    const examTypeLabels = writes.map(w => w.prompt.indexOf('真题') > -1 ? '真题' : '模拟')
+    // 判"真题"要用 `source` 字段，**不是**在题干里搜"真题"两个字（M19）。
+    // `prompt` 是英文题干，永远搜不到中文"真题" → 原来 64 条**全部**被标成"四级模拟"。
+    // 实测：59 条 source 形如 "CET-4 2023.06 第1套"，5 条没有 source（看图作文等，标模拟是对的）。
+    // 翻译页看起来像同一个毛病，其实不是：那边 `getTag` 先判 `chinese.length > 80 → 段落`，
+    // 58 条 CET-4 长段落根本走不到"模拟"分支，剩下的真题/模拟文本判据本来就是对的。
+    const examTypeLabels = writes.map(w =>
+      /^CET-4\s*\d{4}/.test(String((w as any).source || '')) ? '真题' : '模拟')
     this.setData({
       patterns: pats, writings: writes, patternVisible, examTypeLabels,
       darkMode: app.globalData.darkMode,
@@ -367,21 +373,33 @@ Page<IWritingData, Record<string, any>>({
     const pattern = this.data.selectedPattern
     if (!text) { wx.showToast({ title: '请输入句子', icon: 'none' }); return }
     if (!pattern) { wx.showToast({ title: '请先选一个句型', icon: 'none' }); return }
+    // 防重入（M17）：下面有 await（AI 调用最长 8 秒），这段时间按钮仍可点。
+    // 双击就会并发跑两遍 —— 弹两次 loading、写两条记录、结果互相覆盖。
+    if (this.data.submitting) return
     this.setData({ submitting: true, showResult: false, result: null })
     wx.showLoading({ title: '评审中...' })
-    let result = scoreSentenceLocal(text, pattern.pattern)
-    result += `\n\n📝 参考例句：\n${pattern.example}\n${pattern.trans}`
-    if (this.data.aiAvailable && this.data.aiEnabled) {
-      try {
-        const res = await Promise.race([
-          teachSentence(pattern.pattern, text),
-          new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
-        ])
-        result = `【使用句型】${pattern.pattern}\n【你的句子】${text}\n\n${res.explanation}`
-      } catch { /* keep local */ }
+    try {
+      let result = scoreSentenceLocal(text, pattern.pattern)
+      result += `\n\n📝 参考例句：\n${pattern.example}\n${pattern.trans}`
+      if (this.data.aiAvailable && this.data.aiEnabled) {
+        try {
+          const res = await Promise.race([
+            teachSentence(pattern.pattern, text),
+            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
+          ])
+          result = `【使用句型】${pattern.pattern}\n【你的句子】${text}\n\n${res.explanation}`
+        } catch { /* keep local */ }
+      }
+      this.setData({ showResult: true, result, userSentence: '', sentenceWordCount: 0 })
+    } catch (err) {
+      console.error('[writing] 句子评审失败:', err)
+      wx.showToast({ title: '评审失败，请重试', icon: 'none' })
+    } finally {
+      // 必须放 finally：中途抛异常时 loading 不消失、submitting 卡在 true，
+      // 按钮就永久失效了（M18）
+      wx.hideLoading()
+      this.setData({ submitting: false })
     }
-    this.setData({ showResult: true, result, userSentence: '', sentenceWordCount: 0 })
-    wx.hideLoading(); this.setData({ submitting: false })
   },
 
   /* ══ Tab 1: 中英写作助手 ══ */
@@ -568,41 +586,53 @@ Page<IWritingData, Record<string, any>>({
     const reference = this.data.currentWriting && this.data.currentWriting.reference || ''
     const keywords = this.data.writingKeywords || []
     if (!text) { wx.showToast({ title: '请输入作文', icon: 'none' }); return }
+    // 防重入（M17）：理由同 submitSentence
+    if (this.data.submitting) return
     this.setData({ submitting: true, showResult: false, result: null })
     wx.showLoading({ title: '评审中...' })
-    let local = scoreWritingLocal(text, reference)
-    let score = local.score, dimensions = local.dimensions, suggestions = local.suggestions, ref = reference
-    if (this.data.aiAvailable && this.data.aiEnabled) {
-      try {
-        const ai = await Promise.race([
-          correctWriting(prompt, text),
-          new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
-        ])
-        if (ai.dimensions) dimensions = ai.dimensions
-        if (ai.suggestions) suggestions = ai.suggestions
-        if (ai.reference) ref = ai.reference
-        if (ai.score) score = Math.round((score + ai.score) / 2)
-      } catch { /* keep local */ }
+    try {
+      let local = scoreWritingLocal(text, reference)
+      let score = local.score, dimensions = local.dimensions, suggestions = local.suggestions, ref = reference
+      if (this.data.aiAvailable && this.data.aiEnabled) {
+        try {
+          const ai = await Promise.race([
+            correctWriting(prompt, text),
+            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
+          ])
+          if (ai.dimensions) dimensions = ai.dimensions
+          if (ai.suggestions) suggestions = ai.suggestions
+          if (ai.reference) ref = ai.reference
+          // 不能写 `if (ai.score)`：AI 返回 0 分时会被当成"没返回"，本地分被静默忽略
+          if (typeof ai.score === 'number' && ai.score > 0) score = Math.round((score + ai.score) / 2)
+        } catch { /* keep local */ }
+      }
+      const parsed = parseReference(ref)
+      let resultText = `评分：${score}分\n\n内容：${dimensions.content}分\n结构：${dimensions.structure}分\n语言：${dimensions.language}分\n\n修改建议：\n${suggestions}\n`
+      const usedKeywords: string[] = []
+      for (const kw of keywords) {
+        if (text.toLowerCase().includes(kw)) usedKeywords.push(kw)
+      }
+      if (usedKeywords.length > 0) resultText += `\n📌 关键词使用：✅ ${usedKeywords.join('、')}\n`
+      else if (keywords.length > 0) resultText += `\n📌 关键词提示：${keywords.slice(0, 5).join('、')}\n`
+      resultText += `\n📖 范文拆解\n${'-'.repeat(20)}\n`
+      for (const sec of parsed) {
+        resultText += `\n【${sec.label}】\n${sec.text}\n${sec.note}\n`
+      }
+      this.setData({ showResult: true, result: resultText })
+      const app = getApp<IAppOption>()
+      const records = app.globalData.studyData.writingRecords
+      records.push({ id: Date.now(), score, date: new Date().toISOString().slice(0, 10) })
+      wx.setStorageSync('studyData', app.globalData.studyData)
+      doCheckIn('writing')
+    } catch (err) {
+      // `wx.setStorageSync` 会因**单键 1MB 上限**抛异常。原来没有 try/finally，
+      // 异常一抛出去 loading 不消失、按钮永久失效，而且作文**静默没保存**（M18）。
+      console.error('[writing] 作文提交保存失败:', err)
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    } finally {
+      wx.hideLoading()
+      this.setData({ submitting: false })
     }
-    const parsed = parseReference(ref)
-    let resultText = `评分：${score}分\n\n内容：${dimensions.content}分\n结构：${dimensions.structure}分\n语言：${dimensions.language}分\n\n修改建议：\n${suggestions}\n`
-    const usedKeywords: string[] = []
-    for (const kw of keywords) {
-      if (text.toLowerCase().includes(kw)) usedKeywords.push(kw)
-    }
-    if (usedKeywords.length > 0) resultText += `\n📌 关键词使用：✅ ${usedKeywords.join('、')}\n`
-    else if (keywords.length > 0) resultText += `\n📌 关键词提示：${keywords.slice(0, 5).join('、')}\n`
-    resultText += `\n📖 范文拆解\n${'-'.repeat(20)}\n`
-    for (const sec of parsed) {
-      resultText += `\n【${sec.label}】\n${sec.text}\n${sec.note}\n`
-    }
-    this.setData({ showResult: true, result: resultText })
-    const app = getApp<IAppOption>()
-    const records = app.globalData.studyData.writingRecords
-    records.push({ id: Date.now(), score, date: new Date().toISOString().slice(0, 10) })
-    wx.setStorageSync('studyData', app.globalData.studyData)
-    doCheckIn('writing')
-    wx.hideLoading(); this.setData({ submitting: false })
   },
 
   toggleAi() {

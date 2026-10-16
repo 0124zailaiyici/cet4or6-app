@@ -134,10 +134,25 @@ Page<IExamData, IExamMethods>({
   },
 
   computeTakenSets(sets: IExamSet[]): Record<string, boolean> {
-    const ra = getApp<IAppOption>().globalData.studyData.readingAnswers || {}
+    const sd = getApp<IAppOption>().globalData.studyData
+    const la = (sd.listeningAnswers || {}) as Record<number, Record<string, unknown>>
     const result: Record<string, boolean> = {}
     for (const set of sets) {
-      result[set.id] = set.readingIds.some((rid: number) => (ra[rid] as any || {}).submitted)
+      // 判据是**听力记录上的 `submitted`**，不是阅读记录上的（M11）。
+      //
+      // 阅读记录上的 `submitted` 表示"这一篇提交过"，而**普通阅读练习**也会设它
+      // （packageReading/pages/reading/reading.ts:611）—— 于是只做过阅读练习，
+      // 模拟考列表就显示"已考 ✓"，点进去却是"听力 0/25"。
+      // 听力记录上的 `submitted` / `score` / `totalScore` 只有**模拟考交卷**才会写
+      // （见 submitExam），练习页只写"题号 → 选项下标"的数字键。
+      //
+      // 另外原来用 `set.readingIds.some(...)`，而 2015121 / 2020071 的阅读篇目数是 0，
+      // `[].some()` 恒为 false —— 这两套**永远**标不上"已考"，考完也拿不到
+      // "查看答题"/"清除"。改用听力记录后这两套也正常了（M13）。
+      //
+      // 兼容：旧版本交卷时写的就是同一个位置，所以以前考过的套仍然显示"已考"。
+      const rec = set.listeningId ? la[set.listeningId] : undefined
+      result[set.id] = !!(rec && rec.submitted === true)
     }
     return result
   },

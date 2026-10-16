@@ -7,7 +7,7 @@
   <view class="card">
     <view class="row">
       <view class="r-left"><text class="icon">🌅</text><text class="label">晨间听力</text></view>
-      <view class="sub {{morningSub ? 'on' : ''}}" catchtap="toggleMorning">{{morningSub ? '✓ 已订阅' : '订阅'}}</view>
+      <view class="sub {{morningSub ? 'on' : ''}}" catchtap="toggleMorning">{{morningSub ? (pushAvailable ? '✓ 已订阅' : '✓ 已记录') : '订阅'}}</view>
     </view>
     <view class="times">
       <view class="t {{morningTime === t ? 'on' : ''}}" wx:for="{{morningTimes}}" wx:key="*this" data-time="{{item}}" catchtap="setMorningTime">{{item}}</view>
@@ -18,7 +18,7 @@
   <view class="card">
     <view class="row">
       <view class="r-left"><text class="icon">🌙</text><text class="label">晚间复习</text></view>
-      <view class="sub {{eveningSub ? 'on' : ''}}" catchtap="toggleEvening">{{eveningSub ? '✓ 已订阅' : '订阅'}}</view>
+      <view class="sub {{eveningSub ? 'on' : ''}}" catchtap="toggleEvening">{{eveningSub ? (pushAvailable ? '✓ 已订阅' : '✓ 已记录') : '订阅'}}</view>
     </view>
     <view class="times">
       <view class="t {{eveningTime === t ? 'on' : ''}}" wx:for="{{eveningTimes}}" wx:key="*this" data-time="{{item}}" catchtap="setEveningTime">{{item}}</view>
@@ -29,12 +29,13 @@
   <view class="card">
     <view class="row">
       <view class="r-left"><text class="icon">📊</text><text class="label">学习周报</text></view>
-      <view class="sub {{weeklySub ? 'on' : ''}}" catchtap="toggleWeekly">{{weeklySub ? '✓ 已订阅' : '订阅'}}</view>
+      <view class="sub {{weeklySub ? 'on' : ''}}" catchtap="toggleWeekly">{{weeklySub ? (pushAvailable ? '✓ 已订阅' : '✓ 已记录') : '订阅'}}</view>
     </view>
     <text class="hint">每周日晚 21:00 推送本周学习总结</text>
   </view>
 
   <view class="tip">
-    <text class="tip-t">💡 提醒将通过微信服务通知推送，请确保已开启通知权限</text>
+    <text class="tip-t" wx:if="{{pushAvailable}}">💡 提醒将通过微信服务通知推送，请确保已开启通知权限</text>
+    <text class="tip-t" wx:else>⚠️ 你的偏好已保存在本机，但微信服务通知还没接上：需要先在公众平台申请订阅消息模板，把模板 ID 填进 reminder.ts 的 SUBSCRIBE_TEMPLATE_ID，到点才会真的推送。</text>
   </view>
 </view>
