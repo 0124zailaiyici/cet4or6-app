@@ -6,6 +6,8 @@ interface IQItem {
   answer: number
 }
 
+let guideTimer: number | null = null
+
 Page({
   data: {
     step: 0,
@@ -46,7 +48,8 @@ Page({
     answered[step] = oi
     this.setData({ answered, showingResult: true })
 
-    setTimeout(() => {
+    if (guideTimer) clearTimeout(guideTimer)
+    guideTimer = setTimeout(() => {
       if (step < this.data.questions.length - 1) {
         this.setData({ step: this.data.step + 1, showingResult: false })
       } else {
@@ -60,6 +63,10 @@ Page({
         this.setData({ step: 99, showingResult: false, resultEmoji: r.emoji, resultTitle: r.title, resultDesc: r.desc, resultCorrect: correctCount })
       }
     }, 800)
+  },
+
+  onUnload() {
+    if (guideTimer) { clearTimeout(guideTimer); guideTimer = null }
   },
 
   finish() {

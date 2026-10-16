@@ -150,7 +150,7 @@ Page({
     submitting: false, aiAvailable: false, aiEnabled: wx.getStorageSync('translationAiEnabled') !== false,
     darkMode: false, wordCount: 0, pct: 0, ringDeg: 0, todayCount: 0, streakDays: 0,
     levels: [] as { total: number; done: number; pct: number }[],
-    hMax: 0, hMin: 0, hTrend: 'up', favIds: (wx.getStorageSync('translationFavIds') || []) as number[],
+    hMax: 0, hMin: 0, favIds: (wx.getStorageSync('translationFavIds') || []) as number[],
     words: [] as { word: string; ok: boolean }[],
     showHints: false,
     todayItem: null as any, todayItems: [] as any[], todayReason: '',
@@ -315,7 +315,6 @@ Page({
         step: 'compare', history: records as ITranslationRecord[], completedIds: allIds, questionHistory,
         hMax: histScores.length ? Math.max(...histScores) : 0,
         hMin: histScores.length ? Math.min(...histScores) : 0,
-        hTrend: !scorable || histScores.length < 2 ? 'flat' : (score >= histScores[histScores.length - 2] ? 'up' : 'down'),
         translations: this.data.translations.map((t: any) => ({ ...t, _done: doneSet.has(t.id) })),
         words,
       })

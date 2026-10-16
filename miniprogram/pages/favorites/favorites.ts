@@ -62,7 +62,11 @@ Page<IFavoritesData, IFavoritesMethods>({
     const favSentences = all
       .filter(s => idSet.has(s.id))
       .reverse()
-      .map(s => ({ ...s, mastered: masteredSet.has(s.id) }))
+      // `_key` 是给 WXML 的 wx:key 用的：**wx:key 不求值表达式**，
+// 原来写的 `wx:key="passageId + '-' + sentenceIndex"` 等于没写；
+// 而且 ISentence 上根本没有 passageId/sentenceIndex（那是 IHardSentence 的字段），
+// 所以那个 key 是双重无效的。句子 id 本身就是唯一的，直接用它。
+      .map(s => ({ ...s, mastered: masteredSet.has(s.id), _key: 's' + s.id }))
 
     this.setData({
       favSentences,

@@ -614,9 +614,15 @@ Page<IWritingData, Record<string, any>>({
       }
       if (usedKeywords.length > 0) resultText += `\n📌 关键词使用：✅ ${usedKeywords.join('、')}\n`
       else if (keywords.length > 0) resultText += `\n📌 关键词提示：${keywords.slice(0, 5).join('、')}\n`
-      resultText += `\n📖 范文拆解\n${'-'.repeat(20)}\n`
-      for (const sec of parsed) {
-        resultText += `\n【${sec.label}】\n${sec.text}\n${sec.note}\n`
+      // 参考范文为空时**不要**打出一个空标题 + 分隔线（59/64 篇的 reference 是空的，
+      // 原来用户会看到一个"📖 范文拆解"下面什么都没有，像是页面坏了）。
+      if (parsed.length > 0) {
+        resultText += `\n📖 范文拆解\n${'-'.repeat(20)}\n`
+        for (const sec of parsed) {
+          resultText += `\n【${sec.label}】\n${sec.text}\n${sec.note}\n`
+        }
+      } else {
+        resultText += `\n📖 范文拆解\n${'-'.repeat(20)}\n（本篇暂无参考范文，可先看上面的修改建议）\n`
       }
       this.setData({ showResult: true, result: resultText })
       const app = getApp<IAppOption>()

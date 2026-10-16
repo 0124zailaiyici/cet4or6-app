@@ -179,9 +179,9 @@ Page({
 })
 
 function fmtBPassage(text: string): { letter: string; text: string }[] {
-  const parts = text.split(/(?=[A-N][)）])/g)
+  const parts = text.split(/(?=[A-Z][)）])/g)
   return parts.filter(Boolean).map(p => {
-    const m = p.match(/^([A-N][)）])/)
+    const m = p.match(/^([A-Z][)）])/)
     return m ? { letter: m[1].replace(/[)）]/, ''), text: p.slice(m[0].length).trim() } : { letter: '', text: p.trim() }
   })
 }
