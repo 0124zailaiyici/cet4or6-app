@@ -1,4 +1,4 @@
-import { correctTranslation, checkHealth } from '../../utils/api'
+import { correctTranslation, checkHealth, pickDims, pickStr, TRANSLATION_DIMS } from '../../utils/api'
 import translationsData from '../../data/translations'
 import { doCheckIn, getTodayActivity, calcStreak } from '../../utils/checkin'
 import { applyTheme, getDarkMode } from '../../utils/theme'
@@ -279,9 +279,15 @@ Page({
     if (this.data.aiAvailable && this.data.aiEnabled) {
       try {
         const ai = await Promise.race([correctTranslation(currentItem.chinese, answer), new Promise<never>((_, r) => setTimeout(() => r(new Error('timeout')), 8000))])
-        if (ai.dimensions) dimensions = ai.dimensions
-        if (ai.suggestions) suggestions = ai.suggestions
-        if (ai.reference) reference = ai.reference
+        // ⚠️ 三个字段都必须**归一化**后再采信，不能 `if (ai.x)` 就直接赋值：
+        // 坏形状一旦存进 storage，会在**下次启动**的校验里被静默丢掉，
+        // 用户的一条翻译记录就凭空消失了（详见 utils/api.ts 里 pickDims 的说明）。
+        const aiDim = pickDims(ai.dimensions, TRANSLATION_DIMS)
+        if (aiDim) dimensions = aiDim
+        const aiSug = pickStr(ai.suggestions)
+        if (aiSug) suggestions = aiSug
+        const aiRef = pickStr(ai.reference)
+        if (aiRef) reference = aiRef
         // 注意：不要写 `if (ai.score)` —— AI 给 0 分也是有效分数，真值判断会把它当"没给分"
         if (typeof ai.score === 'number' && ai.score > 0) {
           score = !scorable

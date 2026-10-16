@@ -401,9 +401,62 @@ section('9. H7 旧键空间迁移：不确定的搬进保管箱，不猜、不�
     '再启动一次，listeningAnswers 不变（幂等）');
 }
 
+// ---------------------------------------------------------------- 10. AI 形状不符
+// 这一段必须 await（translation.submit 是 async），所以和收尾一起放进 async 块。
+;(async () => {
+section('10. AI 返回的形状不符时，不许把坏形状存进 storage（否则下次启动被静默丢掉）');
+{
+  // 桩：故意返回**错形状** —— 把作文的三项冒充翻译的四项、suggestions 是数字、
+  // reference 是对象。页面若只判 `if (ai.x)` 就会把这些原样存下来。
+  const badApi = {
+    checkHealth: async () => ({ apiKey: true }),
+    correctTranslation: async () => ({
+      score: 88,
+      dimensions: { content: 80, structure: 70, language: 60 },
+      suggestions: 12345,
+      reference: { oops: true },
+    }),
+  };
+  const realTimeout = global.setTimeout;
+  global.setTimeout = () => 0;   // 别让 8 秒超时定时器把门禁拖住
+  const scorerMod = loadDefault(path.join(root, 'miniprogram/utils/scorer.ts'), app, wx)
+  // 就地加载：第 1 节里的 checkin 是**块作用域**的，这里看不到
+  const checkinMod = loadDefault(path.join(root, 'miniprogram/utils/checkin.ts'), app, wx);
+  const backupMod = loadDefault(path.join(root, 'miniprogram/utils/backup.ts'), app, wx);
+  wx.showLoading = () => {}; wx.hideLoading = () => {};
+  const page = loadPage('pages/translation/translation.ts', {
+    'utils/api': badApi, 'utils/theme': theme, 'utils/checkin': checkinMod,
+    'data/translations': translations, 'utils/scorer': scorerMod,
+  }, wx, app);
+  page.onLoad.call(page, {});
+  const item = page.data.translations.find((t) => t.scorable !== false) || page.data.translations[0];
+  page.enterDetail.call(page, { currentTarget: { dataset: { id: item.id } } });
+  page.setData({ aiAvailable: true, aiEnabled: true, userAnswer: 'My translation answer here.' });
+  await page.submit.call(page);
+  global.setTimeout = realTimeout;
+  want();
+
+  const recs = sd().translationRecords || [];
+  const rec = recs[recs.length - 1];
+  ok(!!rec, '提交后产生了一条翻译记录');
+  if (rec) {
+    const d = rec.dimensions || {};
+    ok(['vocabulary', 'grammar', 'semantics', 'expression'].every((k) => typeof d[k] === 'number'),
+      'dimensions 仍是**四数字**形状（实测 ' + JSON.stringify(d) + '）—— AI 给错形状时回退本地分');
+    ok(typeof rec.reference === 'string', 'reference 是字符串（AI 给对象时不采信）');
+    ok(typeof rec.suggestions === 'string', 'suggestions 是字符串（AI 给数字时不采信）');
+  }
+  // 端到端：这条记录必须能通过启动净化，不能下次启动被静默丢掉
+  const r = backupMod.sanitizeStudyData(sd());
+  const kept = (r.data.translationRecords || []).length;
+  ok((r.rejected || []).length === 0, '没有任何字段被拒（实测 ' + JSON.stringify(r.rejected) + '）');
+  ok(kept === recs.length, '记录条数没变（' + recs.length + ' → ' + kept + '），不会被静默丢掉');
+}
+
 out.push('');
 out.push('检查项 ' + checks + '，失败 ' + fail.length);
 for (const f of fail) out.push('  FAIL: ' + f);
 fs.writeFileSync(path.join(root, 'tmp', 'verify_sanitizer_roundtrip.txt'), out.join('\n'), 'utf8');
 console.log('written tmp/verify_sanitizer_roundtrip.txt   checks=' + checks + ' failures=' + fail.length);
 process.exit(fail.length ? 1 : 0);
+})();

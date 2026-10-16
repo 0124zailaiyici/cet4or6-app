@@ -1,4 +1,4 @@
-import { teachSentence, correctWriting, checkHealth } from '../../utils/api'
+import { teachSentence, correctWriting, checkHealth, pickDims, pickStr, WRITING_DIMS } from '../../utils/api'
 import { doCheckIn } from '../../utils/checkin'
 import patternsData from '../../data/sentence_patterns'
 import writingsData from '../../data/writings'
@@ -599,9 +599,14 @@ Page<IWritingData, Record<string, any>>({
             correctWriting(prompt, text),
             new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
           ])
-          if (ai.dimensions) dimensions = ai.dimensions
-          if (ai.suggestions) suggestions = ai.suggestions
-          if (ai.reference) ref = ai.reference
+          // 同 translation.ts：先归一化再采信。坏形状会让报告打出
+          // "内容：undefined分"，也不该写进任何持久化路径。
+          const aiDim = pickDims(ai.dimensions, WRITING_DIMS)
+          if (aiDim) dimensions = aiDim
+          const aiSug = pickStr(ai.suggestions)
+          if (aiSug) suggestions = aiSug
+          const aiRef = pickStr(ai.reference)
+          if (aiRef) ref = aiRef
           // 不能写 `if (ai.score)`：AI 返回 0 分时会被当成"没返回"，本地分被静默忽略
           if (typeof ai.score === 'number' && ai.score > 0) score = Math.round((score + ai.score) / 2)
         } catch { /* keep local */ }

@@ -37,6 +37,42 @@ interface WritingResult {
   reference: string
 }
 
+/**
+ * AI 返回值的**形状**归一化 —— 放在这里因为 api.ts 就是"AI 契约"的归属地。
+ *
+ * 为什么必须有：`backup.ts` 的 `isTranslationRecord` 要求 dimensions 里
+ * vocabulary/grammar/semantics/expression **四个都是数字**，`isStr` 要求
+ * suggestions / reference 是字符串。而页面原来只判断 `if (ai.dimensions)` 就采信 ——
+ * AI 一旦回了别的形状（把作文的 content/structure/language 给了翻译、
+ * 数字变成字符串 "85"、字段缺失），坏形状会被**原样存进 storage**，
+ * 然后在**下次启动**的校验里被 recordArray 静默 filter 掉
+ * → 用户的一条翻译记录凭空消失，而且全程没有一句报错。
+ *
+ * 所以在边界上挡住：形状不对返回 null，调用方回退到本地评分。
+ */
+export function pickDims<T extends string>(raw: unknown, keys: readonly T[]): Record<T, number> | null {
+  if (!raw || typeof raw !== 'object') return null
+  const src = raw as Record<string, unknown>
+  const out = {} as Record<T, number>
+  for (const k of keys) {
+    const v = src[k]
+    const n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN)
+    // 缺一个就整体不可信 —— 不拼半份，让调用方回退到本地分
+    if (!isFinite(n)) return null
+    out[k] = Math.max(0, Math.min(100, Math.round(n)))
+  }
+  return out
+}
+
+/** 只接受非空字符串；数字 / 对象 / 空串一律当"没给" */
+export function pickStr(raw: unknown): string | null {
+  return typeof raw === 'string' && raw.trim() !== '' ? raw : null
+}
+
+/** 翻译的四项、作文的三项，与 backup.ts 的校验器一一对应 */
+export const TRANSLATION_DIMS = ['vocabulary', 'grammar', 'semantics', 'expression'] as const
+export const WRITING_DIMS = ['content', 'structure', 'language'] as const
+
 function request<T>(url: string, data: Record<string, unknown>): Promise<T> {
   return new Promise((resolve, reject) => {
     wx.request({

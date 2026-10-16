@@ -158,7 +158,12 @@ const MUTATIONS = {
       '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
       '      app.globalData.studyData.listeningAnswers[pid] = sa'],
   ],
-  // Q2 "已考"判据退回只认 submitted（= 两处判据不一致，按钮会消失）
+  // R1 AI 的 dimensions 不归一化直接采信（= 坏形状会存进 storage，下次启动被丢）
+  r1: [
+    ['miniprogram/pages/translation/translation.ts',
+      '        const aiDim = pickDims(ai.dimensions, TRANSLATION_DIMS)',
+      '        const aiDim: any = ai.dimensions'],
+  ],  // Q2 "已考"判据退回只认 submitted（= 两处判据不一致，按钮会消失）
   q2: [
     ['miniprogram/packageReading/pages/exam/exam.ts',
       '        (rec.submitted !== undefined || rec.score !== undefined || rec.totalScore !== undefined)',
