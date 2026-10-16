@@ -112,6 +112,8 @@ Page<ISettingsData, ISettingsMethods>({
             hardSentences: [],
             readingAnswers: {},
             listeningAnswers: {},
+            writingAnswers: {},
+            translationAnswers: {},
             customSentences: [],
             todayActivity: { date: '', listen: 0, sentence: 0, translation: 0, writing: 0, total: 0 },
             vocabWords: [],

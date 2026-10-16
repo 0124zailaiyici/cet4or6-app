@@ -1,0 +1,314 @@
+// 行为门禁：驱动**真实页面代码**往 studyData 里写数据，然后把结果过一遍
+// sanitizeStudyData，断言**一个字段、一条记录、一个键都不许丢**。
+//
+// 为什么需要它（而不是只靠 verify_schema_coverage.js 的静态扫描）：
+//   app.ts 启动时会把净化结果写回存储，所以净化器丢掉的任何东西都是**永久删除**。
+//   静态扫描只能看"顶层字段名"，看不到**记录内部的形状漂移**——
+//   真实事故就是这么来的：模拟考往 `listeningAnswers` 的一条记录里加
+//   `submitted` / `score` / `totalScore` 记账键，而校验器要求"所有键都是数字"，
+//   于是整条作答被丢弃（用户的听力成绩重启即失）。这只有"真的跑一遍再净化"才抓得住。
+//
+// 覆盖的写入路径（都调用页面真实方法，不是手搓对象）：
+//   checkin.doCheckIn / listening.onOptionTap / exam-listening.select /
+//   exam.submitExam（它会写出"没打开过的篇目"的裸阅读记录）/
+//   exam-writing.save / exam-translation.save / vocab.markKnown /
+//   sentences.toggleFavorite+toggleMaster / dictionary.addToVocab
+const fs = require('fs'), path = require('path');
+const root = path.resolve(__dirname, '..');
+const ts = require(path.join(root, 'node_modules/typescript'));
+fs.mkdirSync(path.join(root, 'tmp'), { recursive: true });
+
+const out = [], fail = [];
+let checks = 0;
+function ok(cond, label) {
+  checks++;
+  if (!cond) fail.push(label);
+  out.push('  ' + (cond ? 'PASS' : 'FAIL') + '  ' + label);
+}
+function section(t) { out.push(''); out.push('=== ' + t + ' ==='); }
+
+function transpile(p) {
+  return ts.transpileModule(fs.readFileSync(p, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+}
+// `require` 只映射确实需要的模块；**遇到没映射的必须抛错**，不能给个默认值糊过去
+// （否则被依赖的模块变成 undefined，测试会静默通过而真实页面崩）。
+function loadModule(p, app, wx) {
+  const m = { exports: {} };
+  const req = (spec) => {
+    if (spec.endsWith('data/synonyms')) return synModule.exports;
+    throw new Error('unmapped require: ' + spec);
+  };
+  new Function('require', 'module', 'exports', 'getApp', 'wx', transpile(p))(
+    req, m, m.exports, () => app || {}, wx || {});
+  return m;
+}
+function loadDefault(p, app, wx) {
+  const m = loadModule(p, app, wx);
+  return m.exports.default !== undefined ? m.exports.default : m.exports;
+}
+// utils/scorer.ts 依赖它（用到**具名导出** buildSynonymMap，所以 shim 必须给整个 exports，
+// 不能只给 default）。先加载出来供上面的 require 使用。
+const synModule = loadModule(path.join(root, 'miniprogram/data/synonyms.ts'));
+function loadPage(rel, map, wx, app) {
+  const js = transpile(path.join(root, 'miniprogram', rel));
+  const req = (s) => { for (const k of Object.keys(map)) if (s.endsWith(k)) return map[k]; throw new Error('unmapped require: ' + s) };
+  let cap = null;
+  new Function('require', 'module', 'exports', 'Page', 'wx', 'getApp', js)(req, { exports: {} }, {}, (c) => { cap = c }, wx, () => app);
+  cap.data = JSON.parse(JSON.stringify(cap.data));
+  cap.setData = function (o) { Object.assign(this.data, o) };
+  return cap;
+}
+
+const backup = loadDefault(path.join(root, 'miniprogram/utils/backup.ts'));
+const listening = loadDefault(path.join(root, 'miniprogram/data/listening.ts'));
+const sentences = loadDefault(path.join(root, 'miniprogram/data/sentences.ts'));
+const writings = loadDefault(path.join(root, 'miniprogram/data/writings.ts'));
+const translations = loadDefault(path.join(root, 'miniprogram/data/translations.ts'));
+const vocabExtracted = loadDefault(path.join(root, 'miniprogram/data/vocab_extracted.ts'));
+
+const storage = {};
+const toasts = [];
+const wx = {
+  getStorageSync: (k) => (k in storage ? storage[k] : ''),
+  setStorageSync: (k, v) => { storage[k] = v },
+  removeStorageSync: (k) => { delete storage[k] },
+  clearStorageSync: () => { for (const k of Object.keys(storage)) delete storage[k] },
+  showToast: (o) => toasts.push(o && o.title), showModal: () => {}, showLoading: () => {}, hideLoading: () => {},
+  navigateTo: () => {}, navigateBack: () => {}, switchTab: () => {}, reLaunch: () => {},
+  getSystemInfoSync: () => ({ statusBarHeight: 20 }), getWindowInfo: () => ({ statusBarHeight: 20 }),
+  createInnerAudioContext: () => ({ play: () => {}, stop: () => {}, destroy: () => {}, onError: () => {} }),
+  request: () => {}, setClipboardData: () => {},
+};
+function emptyStudyData() {
+  return {
+    completedListens: [], masteredSentences: [], translationRecords: [], writingRecords: [],
+    checkInDates: [], favoriteSentenceIds: [], hardSentences: [], readingAnswers: {},
+    listeningAnswers: {}, writingAnswers: {}, translationAnswers: {}, customSentences: [],
+    vocabWords: [], todayActivity: { date: '', listen: 0, sentence: 0, translation: 0, writing: 0, total: 0 },
+    dailyGoal: { listen: 1, sentence: 5, translation: 1, writing: 1 },
+  };
+}
+const app = { globalData: { darkMode: false, examSet: '', examDeadline: 0, studyData: emptyStudyData() } };
+const sd = () => app.globalData.studyData;
+const theme = { applyTheme: () => {}, getDarkMode: () => false };
+const want = () => { storage['studyData'] = app.globalData.studyData };
+
+// ---------------------------------------------------------------- 1. 打卡
+section('1. 打卡 doCheckIn（checkInDates + todayActivity）');
+{
+  const checkin = loadDefault(path.join(root, 'miniprogram/utils/checkin.ts'), app, wx);
+  checkin.doCheckIn('listen');
+  want();
+  ok(sd().checkInDates.length === 1, '打卡写入了 checkInDates');
+  ok(sd().todayActivity.listen === 1, '打卡写入了 todayActivity.listen');
+}
+
+// ---------------------------------------------------------------- 2. 练习模式听力
+section('2. 练习模式听力 onOptionTap（页索引键）');
+{
+  const page = loadPage('pages/listening/listening.ts',
+    { 'data/listening': listening, 'utils/checkin': { doCheckIn: () => {} }, 'utils/theme': theme }, wx, app);
+  page.onLoad.call(page, {});
+  const p = page.data.passages.find((x) => x.qCount > 0);
+  page.enterDetail.call(page, { currentTarget: { dataset: { id: p.id } } });
+  page.onOptionTap.call(page, { currentTarget: { dataset: { i: '0', oi: '0' } } });
+  want();
+  ok(!!sd().listeningAnswers[p.id], '练习作答写进了 listeningAnswers');
+  ok(Object.keys(sd().listeningAnswers[p.id]).length === 1, '写入 1 个答案键');
+}
+
+// ---------------------------------------------------------------- 3. 模拟考听力
+section('3. 模拟考听力 select（题号键）');
+const examSetInfo = (() => {
+  const stats = loadDefault(path.join(root, 'miniprogram/utils/stats.ts'));
+  const sets = [];
+  for (const l of listening) {
+    if (!stats.isAnswerableListening(l)) continue;
+    const m = String(l.title).match(/(\d{4})(\d{2})(\d)/);
+    if (!m) continue;
+    const prefix = m[1] + m[2] + m[3];
+    if (sets.find((x) => x.id === prefix)) continue;
+    sets.push({ id: prefix, listeningId: l.id, readingIds: stats.readingIdsForSet(loadDefault(path.join(root, 'miniprogram/packageReading/data/readings.ts')), prefix) });
+  }
+  sets.sort((a, b) => b.id.localeCompare(a.id));
+  return { sets, stats };
+})();
+{
+  const target = examSetInfo.sets.find((s) => s.readingIds.length >= 4) || examSetInfo.sets[0];
+  app.globalData.examSet = target.id;
+  const page = loadPage('pages/exam/exam-listening/exam-listening.ts',
+    { 'data/listening': listening, 'utils/theme': theme }, wx, app);
+  page.onLoad.call(page, {});
+  page.select.call(page, { currentTarget: { dataset: { qi: '1', oi: '0' } } });
+  want();
+  ok(Object.keys(sd().listeningAnswers[target.listeningId] || {}).length >= 1, '模拟考作答写进了 listeningAnswers');
+}
+
+// ---------------------------------------------------------------- 4. 模拟考交卷
+section('4. 模拟考 submitExam（会产生"没打开过的篇目"的裸阅读记录 + 听力记账键）');
+{
+  const target = examSetInfo.sets.find((s) => s.readingIds.length >= 4);
+  app.globalData.examSet = target.id;
+  const readings = loadDefault(path.join(root, 'miniprogram/packageReading/data/readings.ts'));
+  const page = loadPage('packageReading/pages/exam/exam.ts', {
+    'data/readings': readings,
+    'data/listening': listening,
+    'data/writings': writings,
+    'data/translations': translations,
+    'utils/scorer': loadDefault(path.join(root, 'miniprogram/utils/scorer.ts')),
+    'utils/theme': theme,
+    'utils/stats': examSetInfo.stats,
+  }, wx, app);
+  page.onLoad.call(page, {});
+  const set = page.data.examSets.find((s) => s.id === target.id) || page.data.examSets[0];
+  page.setData({ currentSet: set, phase: 'result' });
+  // 只答一道听力，阅读一篇都不打开 —— 这正是会写裸记录的场景
+  page.submitExam.call(page);
+  want();
+  const bare = Object.keys(sd().readingAnswers).filter((k) => {
+    const r = sd().readingAnswers[k];
+    return r && !r.blankAnswers && r.submitted !== undefined;
+  });
+  ok(bare.length > 0, '交卷确实写出了"没打开过的篇目"的裸阅读记录（共 ' + bare.length + ' 条）');
+  const la = sd().listeningAnswers[set.listeningId];
+  ok(!!la && la.submitted === true, '听力记录里带上了 submitted 记账键');
+  ok(!!la && (la.score !== undefined || la.totalScore !== undefined), '听力记录里带上了 score/totalScore 记账键');
+}
+
+// ---------------------------------------------------------------- 5. 模拟考写作/翻译
+section('5. 模拟考写作/翻译页保存作答');
+{
+  const w = loadPage('pages/exam/exam-writing/exam-writing.ts',
+    { 'data/writings': writings, 'utils/stats': examSetInfo.stats, 'utils/theme': theme }, wx, app);
+  app.globalData.examSet = examSetInfo.sets[0].id;
+  w.onLoad.call(w, {});
+  if (w.data.prompt) {
+    w.setData({ answer: 'This is my essay.' });
+    w.save.call(w);
+    want();
+    ok(Object.keys(sd().writingAnswers).length >= 1, '写作作答写进了 writingAnswers');
+  } else {
+    ok(false, '写作页没取到题目（夹具不对）');
+  }
+
+  const t = loadPage('pages/exam/exam-translation/exam-translation.ts',
+    { 'data/translations': translations, 'utils/stats': examSetInfo.stats, 'utils/theme': theme }, wx, app);
+  t.onLoad.call(t, {});
+  if (t.data.item) {
+    t.setData({ answer: 'My translation.' });
+    t.save.call(t);
+    want();
+    ok(Object.keys(sd().translationAnswers).length >= 1, '翻译作答写进了 translationAnswers');
+  } else {
+    ok(false, '翻译页没取到题目（夹具不对）');
+  }
+}
+
+// ---------------------------------------------------------------- 6. 背词 / 例句 / 词典
+section('6. 背词 markKnown / 例句收藏掌握 / 词典加入');
+{
+  const vocab = loadPage('pages/vocab/vocab.ts', {
+    'data/vocab_extracted': vocabExtracted,
+    'utils/theme': theme,
+    'utils/api': {
+      lookupWord: async () => ({}), aiTranslateWord: async () => ({}),
+      translateTextBatch: async () => ([]), translateText: async () => (''), generateSentence: async () => ([]),
+    },
+  }, wx, app);
+  sd().vocabWords.push({ word: 'abandon', phonetic: '', definition: '', chn: '', source: '', context: '', contextCn: '', audioUrl: '', status: 'new', correctStreak: 0, growth: 0, stars: 0, lastReviewDate: '' });
+  vocab.setData({ gameWord: sd().vocabWords[0], challengeActive: false, tab: 0, searchQuery: '' });
+  const realST = global.setTimeout;
+  global.setTimeout = () => 0;
+  try { vocab.markKnown.call(vocab) } finally { global.setTimeout = realST }
+  want();
+  ok(sd().vocabWords[0].correctStreak === 1, 'markKnown 更新了 vocabWords');
+
+  const st = loadPage('pages/sentences/sentences.ts', {
+    'data/sentences': sentences, 'utils/theme': theme, 'utils/checkin': { doCheckIn: () => {} },
+    'utils/backup': backup,
+    'utils/api': { generateSentence: async () => ([]), parseSentences: async () => ([]) },
+  }, wx, app);
+  st.onLoad.call(st, {});
+  const sid = String(st.data.filteredSentences[0].id);
+  st.toggleFavorite.call(st, { currentTarget: { dataset: { id: sid } } });
+  st.toggleMaster.call(st, { currentTarget: { dataset: { id: sid } } });
+  want();
+  ok(sd().favoriteSentenceIds.length === 1 && sd().masteredSentences.length === 1, '例句收藏/掌握写入了两个 id 列表');
+
+  const dict = loadPage('pages/dictionary/dictionary.ts', {
+    'utils/theme': theme,
+    'utils/api': { lookupWord: async () => ({}), aiFullDict: async () => ({}), checkHealth: async () => ({}) },
+  }, wx, app);
+  dict.setData({ result: { word: 'beta', phonetic: '', chinese: '乙', audio: '', meanings: [] } });
+  dict.addToVocab.call(dict);
+  want();
+  ok(sd().vocabWords.some((x) => x.word === 'beta'), '词典加入单词本写入了 vocabWords');
+}
+
+// ---------------------------------------------------------------- 7. 净化往返
+section('7. 净化往返：App 自己写出来的数据，一个都不许丢');
+{
+  const r = backup.sanitizeStudyData(sd());
+  out.push('  accepted: ' + JSON.stringify(r.accepted));
+  out.push('  rejected: ' + JSON.stringify(r.rejected));
+  out.push('  unknown:  ' + JSON.stringify(r.unknown));
+  ok(r.rejected.length === 0, '没有任何字段被拒（rejected 为空）');
+  const dropped = r.accepted.filter((a) => a.indexOf('丢弃') >= 0);
+  ok(dropped.length === 0, '没有任何字段发生"丢弃 N 项"（实测 ' + JSON.stringify(dropped) + '）');
+  ok(r.unknown.length === 0, '没有出现未声明的字段（实测 ' + JSON.stringify(r.unknown) + '）');
+
+  // 逐字段比对：净化后的值必须和写入的一致（不能只比"字段还在"）。
+  //
+  // 比较前要**按键名归一化**：净化器会按 schema 的顺序重建对象，键序不同不代表内容不同。
+  // 所以先递归排序键名再序列化，这样抓的是"真的少了一个键/值变了"，
+  // 而不是"键的顺序变了"。
+  function canon(v) {
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']'
+    if (v && typeof v === 'object') {
+      return '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}'
+    }
+    const s = JSON.stringify(v)
+    return s === undefined ? 'undefined' : s
+  }
+  const before = canon(sd());
+  const after = canon(r.data);
+  ok(before === after, '净化结果与写入内容**逐键相同**（说明一个键都没丢）');
+  if (before !== after) {
+    out.push('    before: ' + before.slice(0, 700));
+    out.push('    after:  ' + after.slice(0, 700));
+  }
+
+  // 再跑一遍：净化必须是幂等的
+  const twice = backup.sanitizeStudyData(r.data);
+  ok(canon(twice.data) === after, '再净化一次结果不变（幂等）');
+
+  // schema 落后于代码时的兜底：本版本**不认识**的字段必须被原样保留。
+  // 场景：新版本写了新字段、用户回退旧版本；或某个页面偷偷写了未声明字段。
+  // 一旦这里丢掉，app.ts 写回存储就是永久删除 —— 这正是本轮三个数据丢失事故的成因。
+  const future = Object.assign({}, sd(), { someFutureField: { a: 1 }, anotherOne: [1, 2] });
+  const r2 = backup.sanitizeStudyData(future);
+  ok(r2.unknown.indexOf('someFutureField') >= 0 && r2.unknown.indexOf('anotherOne') >= 0,
+    '未声明的字段被识别为 unknown');
+  ok(JSON.stringify(r2.data.someFutureField) === '{"a":1}', '未声明的**对象**字段被原样保留');
+  ok(JSON.stringify(r2.data.anotherOne) === '[1,2]', '未声明的**数组**字段被原样保留');
+  ok(r2.rejected.length === 0, '未声明的字段不会被算成"被拒"（不触发启动写回）');
+}
+
+// ---------------------------------------------------------------- 8. 反向：坏数据仍然会被丢
+section('8. 反向验证：真正的坏数据仍然会被丢掉（净化器没有变成"什么都放行"）');
+{
+  const r = backup.sanitizeStudyData({ checkInDates: 123, dailyGoal: null, favoriteSentenceIds: [1, 'x', 2] });
+  ok(r.rejected.indexOf('checkInDates') >= 0, 'checkInDates 是数字 → 被拒');
+  ok(r.rejected.indexOf('dailyGoal') >= 0, 'dailyGoal 是 null → 被拒');
+  ok(Array.isArray(r.data.favoriteSentenceIds) && r.data.favoriteSentenceIds.length === 2,
+    'favoriteSentenceIds 里的坏元素被丢、好元素保留（[1,"x",2] → 2 项）');
+}
+
+out.push('');
+out.push('检查项 ' + checks + '，失败 ' + fail.length);
+for (const f of fail) out.push('  FAIL: ' + f);
+fs.writeFileSync(path.join(root, 'tmp', 'verify_sanitizer_roundtrip.txt'), out.join('\n'), 'utf8');
+console.log('written tmp/verify_sanitizer_roundtrip.txt   checks=' + checks + ' failures=' + fail.length);
+process.exit(fail.length ? 1 : 0);

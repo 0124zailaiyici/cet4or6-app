@@ -13,14 +13,29 @@
 //
 // 校验策略是"**丢弃坏字段，保留好字段**"，不是"一处坏就整体拒绝"：
 // 备份里一条记录格式不对，不该让用户丢掉整份数据。被丢弃的字段会回报给调用方。
+//
+// ⚠️ 一条硬规则（血的教训，见 LESSONS.md #78）：
+// **不认识的字段必须原样保留，绝不能丢。**
+// 因为 app.ts 启动时会 `{...defaults, ...sanitize(raw).data}` 并把结果**写回存储**，
+// 所以"净化时丢掉某个字段" = "下次启动永久删除这个字段"。曾经因此一次性删掉了
+// 三份用户数据：
+//   * `writingAnswers` / `translationAnswers`：模拟考写作/翻译页写的作答，当时既没在
+//     IStudyData 里声明、也没有校验器，被当成"未知字段"丢掉了
+//   * `listeningAnswers` 里交过卷的那一套：记录里混着 `submitted`/`score`/`totalScore`
+//     几个记账键，而校验器要求**所有键都是数字**，于是整条被丢弃
+//   * 模拟考"没打开过的篇目"写下的裸阅读记录（只有记账字段，没有 blankAnswers/usedFlags）
+// 结论：净化器只能**保守地放宽**，不能激进地收紧；"不认识"和"坏了"必须区别对待
+// （不认识的保留并提示，坏了的才丢）。
 
 export interface ISanitizeResult {
-  /** 只包含通过校验的字段 */
+  /** 只包含通过校验的字段，外加原样保留的未知字段 */
   data: Partial<IStudyData>
   /** 通过的字段名 */
   accepted: string[]
-  /** 被丢弃的字段名（带原因或丢弃项数） */
+  /** 形状不对、被丢弃的字段名（调用方会用默认值补上） */
   rejected: string[]
+  /** 本 App 不认识、但被**原样保留**的字段名（只提示，不丢数据） */
+  unknown: string[]
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && isFinite(v)
@@ -85,23 +100,57 @@ const isVocabWord = (r: Record<string, unknown>) =>
   (r.status === undefined || isStr(r.status)) &&
   (r.correctStreak === undefined || isNum(r.correctStreak))
 
+// 阅读作答记录。
+//
+// **不再要求 `blankAnswers` / `usedFlags` 必须存在**：模拟考对"这次没打开过的篇目"
+// 会写一条只有记账字段的裸记录（`exam.ts:273-278` 的 `{submitted, score, totalScore}`），
+// 要求字段齐全会把整条丢掉 —— 而 app.ts 会把净化结果写回存储，那就是永久删掉
+// 用户的考试记录。现在的策略与数组字段一致：形状不对的**键**丢掉，这条记录本身保留。
+// 页面侧对缺失字段都有兜底（`reading.ts:237-288` 的 `saved && saved.xxx || {}`、
+// `exam.ts:187/256` 的 `|| {}`），所以缺字段不会崩。
 const isReadingAnswer = (x: unknown) => {
   if (!isObj(x)) return false
-  if (!isObj(x.blankAnswers)) return false
-  if (!Array.isArray(x.usedFlags)) return false
-  const blanks = x.blankAnswers as Record<string, unknown>
-  for (const k of Object.keys(blanks)) if (!isStr(blanks[k])) return false
-  if (x.matchAnswers !== undefined) {
-    if (!isObj(x.matchAnswers)) return false
-    for (const k of Object.keys(x.matchAnswers as Record<string, unknown>)) {
-      if (!isStr((x.matchAnswers as Record<string, unknown>)[k])) return false
-    }
+  const rec = x as Record<string, unknown>
+  if (rec.blankAnswers !== undefined) {
+    if (!isObj(rec.blankAnswers)) return false
+    const blanks = rec.blankAnswers as Record<string, unknown>
+    for (const k of Object.keys(blanks)) if (!isStr(blanks[k])) return false
   }
-  if (x.cAnswers !== undefined) {
-    if (!isObj(x.cAnswers)) return false
-    for (const k of Object.keys(x.cAnswers as Record<string, unknown>)) {
-      if (!isStr((x.cAnswers as Record<string, unknown>)[k])) return false
+  for (const field of ['matchAnswers', 'cAnswers']) {
+    const m = rec[field]
+    if (m === undefined) continue
+    if (!isObj(m)) return false
+    const mm = m as Record<string, unknown>
+    for (const k of Object.keys(mm)) if (!isStr(mm[k])) return false
+  }
+  if (rec.usedFlags !== undefined && !Array.isArray(rec.usedFlags)) return false
+  return true
+}
+
+// 听力作答记录（题号 → 选项下标）。
+//
+// 记录里除了答案，模拟考还会塞进几个**记账键**：`submitted` / `score` / `totalScore`
+// （见 `exam.ts:296-300`）。原先要求"所有键都是数字"，于是**交过卷的那一套整条被丢弃**
+// —— 用户的模拟考听力成绩重启即失。现在只严格校验答案键，记账键按已知形状放行，
+// 其它不认识的键也保留（不认识 ≠ 坏了）。
+const isListeningAnswer = (x: unknown) => {
+  if (!isObj(x)) return false
+  const rec = x as Record<string, unknown>
+  for (const k of Object.keys(rec)) {
+    const val = rec[k]
+    if (isFinite(Number(k))) {
+      if (!isNum(val)) return false
+      continue
     }
+    if (k === 'submitted') {
+      if (typeof val !== 'boolean') return false
+      continue
+    }
+    if (k === 'score' || k === 'totalScore') {
+      if (!isNum(val)) return false
+      continue
+    }
+    // 不认识的记账键：保留，不因为多了一个键就丢掉整条作答
   }
   return true
 }
@@ -129,23 +178,35 @@ const VALIDATORS: { [field: string]: (v: unknown) => { value: unknown; dropped?:
   vocabWords: (v) => recordArray(v, isVocabWord),
   customSentences: (v) => recordArray(v, isCustomSentence),
   readingAnswers: (v) => numKeyedRecord(v, isReadingAnswer),
-  listeningAnswers: (v) =>
-    numKeyedRecord(v, (x): x is Record<number, number> => {
-      if (!isObj(x)) return false
-      return Object.keys(x).every((k) => isFinite(Number(k)) && isNum((x as Record<string, unknown>)[k]))
-    }),
+  listeningAnswers: (v) => numKeyedRecord(v, isListeningAnswer),
+  // 模拟考写作/翻译页写的作答（`exam-writing.ts:44` / `exam-translation.ts:44`）。
+  // 这两个字段原先**既没在 IStudyData 里声明、也没有校验器**，于是被当成"未知字段"
+  // 丢掉 —— 用户写的作文和翻译重启即失。现在补上声明与校验器。
+  // 键是题目 id（数字），值是用户输入（字符串）。
+  writingAnswers: (v) => numKeyedRecord<string>(v, isStr),
+  translationAnswers: (v) => numKeyedRecord<string>(v, isStr),
   dailyGoal: (v) => (isDailyGoal(v) ? { value: v } : null),
   todayActivity: (v) => (isTodayActivity(v) ? { value: v } : null),
 }
+
+/**
+ * schema 覆盖的字段名清单。
+ *
+ * 导出它是为了让门禁 `tools/verify_schema_coverage.js` 能拿它和"代码里实际写入
+ * studyData 的字段"做比对：**schema 一旦落后于代码，就会静默删用户数据**
+ * （见文件头注释里那三次事故），所以这条必须由机器守着，不能靠人记得同步。
+ */
+export const STUDY_DATA_FIELDS: string[] = Object.keys(VALIDATORS)
 
 /** 校验一份（可能来自备份文件的）studyData，只保留形状正确的字段。 */
 export function sanitizeStudyData(raw: unknown): ISanitizeResult {
   const data: Record<string, unknown> = {}
   const accepted: string[] = []
   const rejected: string[] = []
+  const unknown: string[] = []
 
   if (!isObj(raw)) {
-    return { data: {}, accepted, rejected: ['(整份数据不是对象)'] }
+    return { data: {}, accepted, rejected: ['(整份数据不是对象)'], unknown }
   }
 
   for (const field of Object.keys(VALIDATORS)) {
@@ -156,18 +217,24 @@ export function sanitizeStudyData(raw: unknown): ISanitizeResult {
     accepted.push(out.dropped ? field + '(丢弃 ' + out.dropped + ' 项)' : field)
   }
 
-  // 备份里出现了本 App 不认识的字段：不算错，但也不写进去。
+  // 本 App 不认识的字段：**原样保留**（只记进 unknown 供提示）。
+  //
+  // 这里绝对不能 `continue`。调用方（app.ts / settings.importData）会把净化结果写回
+  // 存储，所以"不认识的字段不写进去" = "下次启动永久删除"。踩过的坑见文件头注释。
+  // "不认识"只说明这份 schema 落后于代码，不说明数据坏了。
   for (const field of Object.keys(raw)) {
-    if (!(field in VALIDATORS)) rejected.push(field + '(未知字段)')
+    if (field in VALIDATORS) continue
+    data[field] = (raw as Record<string, unknown>)[field]
+    unknown.push(field)
   }
 
-  return { data: data as Partial<IStudyData>, accepted, rejected }
+  return { data: data as Partial<IStudyData>, accepted, rejected, unknown }
 }
 
 /** 把校验过的数据合并到现有 studyData 上，返回完整对象。 */
-export function mergeStudyData(base: IStudyData, raw: unknown): { data: IStudyData; accepted: string[]; rejected: string[] } {
+export function mergeStudyData(base: IStudyData, raw: unknown): { data: IStudyData; accepted: string[]; rejected: string[]; unknown: string[] } {
   const r = sanitizeStudyData(raw)
-  return { data: { ...base, ...r.data }, accepted: r.accepted, rejected: r.rejected }
+  return { data: { ...base, ...r.data }, accepted: r.accepted, rejected: r.rejected, unknown: r.unknown }
 }
 
 /** 句子 id 的清理：删掉指向不存在句子的孤儿 id。 */

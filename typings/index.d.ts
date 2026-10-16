@@ -21,6 +21,17 @@ interface IStudyData {
   hardSentences: { passageId: number; sentenceIndex: number; text: string; passageTitle: string }[]
   readingAnswers: Record<number, { blankAnswers: Record<string, string>; usedFlags: boolean[]; matchAnswers?: Record<number, string>; cAnswers?: Record<number, string> }>
   listeningAnswers: Record<number, Record<number, number>>
+  /**
+   * 模拟考写作页的作答（题目 id → 用户输入）。
+   *
+   * 这两个字段原先只以 `(studyData as any).writingAnswers` 的形式存在，
+   * **既没在这里声明、也没在 utils/backup.ts 的 VALIDATORS 里**，于是被启动校验
+   * 当成"未知字段"丢掉 —— 用户写的作文和翻译重启即失。声明成**必填**，
+   * 这样以后新增构造 studyData 的地方，编译器都会逼你补上。
+   */
+  writingAnswers: Record<number, string>
+  /** 模拟考翻译页的作答（题目 id → 用户输入） */
+  translationAnswers: Record<number, string>
   customSentences: ICustomSentence[]
   dailyGoal: {
     listen: number

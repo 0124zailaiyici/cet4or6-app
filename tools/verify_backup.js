@@ -128,7 +128,14 @@ say('=== A. sanitizeStudyData（导入校验的核心）===');
   const r4 = backupUtil.sanitizeStudyData({ checkInDates: ['2026-01-01'], dailyGoal: null, bogus: 1 });
   ok(r4.accepted.includes('checkInDates'), '同一份备份里合法的 checkInDates 被保留');
   ok(r4.rejected.some((x) => x.indexOf('dailyGoal') === 0), '同一次里非法的 dailyGoal 被丢弃');
-  ok(r4.rejected.some((x) => x.indexOf('bogus') === 0), '未知字段被丢弃且不算错');
+  // ⚠️ 这条期望**被改过**，因为原来的期望是错的：
+  // 原断言是"未知字段被丢弃且不算错"，而"丢弃未知字段"正是本轮三个数据丢失事故的元凶
+  // ——app.ts 会把净化结果写回存储，所以丢掉 = 永久删除。
+  // 正确策略是"不认识 ≠ 坏了"：原样保留、只记进 unknown 提示，且不算成 rejected
+  // （rejected 非空会触发启动写回，那是破坏性的一步）。
+  ok(r4.data.bogus === 1, '未知字段被**原样保留**（不能丢：写回存储就是删数据）');
+  ok(r4.unknown.some((x) => x.indexOf('bogus') === 0), '未知字段被记进 unknown 供提示');
+  ok(!r4.rejected.some((x) => x.indexOf('bogus') === 0), '未知字段不算成 rejected（不触发启动写回）');
 
   // 数组里坏元素只丢元素，不丢整段
   const r5 = backupUtil.sanitizeStudyData({ checkInDates: ['2026-01-01', 7, null, '2026-01-02'] });

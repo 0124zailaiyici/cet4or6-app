@@ -136,6 +136,28 @@ const MUTATIONS = {
       "    if (sw) {\n      sw.correctStreak = 0\n      sw.status = 'review'\n      sw.lastReviewDate = today\n    }",
       "    if (sw) {\n      sw.correctStreak = sw.correctStreak + 1\n      sw.status = sw.correctStreak >= 3 ? 'master' : 'learning'\n      sw.stars = Math.min(3, sw.stars + 1)\n      sw.lastReviewDate = today\n    }"],
   ],
+  // S1 schema 落后于代码：删掉 writingAnswers 的校验器（= 原事故）
+  s1: [
+    ['miniprogram/utils/backup.ts', '  writingAnswers: (v) => numKeyedRecord<string>(v, isStr),\n', ''],
+  ],
+  // S2 听力记录的记账键：改回"所有键都必须是数字"（= 整条作答被丢）
+  s2: [
+    ['miniprogram/utils/backup.ts',
+      '  listeningAnswers: (v) => numKeyedRecord(v, isListeningAnswer),',
+      '  listeningAnswers: (v) => numKeyedRecord(v, (x) => isObj(x) && Object.keys(x).every((k) => isFinite(Number(k)) && isNum((x as Record<string, unknown>)[k]))),'],
+  ],
+  // S3 阅读记录：改回要求 blankAnswers/usedFlags 必须存在（= 裸记录被丢）
+  s3: [
+    ['miniprogram/utils/backup.ts',
+      '  if (rec.blankAnswers !== undefined) {',
+      '  if (rec.blankAnswers === undefined) return false\n  if (rec.usedFlags === undefined) return false\n  if (rec.blankAnswers !== undefined) {'],
+  ],
+  // S4 未知字段策略：改回"丢弃未知字段"（= app.ts 写回时永久删除）
+  s4: [
+    ['miniprogram/utils/backup.ts',
+      '    data[field] = (raw as Record<string, unknown>)[field]\n    unknown.push(field)',
+      "    rejected.push(field + '(未知字段)')\n    void 0"],
+  ],
 };
 
 const edits = MUTATIONS[which];
