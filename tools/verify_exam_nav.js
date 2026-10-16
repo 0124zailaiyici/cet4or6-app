@@ -228,6 +228,46 @@ section('5. H4 + M12 模拟考总分：评不了分 / 没这道题，就不该�
   }
 }
 
+// ---------------------------------------------------------------- 6. 清除记录不许删练习作答
+section('6. 清除记录（clearExam）不许连带删掉练习模式的阅读作答');
+{
+  const page = newExamPage();
+  page.onLoad.call(page, {});
+  const sets = page.data.examSets;
+  const set = sets.find((s) => s.readingIds.length > 0 && s.listeningId) || sets[0];
+  const sd = app.globalData.studyData;
+
+  // 造一份"练习模式做过"的阅读作答（练习页 reading.ts:611 写的就是这个形状）
+  // 和一份"模拟考交过卷"的听力记录（只有交卷才写 submitted/score/totalScore）
+  const rid = set.readingIds[0];
+  sd.readingAnswers[rid] = {
+    blankAnswers: {}, usedFlags: {}, matchAnswers: {}, cAnswers: { 0: 'B' }, submitted: true,
+  };
+  const practiceSnapshot = JSON.stringify(sd.readingAnswers[rid]);
+  sd.listeningAnswers[set.listeningId] = { 1: 0, 2: 1, submitted: true, score: 5, totalScore: 25 };
+  page.setData({ examSets: sets, _takenSets: page.computeTakenSets(sets) });
+  ok(page.data._takenSets[set.id] === true, '前置：本套此时显示"已考"');
+
+  // 让 wx.showModal 的桩直接走 confirm 分支，并记下确认框文案
+  let modalText = '';
+  const savedModal = wx.showModal;
+  wx.showModal = (o) => { modalText = (o && o.content) || ''; if (o && o.success) o.success({ confirm: true, cancel: false }) };
+  page.clearExam.call(page, { currentTarget: { dataset: { setId: set.id } } });
+  wx.showModal = savedModal;
+
+  ok(sd.readingAnswers[rid] !== undefined,
+    '**练习模式的阅读作答活下来了**（原来这里有 delete ra[rid]，静默删掉用户练习记录）');
+  ok(JSON.stringify(sd.readingAnswers[rid]) === practiceSnapshot,
+    '阅读作答内容逐字节没变');
+  ok(sd.listeningAnswers[set.listeningId] === undefined,
+    '模拟考的听力记录被清掉了（那是模拟考独有的，只有交卷才写）');
+  ok(page.data._takenSets[set.id] === false,
+    '本套回到"未考"（已考标记 = 听力记录上的 submitted）');
+  ok(storage.studyData === sd, '清除结果写回了存储');
+  ok(modalText.indexOf('保留') >= 0,
+    '确认框里明确写了"阅读作答会保留"（不再静默删数据）');
+}
+
 out.push('');
 out.push('检查项 ' + checks + '，失败 ' + fail.length);
 for (const f of fail) out.push('  FAIL: ' + f);

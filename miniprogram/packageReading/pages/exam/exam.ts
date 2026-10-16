@@ -486,13 +486,23 @@ Page<IExamData, IExamMethods>({
     if (!set) return
     wx.showModal({
       title: '清除记录',
-      content: `清空「${set.label}」的所有作答记录，确定吗？`,
+      content: `清除「${set.label}」的模拟考记录（听力作答 + 已考标记 + 本套作文/翻译）。\n\n阅读作答会保留：它和练习模式共用同一份，删掉会把你练习里做过的阅读一起删掉。要改就在答题页逐题改。`,
       success: (res) => {
         if (!res.confirm) return
         const sd = getApp<IAppOption>().globalData.studyData
-        const ra = sd.readingAnswers || {}
         const la = sd.listeningAnswers || {}
-        for (const rid of set.readingIds) delete ra[rid]
+        // ⚠️ 这里原来还有一行 `for (const rid of set.readingIds) delete ra[rid]`，已删除。
+        //
+        // `readingAnswers[rid]` 是**练习模式和模拟考共用**的同一份记录：两边都写
+        // blankAnswers / matchAnswers / cAnswers / submitted（练习页 reading.ts:611、
+        // 模拟考 exam-reading-a/b/c）。所以删掉它 = 把用户在**练习模式**做过的
+        // 阅读答案一起删了，而且没有任何提示 —— 属于静默删用户数据。
+        //
+        // 现在只清模拟考**自己**的记录：
+        //   * 听力作答（`listeningAnswers[set.listeningId]`）—— 只有交卷才写，是模拟考独有
+        //   * 本套的作文/翻译作答
+        // 而"已考"标记就是听力记录上的 `submitted`（见 computeTakenSets），
+        // 所以删掉听力记录后，本套会正常回到"未考"，可以重新考。
         if (set.listeningId) delete la[set.listeningId]
         // 只清本套的写作/翻译作答。原先写成整个清空，会连带删掉别的套题的作文和翻译。
         const sdAny = sd as any

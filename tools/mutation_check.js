@@ -158,6 +158,12 @@ const MUTATIONS = {
       '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
       '      app.globalData.studyData.listeningAnswers[pid] = sa'],
   ],
+  // Q1 清除记录时连带删掉练习模式的阅读作答（= 原来那行静默删数据）
+  q1: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      '        if (set.listeningId) delete la[set.listeningId]\n        // 只清本套的写作/翻译作答',
+      '        for (const rid of set.readingIds) delete (sd.readingAnswers || {})[rid]\n        if (set.listeningId) delete la[set.listeningId]\n        // 只清本套的写作/翻译作答'],
+  ],
   // P2 不迁移旧键空间（= 旧记录继续污染统计与模拟考）
   p2: [
     ['miniprogram/app.ts',
