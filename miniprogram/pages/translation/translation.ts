@@ -136,7 +136,7 @@ function getHints(chinese: string): { struct: string; words: string[]; tense: st
 
 interface ITranslation { id: number; chinese: string; reference: string; source: string; keywords?: string[]; acceptableAnswers?: string[] }
 interface IDimensions { vocabulary: number; grammar: number; semantics: number; expression: number }
-interface ITranslationRecord { id: number; userAnswer: string; score: number; dimensions: IDimensions; suggestions?: string; reference: string; date: string }
+interface ITranslationRecord { id: number; userAnswer: string; score: number; dimensions: IDimensions; suggestions?: string; reference: string; date: string; scorable?: boolean }
 interface ITranslationItem extends ITranslation {
   _display: string; _emoji: string; _tag: { type: string; label: string }
   _level: number; _topic: string; _done: boolean; _fav: boolean; _hint: ReturnType<typeof getHints>
@@ -145,7 +145,7 @@ interface ITranslationItem extends ITranslation {
 Page({
   data: {
     page: 'dashboard', step: 'list', translations: [] as ITranslationItem[], currentItem: null as ITranslation | null,
-    userAnswer: '', result: null as { score: number; dimensions: IDimensions; suggestions: string; reference: string; show: boolean } | null,
+    userAnswer: '', result: null as { score: number; scorable: boolean; dimensions: IDimensions; suggestions: string; reference: string; show: boolean } | null,
     history: [] as ITranslationRecord[], questionHistory: [] as ITranslationRecord[], completedIds: [] as number[],
     submitting: false, aiAvailable: false, aiEnabled: wx.getStorageSync('translationAiEnabled') !== false,
     darkMode: false, wordCount: 0, pct: 0, ringDeg: 0, todayCount: 0, streakDays: 0,
@@ -257,18 +257,38 @@ Page({
     this.setData({ submitting: true })
     const answer = userAnswer.trim()
     const local = scoreTranslation(answer, currentItem)
-    let score = local.total, dimensions = local.dimensions, suggestions = genSuggestions(local), reference = currentItem.reference
+    let score = local.total
+    let dimensions = local.dimensions
+    let suggestions = genSuggestions(local)
+    let reference = currentItem.reference
+    // 本地能不能评分，取决于**有没有参考译文**（实测 68 篇里有 57 篇没有，
+    // 且这些篇目连 keywords / acceptableAnswers 都是空的，本地真的无从比对）。
+    //
+    // 评不了的时候**绝不能把 0 当成分数**：0 分会写进 translationRecords、
+    // 进统计页的翻译均分、进"弱项诊断"，用户译得再好也是 0/100。
+    // 能问 AI 就问 AI（没有参考译文 AI 也能评），问不到就如实说"本篇不计分"。
+    let scorable = local.scorable
     if (this.data.aiAvailable && this.data.aiEnabled) {
       try {
         const ai = await Promise.race([correctTranslation(currentItem.chinese, answer), new Promise<never>((_, r) => setTimeout(() => r(new Error('timeout')), 8000))])
         if (ai.dimensions) dimensions = ai.dimensions
         if (ai.suggestions) suggestions = ai.suggestions
         if (ai.reference) reference = ai.reference
-        if (ai.score && Math.abs(ai.score - score) > 15) score = Math.round((score + ai.score) / 2)
+        // 注意：不要写 `if (ai.score)` —— AI 给 0 分也是有效分数，真值判断会把它当"没给分"
+        if (typeof ai.score === 'number' && ai.score > 0) {
+          score = !scorable
+            ? ai.score
+            : Math.abs(ai.score - score) > 15 ? Math.round((score + ai.score) / 2) : score
+          scorable = true
+        }
       } catch {}
     }
-    const words = wordCompare(answer, reference)
-    const record: ITranslationRecord = { id: currentItem.id, userAnswer: answer, score, dimensions, suggestions, reference, date: new Date().toISOString().slice(0, 10) }
+    if (!scorable) {
+      suggestions = '本篇暂无参考译文，无法自动评分 —— 这次的分数**不计入统计**，但你写的内容已经保存，可以回看。'
+    }
+    // 没有参考译文时不做逐词对比：对着空串比会把每个词都标红，纯属误导
+    const words = scorable ? wordCompare(answer, reference) : []
+    const record: ITranslationRecord = { id: currentItem.id, userAnswer: answer, score, dimensions, suggestions, reference, scorable, date: new Date().toISOString().slice(0, 10) }
     const app = getApp<IAppOption>()
     const records = [...(app.globalData.studyData.translationRecords || []), record] as ITranslationRecord[]
     app.globalData.studyData.translationRecords = records
@@ -278,12 +298,15 @@ Page({
     const allIds = [...new Set(records.map(r => r.id))].filter(id => validIds.has(id))
     const doneSet = new Set(allIds)
     const questionHistory = records.filter(r => r.id === currentItem.id)
-    const hScores = questionHistory.map(r => r.score)
+    // 最高/最低/趋势只看**真正评过分**的记录：不计分的 0 分不该拉低历史最低分
+    const hScores = questionHistory.filter(r => (r as any).scorable !== false).map(r => r.score)
+    const histScores = scorable ? [...hScores, score] : hScores
     this.setData({
-      result: { score, dimensions, suggestions, reference, show: true },
+      result: { score, scorable, dimensions, suggestions, reference, show: true },
       submitting: false, step: 'compare', history: records as ITranslationRecord[], completedIds: allIds, questionHistory,
-      hMax: Math.max(...hScores, score), hMin: Math.min(...hScores, score),
-      hTrend: questionHistory.length >= 1 && score >= hScores[hScores.length - 1] ? 'up' : 'down',
+      hMax: histScores.length ? Math.max(...histScores) : 0,
+      hMin: histScores.length ? Math.min(...histScores) : 0,
+      hTrend: !scorable || histScores.length < 2 ? 'flat' : (score >= histScores[histScores.length - 2] ? 'up' : 'down'),
       translations: this.data.translations.map((t: any) => ({ ...t, _done: doneSet.has(t.id) })),
       words,
     })

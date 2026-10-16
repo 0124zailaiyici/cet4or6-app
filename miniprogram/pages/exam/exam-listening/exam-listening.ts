@@ -28,11 +28,15 @@ Page({
     darkMode: false,
   },
 
-  onLoad() {
+  onLoad(options?: Record<string, string | undefined>) {
     applyTheme(getDarkMode())
     this.setData({ darkMode: getDarkMode() })
     const app = getApp<IAppOption>()
-    const setId = app.globalData.examSet
+    // 优先用 query 参数：exam.ts 的 goListening 会显式带上套题号。
+    // 全局 examSet 只作兜底 —— 它在 submitExam 里被清成 ''，而 `includes('')`
+    // 对**每一套**都成立，会静默打开第一套（2019061），在那儿答题就写到错的那一套下面了。
+    const setId = String((options && options.setId) || app.globalData.examSet || '')
+    if (!setId) { wx.showToast({ title: '没带上套题号', icon: 'none' }); return }
     const passages = listeningData as any[]
     // 按选中的套号在标题里找，不能写死 passages[0]/[1]：
     // 那样不管从哪一套进模拟考，看到的听力都是同一套。

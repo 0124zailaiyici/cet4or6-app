@@ -62,6 +62,21 @@ function levenshteinScore(aWords: string[], rWords: string[]): number {
 
 export interface ScorerResult {
   total: number
+  /**
+   * 这一篇**能不能自动评分**。
+   *
+   * 没有参考译文、也没有 keywords / acceptableAnswers 时（实测 68 篇翻译里有 57 篇是这种），
+   * 本地**没有任何可比对的东西**，`total` 只能是 0 —— 但那个 0 的含义是"评不了"，
+   * 不是"译得差"。
+   *
+   * 原来这里直接返回 0 并且不留标记，于是：无论译得多好都显示 0/100；
+   * 0 分被持久化进 `translationRecords`，把统计页的翻译均分和"弱项诊断"一起带偏；
+   * 逐词对比对着空串比对，每个词都被标红。
+   *
+   * 所以调用方**必须**先看 `scorable`，为 false 时不许把 `total` 当分数用
+   * （要么用 AI 的分，要么如实告诉用户"本篇不计分"）。
+   */
+  scorable: boolean
   dimensions: {
     vocabulary: number   // keywords coverage (0-100)
     grammar: number      // n-gram similarity (0-100)
@@ -113,8 +128,11 @@ export function scoreTranslation(
   const rExpanded = expandSet(rWords)
 
   if (rWords.length === 0) {
+    // 没有参考译文就**评不了分**。返回 0 但把 scorable 置 false，让调用方区别对待
+    // （"评不了" ≠ "0 分"）。详见 ScorerResult.scorable 的说明。
     return {
       total: 0,
+      scorable: false,
       dimensions: { vocabulary: 0, grammar: 0, semantics: 0, expression: 0 },
       details: { keywordHit: 0, keywordTotal: 0, ngramAvg: 0, acceptScore: 0 },
     }
@@ -208,6 +226,7 @@ export function scoreTranslation(
 
   return {
     total,
+    scorable: true,
     dimensions: { vocabulary, grammar, semantics, expression },
     details: { keywordHit, keywordTotal, ngramAvg: Math.round(ngramAvg * 100), acceptScore: Math.round(acceptScore * 100) },
   }

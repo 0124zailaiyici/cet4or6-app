@@ -43,6 +43,7 @@ interface IExamMethods {
   goListening(): void
   goWriting(): void
   goTranslation(): void
+  setIdQuery(): string
   submitExam(): void
   reviewExam(e: WechatMiniprogram.TouchEvent): void
   clearExam(e: WechatMiniprogram.TouchEvent): void
@@ -215,23 +216,46 @@ Page<IExamData, IExamMethods>({
     this.setData({ readingDone: rd, readingTotal: rt, listeningDone: ld, listeningTotal: lt })
   },
 
+  /**
+   * 子页面要看的套题号，拼成 query 串。
+   *
+   * 原来靠 `app.globalData.examSet` 传，而 `submitExam` 一开头就把它清成 `''`：
+   *   * 结果页点「阅读」→ `readingIdsForSet(rData, '')` → `[]` → "暂无阅读篇目"（死按钮）
+   *   * 点「听力」→ `find(title.includes(''))` 对**每一套**都成立 → 静默打开第一套
+   *     （2019061），在那儿答题会写到**错误的那一套**下面（污染统计）
+   *   * 写作/翻译 → `examSetToSource('')` → `''` → 空白页
+   * 而且 `reviewExam` 从不设置它、`goBack` 也不清它 —— 于是"看 2023062 的答题"
+   * 会看到 2019061 的篇目。
+   *
+   * 现在改成**显式用 query 参数传**，全局变量只留作兜底（子页面优先读参数）。
+   * 这样 `currentSet` 是谁，子页面就看谁，跟全局状态彻底解耦。
+   */
+  setIdQuery(): string {
+    const id = (this.data.currentSet && this.data.currentSet.id) || ''
+    return id ? '?setId=' + id : ''
+  },
+
   goReading() {
-    wx.navigateTo({ url: '/packageReading/pages/exam/exam-reading/exam-reading' })
+    wx.navigateTo({ url: '/packageReading/pages/exam/exam-reading/exam-reading' + this.setIdQuery() })
   },
   goListening() {
-    wx.navigateTo({ url: '/pages/exam/exam-listening/exam-listening' })
+    wx.navigateTo({ url: '/pages/exam/exam-listening/exam-listening' + this.setIdQuery() })
   },
   goWriting() {
-    wx.navigateTo({ url: '/pages/exam/exam-writing/exam-writing' })
+    wx.navigateTo({ url: '/pages/exam/exam-writing/exam-writing' + this.setIdQuery() })
   },
   goTranslation() {
-    wx.navigateTo({ url: '/pages/exam/exam-translation/exam-translation' })
+    wx.navigateTo({ url: '/pages/exam/exam-translation/exam-translation' + this.setIdQuery() })
   },
 
   submitExam() {
     if (timerInterval) clearInterval(timerInterval)
     const app = getApp<IAppOption>()
     app.globalData.examDeadline = 0
+    // 清掉全局套题号（考试已结束，不该再有"当前套题"这个概念）。
+    // 结果页的四个"点此看答题"按钮**不再依赖它** —— 它们用 setIdQuery() 走 query 参数，
+    // 目标是 this.data.currentSet（这里没有清）。原先就是这里清空 + 按钮读全局，
+    // 导致交卷后点「听力」会静默打开第一套。详见 setIdQuery 的说明。
     app.globalData.examSet = ''
     const set = this.data.currentSet
     if (!set) return
@@ -306,26 +330,38 @@ Page<IExamData, IExamMethods>({
     // 那样做完两套之后会拿错那套的作文去评分。
     const src = examSetToSource(set.id)
 
-    let writingScore = 0, writingTotal = 100
+    // 满分只在"这一套真的有这道题"时才算数。
+    // 原来无条件写死 100，而有些套根本没有写作/翻译数据
+    // （写作缺 2019061/2019062/2020071，翻译缺 2019062/2020071/2020091/2021062），
+    // 于是总分分母凭空多出 200 —— 2020071 只考听力却显示 "18/225"。
+    let writingScore = 0, writingTotal = 0
     const writingResults: { title: string; score: number; total: number }[] = []
     const wa = (sd as any).writingAnswers || {}
     const wData = (writingsData as any[]).find((w: any) => w.source === src) || null
-    const wAns = wData ? wa[wData.id] : undefined
-    if (wData && wAns) {
-      const ws = scoreWriting(wAns)
-      writingScore = ws.score
-      writingResults.push({ title: wData.title || '写作', score: writingScore, total: writingTotal })
+    if (wData) {
+      writingTotal = 100
+      const wAns = wa[wData.id]
+      if (wAns) {
+        const ws = scoreWriting(wAns)
+        writingScore = ws.score
+        writingResults.push({ title: wData.title || '写作', score: writingScore, total: writingTotal })
+      }
     }
 
-    let translationScore = 0, translationTotal = 100
+    // 翻译：本地**评不了分**（没有参考译文，实测 68 篇里 57 篇没有）时，
+    // 这一节整节不计入总分 —— 否则用户译得再好，也会因为一个假 0 分丢掉 100 分。
+    // "评不了" ≠ "0 分"，详见 utils/scorer.ts 的 ScorerResult.scorable。
+    let translationScore = 0, translationTotal = 0
     const translationResults: { title: string; score: number; total: number }[] = []
     const ta = (sd as any).translationAnswers || {}
     const tItem = (translationsData as any[]).find((t: any) => t.source === src) || null
-    const tAns = tItem ? ta[tItem.id] : undefined
-    if (tItem && tAns) {
-      const ts = scoreTranslation(tAns, { reference: tItem.reference, keywords: tItem.keywords, acceptableAnswers: tItem.acceptableAnswers })
-      translationScore = ts.total
-      translationResults.push({ title: tItem.source || '翻译', score: translationScore, total: translationTotal })
+    if (tItem && ta[tItem.id]) {
+      const ts = scoreTranslation(ta[tItem.id], { reference: tItem.reference, keywords: tItem.keywords, acceptableAnswers: tItem.acceptableAnswers })
+      if (ts.scorable) {
+        translationTotal = 100
+        translationScore = ts.total
+        translationResults.push({ title: tItem.source || '翻译', score: translationScore, total: translationTotal })
+      }
     }
 
     wx.setStorageSync('studyData', sd)
@@ -394,22 +430,30 @@ Page<IExamData, IExamMethods>({
       }
     }
 
-    // 同样按当前套题取，见 submitExam 的说明
+    // 同样按当前套题取，且"满分只在这套真有这道题时才算数"，见 submitExam 的说明
     const src2 = examSetToSource(set.id)
 
-    let ws = 0, wt = 100
+    let ws = 0, wt = 0
     const wRes: { title: string; score: number; total: number }[] = []
     const wa = (sd as any).writingAnswers || {}
     const wData2 = (writingsData as any[]).find((w: any) => w.source === src2) || null
-    if (wData2 && wa[wData2.id]) { ws = scoreWriting(wa[wData2.id]).score; wRes.push({ title: wData2.title || '写作', score: ws, total: wt }) }
+    if (wData2) {
+      wt = 100
+      if (wa[wData2.id]) { ws = scoreWriting(wa[wData2.id]).score; wRes.push({ title: wData2.title || '写作', score: ws, total: wt }) }
+    }
 
-    let ts2 = 0, tt = 100
+    // 翻译：评不了分（没有参考译文）就不计入总分，见 submitExam 的说明
+    let ts2 = 0, tt = 0
     const tRes: { title: string; score: number; total: number }[] = []
     const ta = (sd as any).translationAnswers || {}
     const ti = (translationsData as any[]).find((t: any) => t.source === src2) || null
     if (ti && ta[ti.id]) {
-      ts2 = scoreTranslation(ta[ti.id], { reference: ti.reference, keywords: ti.keywords, acceptableAnswers: ti.acceptableAnswers }).total
-      tRes.push({ title: ti.source || '翻译', score: ts2, total: tt })
+      const sc = scoreTranslation(ta[ti.id], { reference: ti.reference, keywords: ti.keywords, acceptableAnswers: ti.acceptableAnswers })
+      if (sc.scorable) {
+        tt = 100
+        ts2 = sc.total
+        tRes.push({ title: ti.source || '翻译', score: ts2, total: tt })
+      }
     }
 
     this.setData({

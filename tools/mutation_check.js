@@ -21,41 +21,11 @@
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 
-const FILES = [
-  'miniprogram/pages/settings/settings.ts',
-  'miniprogram/utils/backup.ts',
-  'miniprogram/pages/sentences/sentences.ts',
-  'miniprogram/pages/statistics/statistics.ts',
-  'miniprogram/pages/profile/profile.ts',
-  'miniprogram/pages/dictionary/dictionary.ts',
-  'miniprogram/pages/vocab/vocab.ts',
-  'miniprogram/pages/index/index.ts',
-];
 const BAK = path.join(root, 'tmp', 'mut_orig');
 fs.mkdirSync(BAK, { recursive: true });
 const key = (f) => path.join(BAK, f.replace(/[\/]/g, '_') + '.bak');
 
 const which = process.argv[2];
-
-if (which === 'save') {
-  for (const f of FILES) fs.copyFileSync(path.join(root, f), key(f));
-  console.log('saved originals -> tmp/mut_orig/');
-  process.exit(0);
-}
-if (which === 'restore') {
-  for (const f of FILES) fs.copyFileSync(key(f), path.join(root, f));
-  console.log('restored originals');
-  process.exit(0);
-}
-
-// 每次都从原始版本出发，避免叠加
-for (const f of FILES) {
-  if (!fs.existsSync(key(f))) {
-    console.error('先跑 `node tools/mutation_check.js save` 备份原始版本');
-    process.exit(4);
-  }
-  fs.copyFileSync(key(f), path.join(root, f));
-}
 
 // 变异定义：不是"随便改坏"，而是**精确改回报告里描述的那个 bug 形态**，
 // 这样"门禁失败"才等于"门禁抓得住这个 bug"。
@@ -158,9 +128,66 @@ const MUTATIONS = {
       '    data[field] = (raw as Record<string, unknown>)[field]\n    unknown.push(field)',
       "    rejected.push(field + '(未知字段)')\n    void 0"],
   ],
+  // N1 子页面不再带套题号（= H5：交卷后按钮失去目标）
+  n1: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      "    return id ? '?setId=' + id : ''",
+      "    return ''"],
+  ],
+  // N2 子页面忽略 query 参数、回退到全局（= H5/H6：串台 / 静默打开第一套）
+  n2: [
+    ['miniprogram/pages/exam/exam-listening/exam-listening.ts',
+      "    const setId = String((options && options.setId) || app.globalData.examSet || '')",
+      "    const setId = String(app.globalData.examSet || '')"],
+  ],
+  // N3 没有参考译文也当成"能评分"（= H4：假 0 分）
+  n3: [
+    ['miniprogram/utils/scorer.ts',
+      '      total: 0,\n      scorable: false,',
+      '      total: 0,\n      scorable: true,'],
+  ],
+  // N4 写作满分无条件写死 100（= M12：总分分母凭空多 100）
+  n4: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      '    let writingScore = 0, writingTotal = 0',
+      '    let writingScore = 0, writingTotal = 100'],
+  ],
 };
 
 const edits = MUTATIONS[which];
+
+// 参与变异的文件**从变异表推导**，不写死清单。
+//
+// 原来这里是一份手写的 FILES 数组，于是新增变异目标（exam.ts / scorer.ts / …）时
+// 忘了同步它 → save 没备份这些文件 → 变异施加后 restore 恢复不了 →
+// **源码里残留着改坏的代码**，而且当场表现为"恢复后门禁仍然红"，
+// 极容易被误读成"修复没生效"。清单必须由机器推导，或者干脆拒绝执行。
+const FILES = [...new Set(Object.values(MUTATIONS).flat().map((m) => m[0]))];
+
+if (which === 'save') {
+  for (const f of FILES) fs.copyFileSync(path.join(root, f), key(f));
+  console.log('saved originals -> tmp/mut_orig/  (' + FILES.length + ' 个文件)');
+  process.exit(0);
+}
+if (which === 'restore') {
+  for (const f of FILES) {
+    if (!fs.existsSync(key(f))) { console.error('没有备份，无法恢复: ' + f); process.exit(4); }
+    fs.copyFileSync(key(f), path.join(root, f));
+  }
+  console.log('restored originals  (' + FILES.length + ' 个文件)');
+  process.exit(0);
+}
+
+// 每次都从原始版本出发，避免叠加。
+// **目标文件没有备份就非零退出**：宁可拒绝跑，也不能留下改坏的源码。
+for (const f of FILES) {
+  if (!fs.existsSync(key(f))) {
+    console.error('先跑 `node tools/mutation_check.js save` 备份原始版本（缺 ' + f + '）');
+    process.exit(4);
+  }
+  fs.copyFileSync(key(f), path.join(root, f));
+}
+
 if (!edits) {
   console.error('未知变异: ' + which + '（可选: ' + Object.keys(MUTATIONS).join(', ') + '）');
   process.exit(2);

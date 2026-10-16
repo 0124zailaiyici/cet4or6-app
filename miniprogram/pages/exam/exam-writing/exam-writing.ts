@@ -11,13 +11,14 @@ Page({
     darkMode: false,
   },
 
-  onLoad() {
+  onLoad(options?: Record<string, string | undefined>) {
     applyTheme(getDarkMode())
     this.setData({ darkMode: getDarkMode() })
     const app = getApp<IAppOption>()
     // 必须按**当前套题**取写作题，不能写死 writings[0]：
     // 那样不管从哪一套进模拟考，看到的都是同一条老练习数据，与当前套题无关。
-    const setId = String(app.globalData.examSet || '')
+    // 套题号优先取 query 参数（exam.ts 的 goWriting 会带上），全局 examSet 只作兜底。
+    const setId = String((options && options.setId) || app.globalData.examSet || '')
     const src = examSetToSource(setId)
     const writings = writingsData as any[]
     const prompt = (src && writings.find((w: any) => w.source === src)) || null

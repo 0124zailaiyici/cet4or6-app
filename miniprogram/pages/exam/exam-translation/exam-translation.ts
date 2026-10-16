@@ -11,13 +11,14 @@ Page({
     darkMode: false,
   },
 
-  onLoad() {
+  onLoad(options?: Record<string, string | undefined>) {
     applyTheme(getDarkMode())
     this.setData({ darkMode: getDarkMode() })
     const app = getApp<IAppOption>()
     // 必须按**当前套题**取翻译题。原先是"第一个 source 含『真题』的"，
     // 那永远命中同一条老练习数据，与当前套题无关。
-    const setId = String(app.globalData.examSet || '')
+    // 套题号优先取 query 参数（exam.ts 的 goTranslation 会带上），全局 examSet 只作兜底。
+    const setId = String((options && options.setId) || app.globalData.examSet || '')
     const src = examSetToSource(setId)
     const translations = (translationsData as any[]).filter((t: any) => t && t.chinese)
     const item = (src && translations.find((t: any) => t.source === src)) || null

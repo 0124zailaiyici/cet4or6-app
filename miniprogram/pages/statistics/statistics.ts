@@ -83,11 +83,15 @@ Page<IStatData, IStatMethods>({
     const readStats = getModuleStats('reading')
     const listenStats = getModuleStats('listening')
 
+    // 翻译均分只算**真正评过分**的记录：没有参考译文的篇目本地评不了分，
+    // 那些记录里的 0 是"评不了"不是"0 分"，算进来会把均分和下面的弱项诊断一起带偏。
+    // 次数仍然算全部（用户确实做了），所以 detail 用 translationRecords.length。
+    const scoredTrans = sd.translationRecords.filter((r: any) => r.scorable !== false)
     const modules = [
       { icon: '🎵', label: '听力', pct: listenStats.answered > 0 ? Math.round(listenStats.correct / listenStats.answered * 100) : 0, detail: `${listenStats.correct}/${listenStats.answered}`, color: '#4fc3f7' },
       { icon: '📖', label: '阅读', pct: readStats.answered > 0 ? Math.round(readStats.correct / readStats.answered * 100) : 0, detail: `${readStats.correct}/${readStats.answered}`, color: '#81c784' },
       { icon: '💬', label: '句子', pct: sd.masteredSentences.length > 0 ? Math.min(100, Math.round(sd.masteredSentences.length / 50 * 100)) : 0, detail: `${sd.masteredSentences.length}/50`, color: '#ffb74d' },
-      { icon: '🌟', label: '翻译', pct: sd.translationRecords.length > 0 ? Math.round(sd.translationRecords.reduce((a, r: any) => a + (r.score || 0), 0) / sd.translationRecords.length) : 0, detail: `${sd.translationRecords.length}次`, color: '#ce93d8' },
+      { icon: '🌟', label: '翻译', pct: scoredTrans.length > 0 ? Math.round(scoredTrans.reduce((a, r: any) => a + (r.score || 0), 0) / scoredTrans.length) : 0, detail: `${sd.translationRecords.length}次`, color: '#ce93d8' },
     ]
 
     // Total correct/wrong —— 以**真正作答**为准。
