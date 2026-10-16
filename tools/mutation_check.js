@@ -158,7 +158,18 @@ const MUTATIONS = {
       '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
       '      app.globalData.studyData.listeningAnswers[pid] = sa'],
   ],
-  // D1 写作/翻译页「返回」前不落盘（= 写完点返回就白写）
+  // E1 重开页面时不恢复考试状态（= 被回收后考试"丢了"，倒计时重置）
+  e1: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      '    const st = loadExamState()',
+      '    const st = null as any'],
+  ],
+  // E2 开始考试时不落盘考试状态（= 下次打开无从恢复）
+  e2: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      '        saveExamState(setId, app.globalData.examDeadline)',
+      '        void 0'],
+  ],  // D1 写作/翻译页「返回」前不落盘（= 写完点返回就白写）
   d1: [
     ['miniprogram/pages/exam/exam-writing/exam-writing.ts',
       '    this.flushDraft()\n    wx.navigateBack()',

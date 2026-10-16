@@ -51,6 +51,7 @@ function loadPage(rel, map, wx, app) {
 const storage = {}, toasts = [];
 const wx = {
   getStorageSync: (k) => (k in storage ? storage[k] : ''), setStorageSync: (k, v) => { storage[k] = v },
+  removeStorageSync: (k) => { delete storage[k] },
   showToast: (o) => toasts.push((o && o.title) || ''), showModal: () => {},
   navigateTo: (o) => { lastNav = o && o.url }, navigateBack: () => {}, switchTab: () => {}, reLaunch: () => {},
   getSystemInfoSync: () => ({ statusBarHeight: 20 }), setNavigationBarTitle: () => {}, pageScrollTo: () => {},
@@ -286,6 +287,51 @@ section('6. 清除记录（clearExam）不许连带删掉练习模式的阅读�
 }
 
 out.push('');
+// ---------------------------------------------------------------- 7. 断点续考
+section('7. 断点续考：小程序被回收后再打开，考试状态要恢复');
+{
+  const page = newExamPage();
+  page.onLoad.call(page, {});
+  const setId = page.data.examSets[0].id;
+
+  // startExam 走 wx.showModal 的 success 回调，把回调抓出来手动确认
+  let modal = null;
+  const realModal = wx.showModal;
+  wx.showModal = (o) => { modal = o };
+  page.startExam.call(page, { currentTarget: { dataset: { setId } } });
+  ok(!!(modal && modal.success), 'startExam 弹出了确认框');
+  if (modal && modal.success) modal.success({ confirm: true });
+  wx.showModal = realModal;
+
+  ok(page.data.phase === 'exam', '确认后进入考试中（phase=exam）');
+  ok(page.data.currentSet && page.data.currentSet.id === setId, 'currentSet 指向本套');
+  const st = storage['examState'];
+  ok(!!st && st.setId === setId && typeof st.deadline === 'number', '考试状态落盘了（examState）');
+  ok(!('examState' in (app.globalData.studyData || {})), '没有污染 studyData（不该进备份 schema）');
+  const originalDeadline = st && st.deadline;
+
+  // ── 模拟"小程序被系统回收"：内存全丢，storage 留着
+  app.globalData.examDeadline = 0;
+  app.globalData.examSet = '';
+  page.setData({ phase: 'list', currentSet: null, remainingSec: 0, timerStr: '' });
+
+  page.onLoad.call(page, {});
+  ok(page.data.phase === 'exam', '重新打开后回到"考试中"（原来只看到套题列表、倒计时重置）');
+  ok(page.data.currentSet && page.data.currentSet.id === setId, '恢复了正确的套题');
+  ok(app.globalData.examDeadline === originalDeadline, 'deadline 用原来那个时间点，不是重新起算');
+  ok(page.data.remainingSec > 0 && page.data.remainingSec <= 7500,
+    '剩余时间是接着算的（' + page.data.remainingSec + 's）');
+
+  // ── 离开太久、已经超时：重开后应当自动交卷
+  storage['examState'] = { setId, deadline: Date.now() - 1000 };
+  app.globalData.examDeadline = 0;
+  app.globalData.examSet = '';
+  page.setData({ phase: 'list', currentSet: null });
+  page.onLoad.call(page, {});
+  page.onShow.call(page);
+  ok(page.data.phase === 'result', '已超时的话重开就自动交卷（phase=result）实测=' + page.data.phase);
+  ok(!('examState' in storage), '交卷后考试状态被清掉（不会下次又续上一次考完的）');
+}
 out.push('检查项 ' + checks + '，失败 ' + fail.length);
 for (const f of fail) out.push('  FAIL: ' + f);
 fs.writeFileSync(path.join(root, 'tmp', 'verify_exam_nav.txt'), out.join('\n'), 'utf8');

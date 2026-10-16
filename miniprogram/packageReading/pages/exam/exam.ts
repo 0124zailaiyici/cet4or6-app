@@ -53,6 +53,47 @@ interface IExamMethods {
   computeTakenSets(sets: IExamSet[]): Record<string, boolean>
 }
 
+/**
+ * 断点续考用的考试状态。
+ *
+ * 为什么单独一个 storage 键、不放进 `studyData`：
+ *   * 这不是用户数据（是"当前正在考试"的临时状态），不该进 backup.ts 的 schema，
+ *     也不该被统计页/导出功能看到；
+ *   * `studyData` 有单键 1MB 上限，考试状态没必要去挤它。
+ */
+const EXAM_STATE_KEY = 'examState'
+
+interface IExamState { setId: string; deadline: number }
+
+function saveExamState(setId: string, deadline: number): void {
+  try {
+    wx.setStorageSync(EXAM_STATE_KEY, { setId, deadline })
+  } catch (err) {
+    // 存不下不该影响考试本身，但也不能一声不吭
+    console.error('[exam] 保存考试状态失败（不影响本次考试）:', err)
+  }
+}
+
+function loadExamState(): IExamState | null {
+  try {
+    const v = wx.getStorageSync(EXAM_STATE_KEY)
+    if (!v || typeof v !== 'object') return null
+    const s = v as IExamState
+    return typeof s.setId === 'string' && typeof s.deadline === 'number' && s.setId ? s : null
+  } catch (err) {
+    console.error('[exam] 读取考试状态失败:', err)
+    return null
+  }
+}
+
+function clearExamState(): void {
+  try {
+    wx.removeStorageSync(EXAM_STATE_KEY)
+  } catch (err) {
+    console.error('[exam] 清除考试状态失败:', err)
+  }
+}
+
 let timerInterval: any = null
 
 Page<IExamData, IExamMethods>({
@@ -112,6 +153,29 @@ Page<IExamData, IExamMethods>({
     // Sort by year descending (newest first)
     sets.sort((a: IExamSet, b: IExamSet) => b.id.localeCompare(a.id))
     this.setData({ examSets: sets, _takenSets: this.computeTakenSets(sets) })
+
+    // ── 断点续考 ──────────────────────────────────────────────────────
+    // `examDeadline` / `examSet` 原来只存在 globalData 里，小程序被系统回收后
+    // 就没了：再打开只看到套题列表、倒计时重置成 125 分钟，用户以为考试丢了。
+    // 答案一直在 storage 里（所以交卷照样能算分），丢的只是"考试进行中"这个状态。
+    //
+    // 恢复后**不必自己算倒计时** —— onShow 里 `phase === 'exam'` 那段会重算，
+    // 并且"已经超时"的情况也由它走 submitExam（时间到了本来就该交卷）。
+    const st = loadExamState()
+    if (st) {
+      const stSet = this.data.examSets.find((s: IExamSet) => s.id === st.setId)
+      if (!stSet) {
+        // 套题已经不在列表里了（数据变更 / 版本升级），这个状态作废
+        clearExamState()
+      } else {
+        const appR = getApp<IAppOption>()
+        appR.globalData.examDeadline = st.deadline
+        appR.globalData.examSet = st.setId
+        const secLeft = Math.max(0, Math.floor((st.deadline - Date.now()) / 1000))
+        this.setData({ phase: 'exam', currentSet: stSet, remainingSec: secLeft, timerStr: fmtTime(secLeft) })
+        if (secLeft > 0) wx.showToast({ title: '继续上次的考试', icon: 'none' })
+      }
+    }
   },
 
   onShow() {
@@ -181,6 +245,8 @@ Page<IExamData, IExamMethods>({
         const app = getApp<IAppOption>()
         app.globalData.examDeadline = Date.now() + seconds * 1000
         app.globalData.examSet = setId
+        // 落盘：小程序被回收后再打开还能接着考
+        saveExamState(setId, app.globalData.examDeadline)
         this.setData({ phase: 'exam', currentSet: set, remainingSec: seconds, timerStr: '125:00' })
         this.recalcProgress()
         this.startTimer()
@@ -278,6 +344,7 @@ Page<IExamData, IExamMethods>({
     if (timerInterval) clearInterval(timerInterval)
     const app = getApp<IAppOption>()
     app.globalData.examDeadline = 0
+    clearExamState()
     // 清掉全局套题号（考试已结束，不该再有"当前套题"这个概念）。
     // 结果页的四个"点此看答题"按钮**不再依赖它** —— 它们用 setIdQuery() 走 query 参数，
     // 目标是 this.data.currentSet（这里没有清）。原先就是这里清空 + 按钮读全局，
@@ -532,6 +599,7 @@ Page<IExamData, IExamMethods>({
     if (timerInterval) clearInterval(timerInterval)
     const app = getApp<IAppOption>()
     app.globalData.examDeadline = 0
+    clearExamState()
     this.setData({ phase: 'list', currentSet: null, _takenSets: this.computeTakenSets(this.data.examSets) })
   },
 })
