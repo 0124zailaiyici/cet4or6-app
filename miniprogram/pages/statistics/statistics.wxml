@@ -14,7 +14,7 @@
     <view class="card">
       <view class="st">📈 本周趋势</view>
       <view class="chart">
-        <view class="bar" wx:for="{{weekBars}}" wx:key="*this">
+        <view class="bar" wx:for="{{weekBars}}" wx:key="label">
           <view class="fill" style="height:{{item.h}}%;background:{{item.today ? 'linear-gradient(180deg,#4fc3f7,#2196f3)' : 'linear-gradient(180deg,#ff8fab,#ff6b8a)'}}"></view>
           <text class="dl {{item.today ? 'on' : ''}}">{{item.label}}</text>
         </view>
@@ -36,11 +36,11 @@
     <!-- Stats table -->
     <view class="card">
       <view class="st">📋 详细数据</view>
-      <view class="srow"><text>累计学习天数</text><text class="sv">{{streak > 0 ? streak > 30 ? streak : streak : 0}} 天</text></view>
+      <view class="srow"><text>累计学习天数</text><text class="sv">{{totalDays}} 天</text></view>
       <view class="srow"><text>总做题数</text><text class="sv">{{totalCorrect + totalWrong}} 题</text></view>
       <view class="srow"><text>答对题数</text><text class="sv">{{totalCorrect}} 题</text></view>
       <view class="srow"><text>答错题数</text><text class="sv">{{totalWrong}} 题</text></view>
-      <view class="srow"><text>最长连续</text><text class="sv">{{streak}} 天</text></view>
+      <view class="srow"><text>最长连续</text><text class="sv">{{maxStreak}} 天</text></view>
     </view>
 
     <!-- Calendar -->

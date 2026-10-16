@@ -15,6 +15,14 @@ interface IHomeData {
   missionTitle: string
   missionSub: string
   missionBtn: string
+  /**
+   * 任务的**显式**标识（`checkin` / `listen` / `sentence` / `translation` / `writing` / `done`）。
+   *
+   * `doMission` 原先靠 `missionTitle.includes('句子')` 之类的子串匹配来决定跳哪一页，
+   * 而"读一个句子"和"听一个句子"都含"句子"，`includes('句子')` 先命中，于是
+   * **句子任务会被送到听力页**。路由必须用标识，不能用展示文案。
+   */
+  missionKey: string
   dailyEn: string
   dailyZh: string
   dailyPlaying: boolean
@@ -60,6 +68,7 @@ Page<IHomeData, IHomeMethods>({
     missionTitle: '开始学习',
     missionSub: '今天第一件事，从这里开始',
     missionBtn: '开始',
+    missionKey: '',
     dailyEn: '',
     dailyZh: '',
     dailyPlaying: false,
@@ -96,26 +105,42 @@ Page<IHomeData, IHomeMethods>({
     const todayTrans = today.translation || 0
     const todayWrite = today.writing || 0
 
-    // Mission recommendation
+    // Mission recommendation —— 目标取自设置页的「学习目标」`dailyGoal`。
+    //
+    // 原先这里写死 `today.listen === 0` 之类的判断，**从不读 dailyGoal**，
+    // 于是设置页调每日目标没有任何效果（设了等于没设）。
+    // 现在按 dailyGoal 判断"今天的目标完成没有"，并把进度放进副标题，
+    // 用户能直接看到自己设的目标在生效。
+    const goal = sd.dailyGoal || { listen: 1, sentence: 5, translation: 1, writing: 1 }
+    let missionKey = 'done'
     let missionTitle = '休息一下 🌟'
     let missionSub = '今天任务都完成了，真棒！'
     let missionBtn = '继续'
     if (!checkedIn) {
+      missionKey = 'checkin'
       missionTitle = '打个卡'
       missionSub = '今天还没打卡，花 3 秒开始吧'
       missionBtn = '去打卡'
-    } else if (today.listen === 0) {
-      missionTitle = '听一个句子'
-      missionSub = '精听一句真题，2 分钟搞定'
+    } else if (todayListen < goal.listen) {
+      missionKey = 'listen'
+      missionTitle = '听一段真题'
+      missionSub = `今日听力 ${todayListen}/${goal.listen}，练一段就够`
       missionBtn = '去听力'
-    } else if (today.sentence === 0) {
-      missionTitle = '读一个句子'
-      missionSub = '语境中记单词，5 分钟搞定'
+    } else if (todaySentence < goal.sentence) {
+      missionKey = 'sentence'
+      missionTitle = '读几个句子'
+      missionSub = `今日句子 ${todaySentence}/${goal.sentence}，在语境里记单词`
       missionBtn = '去句子'
-    } else if (today.translation === 0) {
+    } else if (todayTrans < goal.translation) {
+      missionKey = 'translation'
       missionTitle = '翻一段话'
-      missionSub = '中译英练手感'
+      missionSub = `今日翻译 ${todayTrans}/${goal.translation}，中译英练手感`
       missionBtn = '去翻译'
+    } else if (todayWrite < goal.writing) {
+      missionKey = 'writing'
+      missionTitle = '写一篇作文'
+      missionSub = `今日写作 ${todayWrite}/${goal.writing}，动笔才有手感`
+      missionBtn = '去写作'
     }
 
     // Daily sentence (pick once per session)
@@ -130,6 +155,7 @@ Page<IHomeData, IHomeMethods>({
       missionTitle,
       missionSub,
       missionBtn,
+      missionKey,
       dailyEn: ds.en,
       dailyZh: ds.zh,
       todayListen,
@@ -156,15 +182,16 @@ Page<IHomeData, IHomeMethods>({
   },
 
   doMission() {
-    const { missionTitle } = this.data
-    if (missionTitle.includes('打卡')) {
-      this.handleCheckIn()
-    } else if (missionTitle.includes('句子')) {
-      wx.navigateTo({ url: '/pages/listening/listening' })
-    } else if (missionTitle.includes('单词')) {
-      wx.navigateTo({ url: '/pages/sentences/sentences' })
-    } else if (missionTitle.includes('翻译')) {
-      wx.navigateTo({ url: '/pages/translation/translation' })
+    // 按显式的 `missionKey` 路由。原先靠 `missionTitle.includes('句子')` 之类的
+    // 子串匹配，而"读一个句子"和"听一个句子"都含"句子"，`includes('句子')` 先命中，
+    // 于是句子任务被送到听力页。路由要用标识，不能用展示文案。
+    switch (this.data.missionKey) {
+      case 'checkin': this.handleCheckIn(); break
+      case 'listen': wx.navigateTo({ url: '/pages/listening/listening' }); break
+      case 'sentence': wx.navigateTo({ url: '/pages/sentences/sentences' }); break
+      case 'translation': wx.navigateTo({ url: '/pages/translation/translation' }); break
+      case 'writing': wx.navigateTo({ url: '/pages/writing/writing' }); break
+      default: break
     }
   },
 

@@ -25,6 +25,11 @@ const FILES = [
   'miniprogram/pages/settings/settings.ts',
   'miniprogram/utils/backup.ts',
   'miniprogram/pages/sentences/sentences.ts',
+  'miniprogram/pages/statistics/statistics.ts',
+  'miniprogram/pages/profile/profile.ts',
+  'miniprogram/pages/dictionary/dictionary.ts',
+  'miniprogram/pages/vocab/vocab.ts',
+  'miniprogram/pages/index/index.ts',
 ];
 const BAK = path.join(root, 'tmp', 'mut_orig');
 fs.mkdirSync(BAK, { recursive: true });
@@ -71,6 +76,66 @@ const MUTATIONS = {
   h3: [
     ['miniprogram/pages/sentences/sentences.ts', 'persistCustomSentences(newSentences)', 'void 0'],
   ],
+  // M8 周趋势图星期标签：改回"用循环下标 i 当星期名下标"
+  m8: [
+    ['miniprogram/pages/statistics/statistics.ts', 'label: weekLabels[(d.getDay() + 6) % 7]', 'label: weekLabels[i]'],
+  ],
+  // M9 累计天数/最长连续：改回"两个标签都用当前 streak"
+  m9: [
+    ['miniprogram/pages/statistics/statistics.ts', 'const totalDays = sd.checkInDates.length', 'const totalDays = streak'],
+    ['miniprogram/pages/statistics/statistics.ts', 'const maxStreak = calcMaxStreak(sd.checkInDates)', 'const maxStreak = streak'],
+    ['miniprogram/pages/profile/profile.ts', 'const totalDays = sd.checkInDates.length', 'const totalDays = streak'],
+  ],
+  // M10 成就口径：把 profile 改回用 `total`（碰过的套题的题目总数）而不是真正作答数
+  m10: [
+    ['miniprogram/pages/profile/profile.ts',
+      'return { correct: r.correct + l.correct, answered: r.answered + l.answered }',
+      'return { correct: r.correct + l.correct, answered: r.total + l.total }'],
+  ],
+  // M1 清缓存范围：把"保留清单"清空（等价于原来的无差别 clearStorageSync）
+  m1: [
+    ['miniprogram/pages/settings/settings.ts',
+      "const KEEP = ['api_base', 'api_token', 'hasGuided', 'darkMode']",
+      'const KEEP: string[] = []'],
+  ],
+  // M2 首页任务不读 dailyGoal：改回"今天有没有做过"的写死判断
+  m2: [
+    ['miniprogram/pages/index/index.ts', '} else if (todayListen < goal.listen) {', '} else if (todayListen === 0) {'],
+    ['miniprogram/pages/index/index.ts', '} else if (todaySentence < goal.sentence) {', '} else if (todaySentence === 0) {'],
+  ],
+  // M2 路由按标题子串：把"句子"任务改回跳听力页（旧代码就是这个效果）
+  m2r: [
+    ['miniprogram/pages/index/index.ts',
+      "case 'sentence': wx.navigateTo({ url: '/pages/sentences/sentences' }); break",
+      "case 'sentence': wx.navigateTo({ url: '/pages/listening/listening' }); break"],
+  ],
+  // M3 词典按钮卡死：恢复"只置 true 不复位"的开关
+  m3: [
+    ['miniprogram/pages/dictionary/dictionary.ts',
+      "this.setData({ query: e.detail.value, error: '', result: null, addedWord: '' })",
+      "this.setData({ query: e.detail.value, error: '', result: null })"],
+    ['miniprogram/pages/dictionary/dictionary.ts',
+      'if (this.data.addedWord === r.word) return',
+      'if (this.data.addedWord) return'],
+  ],
+  // M5 进入沉浸不重算高亮
+  m5: [
+    ['miniprogram/pages/sentences/sentences.ts',
+      'if (mode === \'immersion\') this.syncImmStatus()',
+      'void 0'],
+  ],
+  // M6 沉浸索引不钳制
+  m6: [
+    ['miniprogram/pages/sentences/sentences.ts',
+      'let immIdx = this.data.immersionIndex\n    if (immIdx > maxIdx) immIdx = maxIdx\n    if (immIdx < 0) immIdx = 0',
+      'let immIdx = this.data.immersionIndex'],
+  ],
+  // M7 挑战模式"不认识"反而加掌握度
+  m7: [
+    ['miniprogram/pages/vocab/vocab.ts',
+      "    if (sw) {\n      sw.correctStreak = 0\n      sw.status = 'review'\n      sw.lastReviewDate = today\n    }",
+      "    if (sw) {\n      sw.correctStreak = sw.correctStreak + 1\n      sw.status = sw.correctStreak >= 3 ? 'master' : 'learning'\n      sw.stars = Math.min(3, sw.stars + 1)\n      sw.lastReviewDate = today\n    }"],
+  ],
 };
 
 const edits = MUTATIONS[which];
@@ -80,13 +145,23 @@ if (!edits) {
 }
 for (const [file, from, to] of edits) {
   const p = path.join(root, file);
-  const src = fs.readFileSync(p, 'utf8');
+  const raw = fs.readFileSync(p, 'utf8');
+  // 工作区是 CRLF（core.autocrlf=true），而变异目标写在脚本里用的是 \n。
+  // 先把**统一 CRLF** 的文件在内存里归一成 LF 再匹配，写回时还原 CRLF。
+  // 混合行尾的文件不做转换（避免顺手把行尾"修"掉，那会让变异本身改变太多东西）。
+  const crlfCount = (raw.match(/\r\n/g) || []).length;
+  const lfCount = (raw.match(/\n/g) || []).length;
+  const uniformCrlf = crlfCount > 0 && crlfCount === lfCount;
+  const src = uniformCrlf ? raw.split('\r\n').join('\n') : raw;
+
   const n = src.split(from).length - 1;
   if (n === 0) {
-    // 目标文本找不到 = 变异失效（比如源码改过），必须报错，否则会得到"门禁没红"的假结论
+    // 目标文本找不到 = 变异失效（比如源码改过），必须**非零退出**，
+    // 否则会得到"门禁没红"的假结论。
     console.error('变异目标未找到（源码可能已改，需同步更新本脚本）: ' + file + ' :: ' + from);
     process.exit(3);
   }
-  fs.writeFileSync(p, src.split(from).join(to), 'utf8');
+  const replaced = src.split(from).join(to);
+  fs.writeFileSync(p, uniformCrlf ? replaced.split('\n').join('\r\n') : replaced, 'utf8');
   console.log('mutated ' + file + ' (' + n + 'x)');
 }

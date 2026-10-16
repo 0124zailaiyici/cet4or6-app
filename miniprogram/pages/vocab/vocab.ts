@@ -1130,27 +1130,31 @@ Page<IVocabData, IVocabMethods>({
     const app = getApp<IAppOption>()
     const sw = (app.globalData.studyData.vocabWords as IVocabWord[]).find(v => v.word === w.word)
     const today = new Date().toDateString()
+
+    // "不认识"在**任何模式下**都不能推进掌握度。
+    //
+    // 原先这里分两个分支，challenge 分支是从 markKnown 整块复制来的：它给用户明确
+    // 承认不会的词 `correctStreak+1`、`stars+1`，streak 到 3 还直接升 `master`，
+    // 甚至调用 `_checkPackCompletion` 发奖励。实测 533 个挑战词里有 461 个同时存在于
+    // 真实词表，所以这个 bug 会真实污染这些词的养成数据。
+    //
+    // 顺带修掉普通分支的另一个问题：它改了 `sw` 却**没有写 storage**
+    // （`_hardRefresh()` 只重建视图），"转为复习"的状态重启就丢，全靠别的页面
+    // 碰巧写 studyData 才可能被带上。现在两个分支统一，并且显式落盘。
+    if (sw) {
+      sw.correctStreak = 0
+      sw.status = 'review'
+      sw.lastReviewDate = today
+    }
+    this._hardRefresh()
+    playSfx('wrong')
+    this.setData({ streak: 0, combo: 0 })
+    wx.setStorageSync('vocab_streak', 0)
+    wx.setStorageSync('studyData', app.globalData.studyData)
+
     if (this.data.challengeActive) {
-      const newStreak = sw ? sw.correctStreak + 1 : 1
-      const newStatus = newStreak >= 3 ? 'master' as const : 'learning' as const
-      const newStars = Math.min(3, (sw ? sw.stars : 0) + 1)
-      if (sw) {
-        sw.correctStreak = newStreak
-        sw.status = newStatus
-        sw.stars = newStars
-        sw.lastReviewDate = today
-      }
-      this._hardRefresh()
-      wx.setStorageSync('studyData', app.globalData.studyData)
-      if (sw) this._checkPackCompletion(w.word)
       setTimeout(() => this.challengeNext(), 300)
     } else {
-      if (sw) { sw.correctStreak = 0; sw.status = 'review'; sw.lastReviewDate = today }
-      this._hardRefresh()
-      playSfx('wrong')
-      const streak = 0
-      this.setData({ streak, combo: 0 })
-      wx.setStorageSync('vocab_streak', streak)
       setTimeout(() => this.nextGame(), 300)
     }
   },

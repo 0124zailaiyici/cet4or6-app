@@ -2,12 +2,12 @@
   <view class="prof-h">
     <view class="avatar">👤</view>
     <text class="pn">学习者</text>
-    <text class="pd">已学习 {{streak}} 天 · 真题实战</text>
+    <text class="pd">已学习 {{totalDays}} 天 · 真题实战</text>
   </view>
 
   <view class="body">
     <view class="sum">
-      <view class="s"><text class="n">{{streak}}</text><text class="l">📅 学习天数</text></view>
+      <view class="s"><text class="n">{{totalDays}}</text><text class="l">📅 学习天数</text></view>
       <view class="s"><text class="n">{{totalItems}}</text><text class="l">📝 总题数</text></view>
       <view class="s"><text class="n">{{accuracy}}%</text><text class="l">✅ 正确率</text></view>
     </view>

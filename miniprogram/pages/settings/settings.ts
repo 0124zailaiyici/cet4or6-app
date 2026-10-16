@@ -77,14 +77,30 @@ Page<ISettingsData, ISettingsMethods>({
 
   clearCache() {
     wx.showModal({
-      title: '清除缓存',
-      content: '将清除所有学习记录和数据，此操作不可撤销。',
+      title: '清除学习数据',
+      content: '将清除学习记录、背词进度、收藏与成就，此操作不可撤销。服务器地址等设置会保留。',
       confirmText: '确认清除',
       success: (res) => {
         if (res.confirm) {
+          // 只清**学习数据**，保留服务器地址等配置。
+          //
+          // 原先用 `wx.clearStorageSync()` 无差别清空，除了学习数据还一并删掉：
+          //   - `api_base` / `api_token`：下次启动悄悄回退到默认服务器
+          //   - `darkMode`：被强制写回 false（本函数末尾又 setStorageSync('darkMode', false)）
+          //   - `hasGuided`：重新弹一次引导页
+          // 做法是先把要保留的键读出来、清空、再写回。这样以后新增的**学习类** key
+          // 会自动被清掉，不需要维护一张迟早会过期的白名单。
+          const KEEP = ['api_base', 'api_token', 'hasGuided', 'darkMode']
+          const kept: Record<string, any> = {}
+          for (const k of KEEP) {
+            const v = wx.getStorageSync(k)
+            if (v !== '' && v !== undefined && v !== null) kept[k] = v
+          }
           try {
             wx.clearStorageSync()
           } catch (_) {}
+          for (const k of Object.keys(kept)) wx.setStorageSync(k, kept[k])
+
           const app = getApp<IAppOption>()
           app.globalData.studyData = {
             completedListens: [],
@@ -102,9 +118,15 @@ Page<ISettingsData, ISettingsMethods>({
             dailyGoal: { listen: 1, sentence: 5, translation: 1, writing: 1 },
           }
           wx.setStorageSync('studyData', app.globalData.studyData)
-          wx.setStorageSync('darkMode', false)
-          this.setData({ cacheSize: '0KB', listen: 1, sentence: 5, translation: 1, writing: 1, darkMode: false })
-          wx.showToast({ title: '已清除所有数据', icon: 'success' })
+          // darkMode 已在 KEEP 里保住，这里只同步页面显示，不再写死 false。
+          // cacheSize 也改成重新量一次（原先写死 '0KB'，实际未必是 0）。
+          const g = app.globalData.studyData.dailyGoal
+          this.setData({
+            cacheSize: this.getCacheSize(),
+            darkMode: getDarkMode(),
+            listen: g.listen, sentence: g.sentence, translation: g.translation, writing: g.writing,
+          })
+          wx.showToast({ title: '已清除学习数据', icon: 'success' })
         }
       },
     })

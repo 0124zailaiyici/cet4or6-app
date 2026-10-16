@@ -8,15 +8,35 @@
  * 而且旧代码把**题号当成 sentences 下标**去找题干（两者本来就差一位）。
  *
  * 现在统一到这里，三个页面共用。
+ *
+ * `total` 与 `answered` 的区别（重要，别混用）：
+ *   - `total`   = 用户**碰过的套题**里的题目总数（含没作答的）。适合当"覆盖率"的分母。
+ *   - `answered`= 用户**真正作答**的题数。凡是对用户显示"做对/做错/正确率/完成多少题"，
+ *                 都必须用 `answered` 当分母。
+ *
+ * 踩过的坑：`statistics` 原先拿 `total` 当"总做题数"，于是只答了 1 题的 25 题听力会显示
+ * "总做题数 25 / 答对 1 / **答错 24**" —— 那 24 题用户根本没答。同页的"完成 100 题"成就
+ * 用的却是"真正作答"的口径，于是**同一个页面里两个数字互相矛盾**，
+ * 而 profile 页的"100 题"又用了第三种算法。三处现在共用本文件的 `answered`。
  */
 
 export interface IAnswerCount {
+  /** 答对的题数 */
   correct: number
+  /** **真正作答**的题数（跳过空白/未选的题） */
+  answered: number
+  /** 碰过的套题里的题目总数（含未作答） */
   total: number
 }
 
 /** 选项字母 → 选项下标。用户答案存的是下标，正确项是字母，比较前要统一。 */
 export const LETTER_IDX: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 }
+
+/** 这个作答值算"答过了"吗？未作答在三种存储里分别是：键不存在 / `''` / `undefined`。 */
+function isAnswered(v: unknown): boolean {
+  if (v === undefined || v === null) return false
+  return String(v).trim() !== ''
+}
 
 /**
  * 模拟考套题号（如 `2023062`）→ 写作/翻译数据的 `source` 标签（`CET-4 2023.06 第2套`）。
@@ -126,9 +146,11 @@ export function isAnswerableReading(r: any): boolean {
  *   - A：`blankAnswers[空号字符串] = 单词`
  *   - B：`matchAnswers[陈述下标] = 段落字母`
  *   - C：`cAnswers[题号] = 整条选项文本`
+ *
+ * 三节也各有"未作答"的表示法，统一走 `isAnswered` 判定，只有答过的才计入 `answered`。
  */
 export function countReading(index: any[], answers: Record<number, any> | undefined): IAnswerCount {
-  let correct = 0, total = 0
+  let correct = 0, answered = 0, total = 0
   for (const key of Object.keys(answers || {})) {
     const id = Number(key)
     const ans = (answers as any)[id]
@@ -140,25 +162,34 @@ export function countReading(index: any[], answers: Record<number, any> | undefi
       const right = String(ca[k])
       if (r.sectionType === 'A') {
         const got = (ans.blankAnswers || {})[k]
-        if (got && String(got).trim().toLowerCase() === right.trim().toLowerCase()) correct++
+        if (!isAnswered(got)) continue
+        answered++
+        if (String(got).trim().toLowerCase() === right.trim().toLowerCase()) correct++
       } else if (r.sectionType === 'B') {
-        if ((ans.matchAnswers || {})[Number(k)] === ca[k]) correct++
+        const got = (ans.matchAnswers || {})[Number(k)]
+        if (!isAnswered(got)) continue
+        answered++
+        if (got === ca[k]) correct++
       } else if (r.sectionType === 'C') {
         const got = (ans.cAnswers || {})[Number(k)]
-        if (got && String(got).trim().toUpperCase().startsWith(right.trim().toUpperCase())) correct++
+        if (!isAnswered(got)) continue
+        answered++
+        if (String(got).trim().toUpperCase().startsWith(right.trim().toUpperCase())) correct++
       }
     }
   }
-  return { correct, total }
+  return { correct, answered, total }
 }
 
 /**
  * 听力作答统计。用户答案按**题号**存（值是选项下标），不是按 sentences 下标，
  * 所以必须走 `listeningQuestionNos` 拿"有题有答案"的题号，
  * 不能再拿题号去 `sentences[qi]` 里找，也不能拿答案键数当分母。
+ *
+ * 注意选项 A 的下标是 **0**，所以判断"答过了"不能用真假值，必须用 `isAnswered`。
  */
 export function countListening(passages: any[], answers: Record<number, any> | undefined): IAnswerCount {
-  let correct = 0, total = 0
+  let correct = 0, answered = 0, total = 0
   for (const key of Object.keys(answers || {})) {
     const id = Number(key)
     const ans = (answers as any)[id]
@@ -167,8 +198,10 @@ export function countListening(passages: any[], answers: Record<number, any> | u
     const am = listeningAnswerMap(p)
     for (const qi of listeningQuestionNos(p)) {
       total++
+      if (!isAnswered(ans[qi])) continue
+      answered++
       if (ans[qi] === LETTER_IDX[am[qi]]) correct++
     }
   }
-  return { correct, total }
+  return { correct, answered, total }
 }

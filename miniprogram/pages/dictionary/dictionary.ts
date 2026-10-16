@@ -28,7 +28,14 @@ interface IDictData {
   aiAvailable: boolean
   aiEnabled: boolean
   exampleCount: number
-  adding: boolean
+  /**
+   * 当前这次查询里**已经加入单词本的那个词**（空串表示还没加）。
+   *
+   * 原先这里是个布尔 `adding`，只在加入成功时置 true、**永不复位**：用户加过一个词之后，
+   * 按钮永久显示"✅ 已加入单词本"，再查新词点它是静默 no-op（`if (... adding) return`），
+   * 用户以为加进去了其实没有。改成记单词后，"已加入"只对**那个词**成立。
+   */
+  addedWord: string
 }
 
 const POS_MAP: Record<string, string> = {
@@ -53,7 +60,7 @@ Page<IDictData, Record<string, any>>({
     aiAvailable: false,
     aiEnabled: false,
     exampleCount: 0,
-    adding: false,
+    addedWord: '',
   },
 
   onLoad() {
@@ -77,14 +84,15 @@ Page<IDictData, Record<string, any>>({
   },
 
   onInput(e: WechatMiniprogram.Input) {
-    this.setData({ query: e.detail.value, error: '', result: null })
+    // 换词/清空结果时必须一并复位"已加入"，否则新词的按钮会沿用上一个词的状态
+    this.setData({ query: e.detail.value, error: '', result: null, addedWord: '' })
   },
 
   async search(e?: WechatMiniprogram.TouchEvent) {
     const word = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.word as string | undefined
     const q = (word || this.data.query).trim()
     if (!q) return
-    this.setData({ loading: true, error: '', result: null })
+    this.setData({ loading: true, error: '', result: null, addedWord: '' })
     if (word) this.setData({ query: word })
 
     try {
@@ -132,7 +140,9 @@ Page<IDictData, Record<string, any>>({
           sourceUrls: entry.sourceUrls || [],
         }
       }
-      const exampleCount = result.meanings.reduce((s, m) => s + m.definitions.filter(d => d.example).length, 0)
+      // AI 返回体里可能没有 meanings（取决于服务端形状）。原先直接 .reduce 会抛错，
+      // 被外层 catch 吞成"未找到该单词"——明明是拿到了结果的。
+      const exampleCount = (result.meanings || []).reduce((s, m) => s + m.definitions.filter(d => d.example).length, 0)
       this.setData({ result, exampleCount, loading: false, error: '' })
 
       const history = this.data.history
@@ -148,7 +158,7 @@ Page<IDictData, Record<string, any>>({
   },
 
   clear() {
-    this.setData({ query: '', result: null, error: '' })
+    this.setData({ query: '', result: null, error: '', addedWord: '' })
   },
 
   toggleAi() {
@@ -159,21 +169,27 @@ Page<IDictData, Record<string, any>>({
 
   addToVocab() {
     const r = this.data.result
-    if (!r || this.data.adding) return
+    if (!r) return
+    // 按**单词**判重，而不是靠一个只置 true 不复位的开关。
+    // 原先 `adding` 一旦为 true 就再也不会变回 false，于是：加入过一个词之后，
+    // 按钮永久显示"✅ 已加入单词本"，再查新词点它是静默 no-op（`if (... adding) return`），
+    // 用户以为加进去了其实没有。
+    if (this.data.addedWord === r.word) return
     const app = getApp<IAppOption>()
     const words = app.globalData.studyData.vocabWords as any[]
     if (words.find((w: any) => w.word === r.word)) {
       wx.showToast({ title: '已在单词本中', icon: 'none' })
-      this.setData({ adding: true })
+      this.setData({ addedWord: r.word })
       return
     }
     words.unshift({
       word: r.word, phonetic: r.phonetic, definition: '', chn: r.chinese || '',
       source: '词典查询', context: '', contextCn: '', audioUrl: r.audio || '',
-      status: 'new', correctStreak: 0, growth: 0, stars: 0,
+      // lastReviewDate 要和别处新建词的形状一致（vocab 的每日重置会读它）
+      status: 'new', correctStreak: 0, growth: 0, stars: 0, lastReviewDate: '',
     })
     wx.setStorageSync('studyData', app.globalData.studyData)
-    this.setData({ adding: true })
+    this.setData({ addedWord: r.word })
     wx.showToast({ title: '已加入单词本', icon: 'success' })
   },
 

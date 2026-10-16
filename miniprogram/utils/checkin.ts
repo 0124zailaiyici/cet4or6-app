@@ -65,6 +65,32 @@ export function isCheckedInToday(): boolean {
   return app.globalData.studyData.checkInDates.indexOf(today()) !== -1
 }
 
+/** `YYYY-MM-DD` → 天数序号。用 UTC 构造，避免夏令时/时区把相邻两天算成 23 或 25 小时。 */
+function dayNo(s: string): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s))
+  if (!m) return NaN
+  return Math.round(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000)
+}
+
+/**
+ * **历史最长**连续打卡天数。
+ *
+ * 与 `calcStreak` 的区别：`calcStreak` 算的是"截至**今天**的连续"——今天没打卡就返回 0。
+ * 统计页原先"累计学习天数"和"最长连续"两个标签都拿 `calcStreak` 当数据源，
+ * 于是累计学过 100 天但今天没打卡的用户，两个数字都显示 0。
+ */
+export function calcMaxStreak(dates: string[]): number {
+  if (!dates || dates.length === 0) return 0
+  const days = [...new Set(dates)].map(dayNo).filter(n => !isNaN(n)).sort((a, b) => a - b)
+  let best = 0, run = 0, prev = NaN
+  for (const n of days) {
+    run = (!isNaN(prev) && n - prev === 1) ? run + 1 : 1
+    if (run > best) best = run
+    prev = n
+  }
+  return best
+}
+
 export function getMonthDays(year: number, month: number): (number | null)[] {
   const first = new Date(year, month - 1, 1).getDay()
   const daysInMonth = new Date(year, month, 0).getDate()

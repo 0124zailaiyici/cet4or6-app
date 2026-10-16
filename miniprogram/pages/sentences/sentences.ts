@@ -85,6 +85,7 @@ interface ISentencesMethods {
   onSearchInput(e: WechatMiniprogram.Input): void
   clearSearch(): void
   doFilter(): void
+  syncImmStatus(): void
   goDict(): void
   noop(): void
   switchMode(e: WechatMiniprogram.TouchEvent): void
@@ -221,6 +222,8 @@ Page<ISentencesData, ISentencesMethods>({
       const idx = sentences.findIndex(s => s.id === Number(options.id))
       if (idx >= 0) {
         this.setData({ viewMode: 'immersion', immersionIndex: idx })
+        // 从分享链接直接进沉浸模式时也要按当前句重算按钮高亮
+        this.syncImmStatus()
       }
     }
   },
@@ -258,7 +261,39 @@ Page<ISentencesData, ISentencesMethods>({
     const masterTexts = filtered.map(s => masteredSet.has(s.id) ? '已掌握' : '掌握')
     const favStatus = filtered.map(s => favSet.has(s.id))
     const masterStatus = filtered.map(s => masteredSet.has(s.id))
-    this.setData({ filteredSentences: filtered, favTexts, masterTexts, favStatus, masterStatus })
+
+    // 沉浸模式下切话题/搜索会让列表变短，`immersionIndex` 必须钳回有效范围。
+    // 否则 wxml 直接取 `filteredSentences[immersionIndex]`：
+    //   - 卡片整块空白（`undefined.english`）
+    //   - 收藏/掌握按钮的 `data-id` 变成 undefined，`Number(undefined)` → NaN 被存进
+    //     favoriteIds / masteredIds（序列化后是 null），污染数据
+    const maxIdx = filtered.length - 1
+    let immIdx = this.data.immersionIndex
+    if (immIdx > maxIdx) immIdx = maxIdx
+    if (immIdx < 0) immIdx = 0
+    const cur = filtered[immIdx]
+
+    this.setData({
+      filteredSentences: filtered, favTexts, masterTexts, favStatus, masterStatus,
+      immersionIndex: immIdx,
+      immFavStatus: cur ? favSet.has(cur.id) : false,
+      immMasterStatus: cur ? masteredSet.has(cur.id) : false,
+    })
+  },
+
+  /**
+   * 按当前 `immersionIndex` 重算沉浸模式的收藏/掌握状态（列表本身没变时用）。
+   *
+   * `immFavStatus` / `immMasterStatus` 的初始值是 false，而 wxml 靠它们给按钮加高亮。
+   * 进入沉浸模式的两个入口（点"沉浸"按钮、从分享链接带 id 进来）原先都不重算，
+   * 于是第一句即使已收藏/已掌握也显示成未选中，要翻页才被纠正。
+   */
+  syncImmStatus() {
+    const cur = this.data.filteredSentences[this.data.immersionIndex]
+    this.setData({
+      immFavStatus: cur ? this.data.favoriteIds.indexOf(cur.id) >= 0 : false,
+      immMasterStatus: cur ? this.data.masteredIds.indexOf(cur.id) >= 0 : false,
+    })
   },
 
   onSearchInput(e: WechatMiniprogram.Input) {
@@ -281,6 +316,8 @@ Page<ISentencesData, ISentencesMethods>({
   toggleMaster(e: WechatMiniprogram.TouchEvent) {
     const id = e.currentTarget.dataset.id
     const idNum = Number(id)
+    // 沉浸模式索引越界时 wxml 会传进 undefined —— 绝不能把 NaN 存进掌握/收藏列表
+    if (id === undefined || id === null || String(id).trim() === '' || !isFinite(idNum)) return
     const before = this.data.masteredIds
     const mastered = new Set(before)
     if (mastered.has(idNum)) mastered.delete(idNum)
@@ -309,6 +346,8 @@ Page<ISentencesData, ISentencesMethods>({
   toggleFavorite(e: WechatMiniprogram.TouchEvent) {
     const id = e.currentTarget.dataset.id
     const idNum = Number(id)
+    // 沉浸模式索引越界时 wxml 会传进 undefined —— 绝不能把 NaN 存进掌握/收藏列表
+    if (id === undefined || id === null || String(id).trim() === '' || !isFinite(idNum)) return
     const before = this.data.favoriteIds
     const fav = new Set(before)
     if (fav.has(idNum)) fav.delete(idNum)
@@ -335,6 +374,7 @@ Page<ISentencesData, ISentencesMethods>({
   switchMode(e: WechatMiniprogram.TouchEvent) {
     const mode = e.currentTarget.dataset.mode as 'list' | 'immersion' | 'puzzle'
     this.setData({ viewMode: mode, immersionIndex: 0 } as any)
+    if (mode === 'immersion') this.syncImmStatus()
     if (mode === 'puzzle') {
       this.startPuzzle()
     }
