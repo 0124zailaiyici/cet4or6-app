@@ -87,17 +87,47 @@ function loadStudyData(): IStudyData {
     console.warn('[studyData] 启动校验遇到未声明的字段（已原样保留）:', unknown.join(', '))
   }
   const sd = { ...defaults, ...data }
-  startupMigrated = quarantineLegacyListeningAnswers(sd)
+  // 迁移本身也不许把启动搞挂（它要搬 listeningAnswersLegacy，数据形状可能出乎意料）
+  try {
+    startupMigrated = quarantineLegacyListeningAnswers(sd)
+  } catch (err) {
+    console.error('[studyData] 旧听力作答迁移失败（已跳过，数据未动）:', err)
+    startupMigrated = 0
+  }
   if (startupMigrated > 0) {
     console.warn('[studyData] 迁移了 ' + startupMigrated + ' 条键空间无法归类的旧听力作答 → listeningAnswersLegacy（未删除）')
   }
   return sd
 }
 
+/**
+ * 启动路径上的 storage 读写一律吞异常。
+ *
+ * "打不开了"最典型的原因就是 onLaunch 里抛了未捕获异常 —— 而 storage 是最容易抛的地方
+ * （单键 1MB 上限、配额、开发者工具缓存异常…）。启动阶段任何一次读写失败都**不该**
+ * 让整个小程序起不来：失败就退回默认值并留日志。
+ */
+function safeGet(key: string): unknown {
+  try {
+    return wx.getStorageSync(key)
+  } catch (err) {
+    console.error('[app] 读取 ' + key + ' 失败，退回默认值:', err)
+    return ''
+  }
+}
+
+function safeSet(key: string, value: unknown): void {
+  try {
+    wx.setStorageSync(key, value)
+  } catch (err) {
+    console.error('[app] 写入 ' + key + ' 失败（不影响启动）:', err)
+  }
+}
+
 App<IAppOption>({
   globalData: {
     userInfo: undefined,
-    darkMode: wx.getStorageSync('darkMode') || false,
+    darkMode: !!safeGet('darkMode'),
     examDeadline: 0,
     examSet: '',
     studyData: loadStudyData()
@@ -105,13 +135,13 @@ App<IAppOption>({
   onLaunch() {
     const studyData = wx.getStorageSync('studyData')
     if (!studyData) {
-      wx.setStorageSync('studyData', this.globalData.studyData)
+      safeSet('studyData', this.globalData.studyData)
     } else if (startupRejected.length || startupMigrated > 0) {
       // 只有**真的有坏字段被丢弃**、或**真的迁移了旧数据**时才写回。
       // 注意：`startupUnknown`（未声明的字段）不触发写回 —— 它们已经被原样保留，
       // 写回没有意义，而且任何"没必要的写回"都是潜在的破坏点。
       // 迁移这一步是**非破坏性**的：数据只是搬到 listeningAnswersLegacy，没有删除。
-      wx.setStorageSync('studyData', this.globalData.studyData)
+      safeSet('studyData', this.globalData.studyData)
     }
     if (this.globalData.darkMode) {
       applyTheme(true)
