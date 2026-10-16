@@ -166,6 +166,7 @@ Page<IStatData, IStatMethods>({
             completedListens: [], masteredSentences: [], translationRecords: [], writingRecords: [],
             checkInDates: [], favoriteSentenceIds: [], hardSentences: [],
             readingAnswers: {}, listeningAnswers: {},
+            listeningAnswersLegacy: {},
             writingAnswers: {}, translationAnswers: {},
             customSentences: [],
             todayActivity: { date: '', listen: 0, sentence: 0, translation: 0, writing: 0, total: 0 },

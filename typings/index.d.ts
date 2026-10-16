@@ -22,6 +22,15 @@ interface IStudyData {
   readingAnswers: Record<number, { blankAnswers: Record<string, string>; usedFlags: boolean[]; matchAnswers?: Record<number, string>; cAnswers?: Record<number, string> }>
   listeningAnswers: Record<number, Record<number, number>>
   /**
+   * H7 迁移的"保管箱"：键空间无法可靠归类的旧听力作答，**原样保留**在这里。
+   *
+   * 历史版本的练习页按**页索引**写 `listeningAnswers`，模拟考按**题号**写，
+   * 统计页按**题号**读 —— 两种键在同一张表里且大幅重叠，无法区分。
+   * 猜错的代价是把分数算得更乱，所以启动时把"确定不是模拟考记录"的那些
+   * 原样搬到这里：不参与任何计算，但一个字节都不丢。
+   */
+  listeningAnswersLegacy: Record<number, Record<number, number>>
+  /**
    * 模拟考写作页的作答（题目 id → 用户输入）。
    *
    * 这两个字段原先只以 `(studyData as any).writingAnswers` 的形式存在，

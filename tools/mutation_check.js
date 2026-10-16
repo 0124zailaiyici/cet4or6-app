@@ -152,6 +152,18 @@ const MUTATIONS = {
       '    let writingScore = 0, writingTotal = 0',
       '    let writingScore = 0, writingTotal = 100'],
   ],
+  // P1 练习页又按页索引存（= H7 原样：模拟考和统计页按题号读 → 整体错位）
+  p1: [
+    ['miniprogram/pages/listening/listening.ts',
+      '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
+      '      app.globalData.studyData.listeningAnswers[pid] = sa'],
+  ],
+  // P2 不迁移旧键空间（= 旧记录继续污染统计与模拟考）
+  p2: [
+    ['miniprogram/app.ts',
+      '    legacy[pid] = rec as Record<number, number>\n    delete src[pid]\n    moved++',
+      '    void pid'],
+  ],
 };
 
 const edits = MUTATIONS[which];

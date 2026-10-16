@@ -61,6 +61,20 @@ interface ITranscriptSegment {
 interface IListeningPage {
   type: 'dir' | 'q'
   section: string
+  /**
+   * 这一页对应第几题（Directions 页没有）。
+   *
+   * 存答案必须用**题号**，不能用页索引。同一张 `studyData.listeningAnswers[套号]`：
+   *   * 模拟考按题号读（`exam.ts` 的 `lans[qi]`）
+   *   * 统计页也按题号读（`utils/stats.ts` 的 `countListening`）
+   * 而练习页原来按**页索引**写 —— 实测 29 套里 26 套整体偏移 1
+   * （练习页第 0 页 = Q1，因为练习页把 Directions 也当一页，模拟考不把它算进去）。
+   * 后果有两个，都不报错：
+   *   * 练习答案在模拟考里**落到别的题上**；
+   *   * 练习答案在统计页里算出的正确率是错的（拿第 N 页的答案去比第 N 题）。
+   * 所以键空间统一到题号，三方读的才是同一张表。
+   */
+  qNum?: number
   stem?: string
   opts?: string[]
   /** 选项不足 4 个（源数据缺失），UI 需提示「本题选项缺失」 */
@@ -180,6 +194,42 @@ function buildTranscriptSegments(text: string, highlights: string[]): ITranscrip
  * 答案优先取句子上的 answerKey，缺失时回退到 passage.correctAnswers，
  * 这样只有 correctAnswers 的老数据也能核对答案。
  */
+/**
+ * 页索引 → 题号。Directions 页没有题号，不进映射。
+ * 存/取答案都经过它，保证 storage 里永远是"题号 → 选项下标"。
+ */
+function pageToQMap(pages: IListeningPage[]): Record<number, number> {
+  const m: Record<number, number> = {}
+  pages.forEach((p, pi) => {
+    if (p.type === 'q' && typeof p.qNum === 'number' && isFinite(p.qNum)) m[pi] = p.qNum
+  })
+  return m
+}
+
+/** storage 里的记录（题号 → 选项下标）→ 页面状态（页索引 → 选项下标） */
+function byQNumToByPage(pages: IListeningPage[], saved: Record<number, number>): Record<number, number> {
+  const out: Record<number, number> = {}
+  const m = pageToQMap(pages)
+  for (const k of Object.keys(m)) {
+    const pi = Number(k)
+    const v = saved[m[pi]]
+    if (v !== undefined) out[pi] = v
+  }
+  return out
+}
+
+/** 页面状态（页索引 → 选项下标）→ storage 记录（题号 → 选项下标） */
+function byPageToByQNum(pages: IListeningPage[], sa: Record<number, number>): Record<number, number> {
+  const out: Record<number, number> = {}
+  const m = pageToQMap(pages)
+  for (const k of Object.keys(sa)) {
+    const pi = Number(k)
+    const q = m[pi]
+    if (q !== undefined) out[q] = sa[pi]
+  }
+  return out
+}
+
 function buildPages(passage: IListeningItem): IListeningPage[] {
   const pages: IListeningPage[] = []
   const lines = passage.sentences.map(s => s.text.trim()).filter(Boolean)
@@ -247,6 +297,7 @@ function buildPages(passage: IListeningItem): IListeningPage[] {
     const unanswerable = /^[A-D]$/.test(keyUpper) && keyUpper.charCodeAt(0) - 65 >= optCount
     pages.push({
       type: 'q',
+      qNum,
       section: currentQ.section,
       stem: currentQ.stem,
       opts: currentQ.opts.map(o => o.t),
@@ -416,7 +467,7 @@ Page<IListeningData, IListeningMethods>({
       revealedMap: {},
       pages,
       currentPage: 0,
-      selectedAnswers: saved,
+      selectedAnswers: byQNumToByPage(pages, saved),
       dataWarning: warns.length > 0 ? '⚠️ ' + warns.join('；') + '（真题提取缺陷，可手动编辑 listening.ts）' : '',
       currentSectionLabel: pages.length > 0 && pages[0].type === 'q' ? pages[0].section : '',
       markedPages: [],
@@ -472,7 +523,9 @@ Page<IListeningData, IListeningMethods>({
     const pid = this.data.currentPassage && this.data.currentPassage.id
     if (pid) {
       if (!app.globalData.studyData.listeningAnswers) app.globalData.studyData.listeningAnswers = {}
-      app.globalData.studyData.listeningAnswers[pid] = sa
+      // 存的是**题号 → 选项下标**，不是页索引：模拟考和统计页都按题号读这张表。
+      // 详见 IListeningPage.qNum 的说明。
+      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)
       wx.setStorageSync('studyData', app.globalData.studyData)
     }
   },

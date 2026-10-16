@@ -112,6 +112,7 @@ Page<ISettingsData, ISettingsMethods>({
             hardSentences: [],
             readingAnswers: {},
             listeningAnswers: {},
+            listeningAnswersLegacy: {},
             writingAnswers: {},
             translationAnswers: {},
             customSentences: [],

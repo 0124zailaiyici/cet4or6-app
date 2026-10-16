@@ -13,6 +13,7 @@ const defaults: IStudyData = {
   hardSentences: [] as { passageId: number; sentenceIndex: number; text: string; passageTitle: string }[],
   readingAnswers: {} as Record<number, { blankAnswers: Record<string, string>; usedFlags: boolean[] }>,
   listeningAnswers: {} as Record<number, Record<number, number>>,
+  listeningAnswersLegacy: {} as Record<number, Record<number, number>>,
   writingAnswers: {} as Record<number, string>,
   translationAnswers: {} as Record<number, string>,
   customSentences: [] as ICustomSentence[],
@@ -32,6 +33,40 @@ const defaults: IStudyData = {
 // 所以 sanitizeStudyData 必须保证"不认识的字段原样保留"（见 utils/backup.ts 的说明），
 // 否则这里每启动一次就删一次用户数据 —— 真的发生过，一次删掉三份（见 LESSONS.md #78）。
 let startupRejected: string[] = []
+let startupMigrated = 0
+
+/**
+ * 旧听力作答的键空间迁移（H7）。
+ *
+ * `listeningAnswers[套号]` 这张表被三种读法共用：
+ *   * 练习页**历史版本**按**页索引**写（实测 29 套里 26 套整体偏移 1）
+ *   * 模拟考按**题号**写
+ *   * 统计页按**题号**读
+ * 旧记录里两种键混在一起，而且**无法可靠区分**（页索引 0..24 与题号 1..25 大幅重叠）。
+ * 猜错的代价是把分数算得更乱，所以这里**不猜**：
+ *   * 带记账键（`submitted` / `score` / `totalScore`）的**确定**是模拟考记录 → 留下。
+ *     顺手删掉键 `0`：题号从 1 开始，键 0 只可能是页索引。
+ *   * 其余**原样搬进** `listeningAnswersLegacy`：不参与任何计算，但一个字节都不丢。
+ * 这样统计和模拟考立刻不再被旧键污染，数据也仍可人工找回
+ * （原则同 LESSONS.md #78：宁可留着不认识的，也不能丢）。
+ */
+function quarantineLegacyListeningAnswers(sd: IStudyData): number {
+  const src = (sd.listeningAnswers || {}) as Record<number, Record<string, unknown>>
+  const legacy = (sd.listeningAnswersLegacy || {}) as Record<number, Record<number, number>>
+  let moved = 0
+  for (const k of Object.keys(src)) {
+    const pid = Number(k)
+    const rec = src[pid]
+    if (!rec || typeof rec !== 'object') continue
+    const isExam = rec.submitted !== undefined || rec.score !== undefined || rec.totalScore !== undefined
+    if (isExam) { delete rec[0]; continue }
+    legacy[pid] = rec as Record<number, number>
+    delete src[pid]
+    moved++
+  }
+  sd.listeningAnswersLegacy = legacy
+  return moved
+}
 
 function loadStudyData(): IStudyData {
   let stored: unknown
@@ -51,7 +86,12 @@ function loadStudyData(): IStudyData {
     // 不认识 ≠ 坏了：这些字段被原样保留，只是本版本的 schema 没覆盖
     console.warn('[studyData] 启动校验遇到未声明的字段（已原样保留）:', unknown.join(', '))
   }
-  return { ...defaults, ...data }
+  const sd = { ...defaults, ...data }
+  startupMigrated = quarantineLegacyListeningAnswers(sd)
+  if (startupMigrated > 0) {
+    console.warn('[studyData] 迁移了 ' + startupMigrated + ' 条键空间无法归类的旧听力作答 → listeningAnswersLegacy（未删除）')
+  }
+  return sd
 }
 
 App<IAppOption>({
@@ -66,10 +106,11 @@ App<IAppOption>({
     const studyData = wx.getStorageSync('studyData')
     if (!studyData) {
       wx.setStorageSync('studyData', this.globalData.studyData)
-    } else if (startupRejected.length) {
-      // 只有**真的有坏字段被丢弃**时才写回，让它们真正消失（否则每次启动都要再治一遍）。
+    } else if (startupRejected.length || startupMigrated > 0) {
+      // 只有**真的有坏字段被丢弃**、或**真的迁移了旧数据**时才写回。
       // 注意：`startupUnknown`（未声明的字段）不触发写回 —— 它们已经被原样保留，
       // 写回没有意义，而且任何"没必要的写回"都是潜在的破坏点。
+      // 迁移这一步是**非破坏性**的：数据只是搬到 listeningAnswersLegacy，没有删除。
       wx.setStorageSync('studyData', this.globalData.studyData)
     }
     if (this.globalData.darkMode) {

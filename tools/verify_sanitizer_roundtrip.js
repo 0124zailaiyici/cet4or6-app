@@ -25,6 +25,17 @@ function ok(cond, label) {
   if (!cond) fail.push(label);
   out.push('  ' + (cond ? 'PASS' : 'FAIL') + '  ' + label);
 }
+// 抛出去的异常必须变成一条**可读的失败**，而不是让整个脚本崩掉：
+// 崩掉时既没有结果文件，也没有"哪一项失败"，容易被误读成"门禁通过"。
+process.on('uncaughtException', (e) => {
+  ok(false, '未捕获异常: ' + (e && e.message));
+  out.push('');
+  out.push('检查项 ' + checks + '，失败 ' + fail.length);
+  for (const f of fail) out.push('  FAIL: ' + f);
+  fs.writeFileSync(path.join(root, 'tmp', 'verify_sanitizer_roundtrip.txt'), out.join('\n'), 'utf8');
+  console.log('CRASHED -> tmp/verify_sanitizer_roundtrip.txt   checks=' + checks + ' failures=' + fail.length);
+  process.exit(1);
+});
 function section(t) { out.push(''); out.push('=== ' + t + ' ==='); }
 
 function transpile(p) {
@@ -106,17 +117,37 @@ section('1. 打卡 doCheckIn（checkInDates + todayActivity）');
 }
 
 // ---------------------------------------------------------------- 2. 练习模式听力
-section('2. 练习模式听力 onOptionTap（页索引键）');
+section('2. H7 练习模式听力必须按**题号**存（原来按页索引，29 套里 26 套偏移 1）');
 {
   const page = loadPage('pages/listening/listening.ts',
     { 'data/listening': listening, 'utils/checkin': { doCheckIn: () => {} }, 'utils/theme': theme }, wx, app);
   page.onLoad.call(page, {});
-  const p = page.data.passages.find((x) => x.qCount > 0);
-  page.enterDetail.call(page, { currentTarget: { dataset: { id: p.id } } });
-  page.onOptionTap.call(page, { currentTarget: { dataset: { i: '0', oi: '0' } } });
-  want();
-  ok(!!sd().listeningAnswers[p.id], '练习作答写进了 listeningAnswers');
-  ok(Object.keys(sd().listeningAnswers[p.id]).length === 1, '写入 1 个答案键');
+  // ⚠️ 必须挑一套**页索引 ≠ 题号**的来测。数据里有 3 套两者恰好相等（多一个 Directions 页），
+  // 挑到那 3 套就分不出"存的是页索引还是题号"—— p1 变异第一次没被抓住就是这个原因。
+  let picked = null, pi = -1, qNum = -1;
+  for (const cand of page.data.passages) {
+    if (!(cand.qCount > 0)) continue;
+    page.enterDetail.call(page, { currentTarget: { dataset: { id: cand.id } } });
+    const pgs = page.data.pages;
+    const i = pgs.findIndex((x) => x.type === 'q');
+    if (i < 0) continue;
+    if (pgs[i].qNum !== i) { picked = cand; pi = i; qNum = pgs[i].qNum; break }
+  }
+  ok(!!picked, '数据里存在"页索引 ≠ 题号"的套（否则这个门禁根本测不出问题）');
+  if (picked) {
+    out.push('  挑中 ' + picked.title + '：第一个题目页 pi=' + pi + ' 对应 Q' + qNum);
+    page.enterDetail.call(page, { currentTarget: { dataset: { id: picked.id } } });
+    page.onOptionTap.call(page, { currentTarget: { dataset: { i: String(pi), oi: '0' } } });
+    want();
+    const rec = sd().listeningAnswers[picked.id] || {};
+    const keys = Object.keys(rec).map(Number);
+    ok(keys.length === 1, '写入 1 个答案键（实测 ' + JSON.stringify(keys) + '）');
+    ok(keys[0] === qNum,
+      '键是**题号** Q' + qNum + '，不是页索引 ' + pi + '（原来存页索引 → 模拟考和统计页按题号读，整体错位）');
+    ok(keys.indexOf(pi) < 0, '存进去的不是页索引 ' + pi);
+    // 端到端：模拟考按题号读同一张表，必须读到刚才选的那个答案
+    ok(rec[qNum] === 0, '模拟考按题号读同一张表，读到的是刚才选的答案（原来会落到别的题上）');
+  }
 }
 
 // ---------------------------------------------------------------- 3. 模拟考听力
@@ -304,6 +335,70 @@ section('8. 反向验证：真正的坏数据仍然会被丢掉（净化器没�
   ok(r.rejected.indexOf('dailyGoal') >= 0, 'dailyGoal 是 null → 被拒');
   ok(Array.isArray(r.data.favoriteSentenceIds) && r.data.favoriteSentenceIds.length === 2,
     'favoriteSentenceIds 里的坏元素被丢、好元素保留（[1,"x",2] → 2 项）');
+}
+
+// ---------------------------------------------------------------- 9. H7 旧数据迁移
+section('9. H7 旧键空间迁移：不确定的搬进保管箱，不猜、不删');
+{
+  // 直接驱动 app.ts 的启动路径：喂一份"练习页索引 + 模拟考题号"混在一起的旧 storage
+  const mixed = Object.assign(emptyStudyData(), {
+    listeningAnswers: {
+      111: { 0: 1, 1: 2, 2: 3 },                                        // 无记账键 → 无法归类
+      222: { 0: 3, 1: 0, 2: 1, submitted: true, score: 2, totalScore: 25 }, // 确定是模拟考
+    },
+  });
+  const store = { studyData: JSON.parse(JSON.stringify(mixed)) };
+  const appWx = {
+    getStorageSync: (k) => (k in store ? store[k] : ''), setStorageSync: (k, v) => { store[k] = v },
+    request: () => {}, reLaunch: () => {}, getSystemInfoSync: () => ({ statusBarHeight: 20 }),
+  };
+  const appJs = transpile(path.join(root, 'miniprogram/app.ts'));
+  let appInst = null;
+  const reqApp = (s) => {
+    if (s.endsWith('utils/theme')) return { applyTheme: () => {}, getDarkMode: () => false }
+    if (s.endsWith('utils/backup')) return backup
+    throw new Error('unmapped require: ' + s)
+  };
+  new Function('require', 'module', 'exports', 'App', 'wx', 'getApp', appJs)(
+    reqApp, { exports: {} }, {}, (c) => { appInst = c }, appWx, () => ({}));
+  ok(!!appInst, 'app.ts 能加载（桩齐了）');
+  appInst.onLaunch.call(appInst);
+  // 以**内存里**的结果为准：写回存储只在"确实迁移了/确实修了坏字段"时发生，
+  // 拿 store 判断会把"没写回"和"没迁移"混为一谈（p2 变异第一次就是在这里崩的）。
+  const after = appInst.globalData.studyData;
+
+  ok(after.listeningAnswersLegacy && after.listeningAnswersLegacy[111] !== undefined,
+    '无法归类的旧记录被搬进 listeningAnswersLegacy');
+  ok(canon(after.listeningAnswersLegacy && after.listeningAnswersLegacy[111]) === canon({ 0: 1, 1: 2, 2: 3 }),
+    '搬过去的是**原样**内容（一个字节都没丢）');
+  ok(after.listeningAnswers[111] === undefined,
+    '原位置不再留着它（否则统计和模拟考仍被旧键污染）');
+  ok(store.studyData.listeningAnswersLegacy && store.studyData.listeningAnswersLegacy[111] !== undefined,
+    '迁移结果**写回了存储**（否则下次启动又要再治一遍）');
+
+  ok(after.listeningAnswers[222] !== undefined && after.listeningAnswers[222].submitted === true,
+    '带记账键的模拟考记录**留在原地**');
+  ok(after.listeningAnswers[222][0] === undefined,
+    '模拟考记录里删掉了键 0（题号从 1 开始，键 0 只可能是页索引）');
+  ok(after.listeningAnswers[222][1] === 0 && after.listeningAnswers[222][2] === 1,
+    '模拟考记录的题号键一个没动');
+  ok(after.listeningAnswers[222].score === 2 && after.listeningAnswers[222].totalScore === 25,
+    '模拟考记录的记账键也保留');
+
+  // 幂等：再启动一次不该继续搬（111 已经不在 listeningAnswers 里了）
+  const store2 = { studyData: JSON.parse(JSON.stringify(after)) };
+  const appWx2 = {
+    getStorageSync: (k) => (k in store2 ? store2[k] : ''), setStorageSync: (k, v) => { store2[k] = v },
+    request: () => {}, reLaunch: () => {}, getSystemInfoSync: () => ({ statusBarHeight: 20 }),
+  };
+  let appInst2 = null;
+  new Function('require', 'module', 'exports', 'App', 'wx', 'getApp', appJs)(
+    reqApp, { exports: {} }, {}, (c) => { appInst2 = c }, appWx2, () => ({}));
+  appInst2.onLaunch.call(appInst2);
+  ok(canon(store2.studyData.listeningAnswersLegacy) === canon(after.listeningAnswersLegacy),
+    '再启动一次，保管箱内容不变（幂等）');
+  ok(canon(store2.studyData.listeningAnswers) === canon(after.listeningAnswers),
+    '再启动一次，listeningAnswers 不变（幂等）');
 }
 
 out.push('');

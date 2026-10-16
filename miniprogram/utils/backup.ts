@@ -179,6 +179,8 @@ const VALIDATORS: { [field: string]: (v: unknown) => { value: unknown; dropped?:
   customSentences: (v) => recordArray(v, isCustomSentence),
   readingAnswers: (v) => numKeyedRecord(v, isReadingAnswer),
   listeningAnswers: (v) => numKeyedRecord(v, isListeningAnswer),
+  // H7 迁移的保管箱，形状与 listeningAnswers 相同（见 typings 里的说明）
+  listeningAnswersLegacy: (v) => numKeyedRecord(v, isListeningAnswer),
   // 模拟考写作/翻译页写的作答（`exam-writing.ts:44` / `exam-translation.ts:44`）。
   // 这两个字段原先**既没在 IStudyData 里声明、也没有校验器**，于是被当成"未知字段"
   // 丢掉 —— 用户写的作文和翻译重启即失。现在补上声明与校验器。
