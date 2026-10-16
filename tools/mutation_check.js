@@ -158,6 +158,12 @@ const MUTATIONS = {
       '      app.globalData.studyData.listeningAnswers[pid] = byPageToByQNum(this.data.pages, sa)',
       '      app.globalData.studyData.listeningAnswers[pid] = sa'],
   ],
+  // Q2 "已考"判据退回只认 submitted（= 两处判据不一致，按钮会消失）
+  q2: [
+    ['miniprogram/packageReading/pages/exam/exam.ts',
+      '        (rec.submitted !== undefined || rec.score !== undefined || rec.totalScore !== undefined)',
+      '        (rec.submitted === true)'],
+  ],
   // Q1 清除记录时连带删掉练习模式的阅读作答（= 原来那行静默删数据）
   q1: [
     ['miniprogram/packageReading/pages/exam/exam.ts',

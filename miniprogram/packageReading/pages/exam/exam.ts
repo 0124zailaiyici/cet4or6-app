@@ -151,8 +151,19 @@ Page<IExamData, IExamMethods>({
       // "查看答题"/"清除"。改用听力记录后这两套也正常了（M13）。
       //
       // 兼容：旧版本交卷时写的就是同一个位置，所以以前考过的套仍然显示"已考"。
+      // 判据：这条听力记录上**有模拟考记账键**（submitted / score / totalScore 任一）。
+      //
+      // ⚠️ 必须用"任一"，不能只认 `submitted`。交卷时三个键是一起写的
+      // （submitExam 335-337 行），但只要**有一个在**就足以证明"这套考过"。
+      // 只认 `submitted` 会让某些记录被判成"未考" → 列表里的「查看答题」和
+      // 「清除」两个按钮**直接消失**（用户报的正是这个）。
+      // 而且必须和 app.ts 里 quarantineLegacyListeningAnswers 的判据**完全一致**：
+      // 那边用"任一存在"决定"这是模拟考记录、留在原地"，这边若用更严的条件，
+      // 就会出现"数据留着但按钮没了"的矛盾状态。
       const rec = set.listeningId ? la[set.listeningId] : undefined
-      result[set.id] = !!(rec && rec.submitted === true)
+      const isExamRec = !!rec &&
+        (rec.submitted !== undefined || rec.score !== undefined || rec.totalScore !== undefined)
+      result[set.id] = isExamRec
     }
     return result
   },

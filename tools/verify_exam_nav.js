@@ -248,6 +248,23 @@ section('6. 清除记录（clearExam）不许连带删掉练习模式的阅读�
   page.setData({ examSets: sets, _takenSets: page.computeTakenSets(sets) });
   ok(page.data._takenSets[set.id] === true, '前置：本套此时显示"已考"');
 
+  // 只写了 score/totalScore、没有 submitted 的记录也必须算"已考" ——
+  // 判据要和 app.ts 的隔离逻辑一致（任一记账键存在），否则按钮会消失。
+  {
+    const sd2 = app.globalData.studyData;
+    sd2.listeningAnswers[set.listeningId] = { 1: 0, score: 5, totalScore: 25 };
+    const taken2 = page.computeTakenSets(sets);
+    ok(taken2[set.id] === true,
+      '只有 score/totalScore（没有 submitted）也算"已考"（否则「查看答题」「清除」会消失）');
+    // 练习页那种纯数字键的记录**不算**已考（那是练习，不是考试）
+    sd2.listeningAnswers[set.listeningId] = { 1: 0, 2: 1 };
+    const taken3 = page.computeTakenSets(sets);
+    ok(taken3[set.id] === false,
+      '纯数字键（练习页写的形状）不算"已考"（M11 的核心）');
+    // 复原，后面的用例还要用
+    sd2.listeningAnswers[set.listeningId] = { 1: 0, 2: 1, submitted: true, score: 5, totalScore: 25 };
+  }
+
   // 让 wx.showModal 的桩直接走 confirm 分支，并记下确认框文案
   let modalText = '';
   const savedModal = wx.showModal;
