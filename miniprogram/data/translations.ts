@@ -13,7 +13,7 @@ const translationsData = [
 {
   "id": 1779400000001,
   "chinese": "中国是世界上最古老的文明之一。构成现代世界基础的许多元素都起源于中国。中国现在拥有世界上发展最快的经济，并经历着一次新的工业革命。中国还启动了雄心勃勃的太空探索计划，其中包括到2020年建成一个太空站。目前，中国是世界最大的出口国之一，并正在吸引大量外国投资。同时，它也在海外投资数十亿美元。2011年，中国超越日本成为世界第二大经济体。",
-  "reference": "",
+  "reference": "China is one of the oldest civilizations in the world. Many of the elements which constitute the foundation of the modern world derived from China. China now owns the fastest-growing economy of the world and is undergoing a new industrial revolution. China has also launched an ambitious project for space exploration, which includes building a space station by 2020.4Currently, China is one of the largest exporters in the world and is attracting a large amount of foreign investment. Meanwhile, it has invested billions of dollars overseas.° In 201l, China overtook Japan as the world's second-largest economy.",
   "source": "CET-4 2015.06 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -21,7 +21,7 @@ const translationsData = [
 {
   "id": 1779400000002,
   "chinese": "据报道，今年中国快递服务(courier services)将递送大约120亿件包裹。这将使中国有可能超越美国成为世界上最大的快递市场。大多数包裹里装着网上订购的物品。中国给数百万在线零售商以极具竞争力的价格销售商品的机会。仅在11月11日，中国消费者就从国内最大的购物平台购买了价值90亿美元的商品。中国有不少这样的特殊购物日。因此，快递业在中国扩展就不足为奇了。",
-  "reference": "",
+  "reference": "It is reported that courier services in China will deliver around 12 billion parcels this year, which will make China possibly surpass the USA as world's largest market of courier services. Most of the parcels are for items ordered online. China is providing millions of online retailers with opportunities of selling their goods at extremely competitive prices.4Only on the single day of November 1l, did Chinese consumers buy $9 billion worth of goods from the biggest domestic shopping platform. There are quite a few of such special shopping days in China. Therefore, it is no wonder that courier services are expanding in China.",
   "source": "CET-4 2015.06 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -29,7 +29,7 @@ const translationsData = [
 {
   "id": 1779400000003,
   "chinese": "在西方人心目中，和中国联系最为密切的基本食物是大米。长期以来，大米在中国人的饮食中占据很重要的地位，以至于有谚语说“巧妇难为无米之炊”。中国南方大多种植水稻，人们通常以大米为主食；而华北大部分地区因为过于寒冷或过于干燥，无法种植水稻，那里的主要作物是小麦。在中国，有些人用面粉做面包，但大多数人用面粉做馒头和面条。",
-  "reference": "",
+  "reference": "In the eyes of the westerner, the basic food closest to China is rice. Rice has long occupied so important a position in the diet of Chinese that there is a saying,\"Even a clever housewife cannot cook a meal without rice.\"2 Rice is grown mostly in southern China where people usually take rice as their principal food, while it cannot be planted in most areas of northern China because the climate there is either too cold or too dry for rice to grow. As a result, the main crop in the north is wheat. In China, some people make bread with flour, but most people make steamed buns and noodles with flour.",
   "source": "CET-4 2015.06 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -37,7 +37,7 @@ const translationsData = [
 {
   "id": 1779400000004,
   "chinese": "中国父母往往过于关注孩子的学习，以至于不要他们帮忙做家务。他们对孩子的首要要求就是努力学习，考得好，能上名牌大学，他们相信这是为孩子好。因为在中国这样竞争激烈的社会里，只有成绩好才能保证前途光明。中国父母还认为，如果孩子能在社会上取得大的成就，父母就会受到尊敬。因此，他们愿意牺牲自己的时间、爱好和兴趣，为孩子提供更好的条件。",
-  "reference": "",
+  "reference": "Chinese parents tend to be overly concerned with their children's study, so that they won't let them help to do any housework. Their primary requirement for their children is just to study hard, get high marks in exams and be able to enter a prestigious university. They believe that it is for the benefit of their children, because only good grades can ensure that they have a promising future in such a society as China with fierce competition. Chinese parents also think that if children achieve great success in society, their parents will be respected by others. Therefore, they are willing to sacrifice their own time, hobbies and interests to create better conditions for their children.",
   "source": "CET-4 2015.12 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -45,7 +45,7 @@ const translationsData = [
 {
   "id": 1779400000005,
   "chinese": "云南省的丽江古镇是中国著名的旅游目的地之一。那里的生活节奏比大多数中国城市都要缓慢。丽江到处都是美丽的自然风光，众多的少数民族同胞提供了各式各样、丰富多彩的文化让游客体验。历史上，丽江还以“爱之城”而闻名。当地人中流传着许多关于因爱而生、为爱而死的故事。如今，在中外游客眼中，这个古镇被视为爱情和浪漫的天堂(paradise)。",
-  "reference": "",
+  "reference": "Lijiang, an ancient town of Yunnan Province, is one of the most famous tourist destinations in China. Its pace of life is slower than that of most cities in China. Beautiful natural scenery is everywhere in Lijiang，and many minority compatriots offer tourists chances to experience various and colorful cultures.3Lijiang has also been well- known as the \"City of Love\"throughout history. Many stories about people living and dying for love spread among the local people. Nowadays, in the eyes of tourists both at home and abroad, the ancient town is a paradise of love and romance.",
   "source": "CET-4 2015.12 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -53,7 +53,7 @@ const translationsData = [
 {
   "id": 1779400000006,
   "chinese": "今年在长沙举行了一年一度的外国人汉语演讲比赛。这项比赛证明是促进中国和世界其他地区文化交流的好方法。它为世界各地的年轻人提供了更好地了解中国的机会。\n来自87个国家共计126位选手聚集在湖南省省会参加了从7月6日到8月5日进行的半决赛和决赛。\n比赛并不是唯一的活动。选手们还有机会参观了中国其他地区的著名景点和历史名胜。",
-  "reference": "",
+  "reference": "The annual Chinese language speech contest for foreigners was held in Changsha this year. This contest has proved to be a good medium to prorote cultural exchanges between China and other parts of the world.? It provides a chance for young people around the world to understand China better. A total of 126 contestants from 87 countries gathered in the capital of Hunan Province and participated in the semi-finals and the final from July 6th to August 5th. Beside the speech contest, contestants also had the opportunity to visit famous scenic spots and historical sites in other parts of China.",
   "source": "CET-4 2015.12 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -101,7 +101,7 @@ const translationsData = [
 {
   "id": 1779400000012,
   "chinese": "泰山位于山东省西部。海拔 1500余米，方圆约 400平方公里。泰山不仅雄伟壮观，而且是一座历史文化名山，过去3000多年一直是人们前往朝拜的地方。据记载，共有 72 位帝王曾来此游览。许多作家到泰山获取灵感，写诗作文，艺术家也来此绘画。山上因此留下了许许多多的文物古迹。泰山如今已成为中国一处主要的旅游景点。",
-  "reference": "",
+  "reference": "Mountain Tai, 2,700 m above sea level and 400 square kilometers, which is located in the western part of China. It enjoys not only the magnificent sight, but the high reputation for its historical culture. Mountain Tai is a place of worship for pilgrims for 3,000 thousand years. According to the record, it was visited by 72 emperors in total. Many writers obtain inspiration and compose poems and compositions by visiting Mountain Tai. Besides, artists also draw paintings here. Consequently, there are a lot of cultural relics and historic sites. Nowadays, Mountain Tai has become one of the most well-known tourist attractions in China.",
   "source": "CET-4 2017.12 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -109,7 +109,7 @@ const translationsData = [
 {
   "id": 1779400000013,
   "chinese": "华山位于华阴市，距西安 120 公里。华山是秦岭的一部分，秦岭不仅分割陕南与陕北，也分隔华南与华北。与从前人们常去朝拜的泰山不同，华山过去很少有人光临，因为上山的道路极其危险。然而，希望长寿的人却经常上山，因为山上生长着许多草药，特别是一些稀有的药草。自上世纪 90 年代安装缆车以来，参观人数大大增加。",
-  "reference": "",
+  "reference": "Huashan(Mount Hua) is situated in Huayin City, 120 kilometers away from Xi'an. It is part of the Qinling Mountains, which divides not only Southern and Northern Shaanxi, but also South and North China. Unlike Taishan, which became a popular place of pilgrimage, Huashan was not well visited in the past because it is dangerous for the climbers to reach its summit. Huashan was also an important place frequented by immortality seekers, as many herbs grow there especially some rare ones. Since the installation of the cable cars in the 1990s, the number of visitors has increased significantly.",
   "source": "CET-4 2017.12 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -117,7 +117,7 @@ const translationsData = [
 {
   "id": 1779400000014,
   "chinese": "黄山位于安徽省南部。它风景独特，尤以其日出和云海著称。要欣赏大山的宏伟壮丽，通常得向上看。但要欣赏黄山美景，得向下看。黄山的湿润气候有利于茶树生成，是中国主要产茶地之一。这里还有许多温泉，其泉水有助于防治皮肤病。黄山是中国主要旅游目的地之一，也是摄影和传统国画最受欢迎的主题。",
-  "reference": "",
+  "reference": "Huangshan(Yellow Mountain) is located in southern Anhui Province. The area is well known for its unique scenery, especially sunrise and sea of clouds. To enjoy the magnificence of a mountain, you have to look upwards in most cases. To enjoy Huangshan, however, you've got to look downward. Furthermore, Huangshan's moist climate facilitates the growing of tea trees, thereforethe mountain is one of China's premier tea-growing areas. In addition, Huangshan has multiple hot springswhich help prevent and cure skin illness. Huangshan is one of China's major tourist destinations and the most frequent subject of photography and traditional Chinese painting.",
   "source": "CET-4 2017.12 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -125,7 +125,7 @@ const translationsData = [
 {
   "id": 1779400000015,
   "chinese": "过去，乘飞机出行对大多数中国人来说是难以想象的。如今，随着经济的发展和生活水平的提高，越来越多的中国人包括许多农民和外出务工人员都能乘飞机出行。他们可以乘飞机到达所有大城市，还有很多城市也在筹建机场。航空服务不断改进，而且经常会有廉价机票。近年来，节假日期间选择乘飞机外出旅游的人数在不断增加。",
-  "reference": "",
+  "reference": "In the past, traveling by plane was unimaginable for most Chinese people. Nowadays, with the development of China’s economy and the improvement of people’s living standards, more and more Chinese people, including many farmers and migrant workers, can travel by air. They can fly to all major cities, and many other cities are also planning to build airports. Air services continue to improve, and there are often cheap flights. So in recent years, the number of people choosing to travel by air during holidays has been increasing.",
   "source": "CET-4 2018.06 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -133,7 +133,7 @@ const translationsData = [
 {
   "id": 1779400000016,
   "chinese": "公交车曾是中国人出行的主要交通工具。近年来，由于私家车数量不断增多，城市的交通问题越来越严重。许多城市为了鼓励更多人乘坐公交车出行，一直在努力改善公交车的服务质量。车辆的设施不断更新，车速也有了显著提高。然而，公交车的票价却依然相当低廉。现在，在大多数城市，许多当地老年市民都可以免费乘坐公交车。",
-  "reference": "",
+  "reference": "Buses used to be the main means of transportation for the Chinese people. In recent years, with the number of private cars increasing, cities have been facing increasingly severe traffic problems. To encourage more people to travel by bus, many cities have been making efforts to improve their bus service quality. Bus facilities have been continuously renovated, and the bus speed has also increased dramatically. However, the prices of buses are still quite cheap. Noe, in most cities, many local elderly citizens can take a bus for free.",
   "source": "CET-4 2018.06 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -141,7 +141,7 @@ const translationsData = [
 {
   "id": 1779400000017,
   "chinese": "近年来，中国有越来越多的城市开始建设地铁。发展地铁有助于减少城市的交通拥堵和空气污染。 地铁具有安全、快捷和舒适的优点。越来越多的人选择地铁作为每天上班或上学的主要交通工具。如今，在中国乘坐地铁正变得越来越方便。在有些城市里，乘客只需用卡或手机就可以乘坐地铁。许多当地老年市民还可以免费乘坐地铁。",
-  "reference": "",
+  "reference": "In recent years, more and more cities in China have begun to build subways. The development of subways can help reduce traffic congestion and air pollution in cities. The subway has the advantages of safety, speed and comfort. A gowing number of prople choose the subway as the main means of transportation to work or school every day. Nowadays, it is becoming increasingly convenient to take the subway in China. In some cities, passengers can use a transportation card or mobile phone to take the subeay. Many local elderly citizens can also take the subway for free.",
   "source": "CET-4 2018.06 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -149,7 +149,7 @@ const translationsData = [
 {
   "id": 1779400000018,
   "chinese": "由于通信网络的快速发展，中国智能手机用户数量近年来以惊人度增长。这极大地改变了许多人的阅读方式。由于通信网络的快速发展，中国智能手机用户数量近年来以惊人度增长。这极大地改变了许多人的阅读方式。他们现在经常智能手机上看新闻和文章，而不买传统报刊。大量移动应用程序的开发使人们能用手机读小说和其他他们现在经常智能手机上看新闻和文章，而不买传统报刊。大量移动应用程序的开发使人们能用手机读小说和其他形式的文学作品。因此，纸质书籍的销售受到了影响。但调查显示，尽管能手机阅读市场稳步增长，超半数成年人形式的文学作品。因此，纸质书籍的销售受到了影响。但调查显示，尽管能手机阅读市场稳步增长，超半数成年人仍喜欢读纸质书。仍喜欢读纸质书。",
-  "reference": "",
+  "reference": "Because of the rapid development of communication network, the number of smartphone users in China has increased at an astonishing rate in recent years, which has made major changes to the way many people read. Nowadays they often read news and articles their smartphones instead of buying traditional newspapers and periodicals. The development of a large number of mobile apps enables people to read novels and other forms of literary works through smartphones. Therefore, the sales of paper books are affected. But surveys show that though the smartphone reading market is growing steadily, over half of the adults still enjoy reading paper books.",
   "source": "CET-4 2018.12 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -213,7 +213,7 @@ const translationsData = [
 {
   "id": 1779400000026,
   "chinese": "生活在中国不同地区的人们饮食多种多样。北方人主要吃面食，南方人大多吃米饭。在沿海地区，海鲜和淡水水产品在人们饮食中占有相当大的比例，而在其他地区人们的饮食中，肉类和奶制品更为常见。四川、湖南等省份的居民普遍爱吃辛辣食物，而江苏和浙江人更喜欢甜食。然而，因为烹饪方式各异，同类食物的味道可能会有所不同。",
-  "reference": "",
+  "reference": "People living different parts China have variety diets. People the north mainly eat food made from flour, while those the south mostly eat rice. coastal areas, seafood and freshwater products account for large proportion people􀆳s diet, while other areas, meat and dairy products are more common. Residents provinces such Sichuan and Hunan are generally fond spicy food, while people Jiangsu and Zhejiang prefer sweet food. However, similar food may have different tastes due different cooking methods.",
   "source": "CET-4 2020.12 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -221,7 +221,7 @@ const translationsData = [
 {
   "id": 1779400000027,
   "chinese": "春节前夕吃团圆饭是中国人的传统。团圆饭是一年中最重要的晚餐，也是家庭团聚的最佳时机，家人生活在不同地方的家庭尤其如此。团圆饭上的菜肴丰富多样，其中有些菜肴有特殊含义。例如，鱼是不可缺少的一道菜，因为汉语中的“鱼”字和“余”字听上去一样。在中国的许多地方，饺子也是一道重要的佳肴，因为饺子象征着财富和好运。",
-  "reference": "",
+  "reference": "has been tradition for the Chinese have reunion dinner the eve the Spring Festival. The reunion dinner the most important dinner the year and the best moment for the family reunion, especially for families whose members live different places. The dishes for the reunion dinner are richly varied, some which have special meanings. For example, fish always indispensable the reunion dinner, because the Chinese characters for and sound the same. many places around China, dumplings are also significant dish, because they symbolize wealth and good luck.",
   "source": "CET-4 2020.12 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -229,7 +229,7 @@ const translationsData = [
 {
   "id": 1779400000028,
   "chinese": "鱼是春节前夕餐桌上不可或缺的一道菜，因为汉语中“鱼”字的发音与“余”字的发音相同。正由于这个象征性的意义，春节期间鱼也作为礼物送给亲戚朋友。鱼的象征意义据说源于中国传统文化。中国人有节省的传统，他们认为节省得愈多，就感到愈为安全。今天，尽管人们愈来愈富裕了，但他们仍然认为节省是一种值得弘扬的美德。",
-  "reference": "",
+  "reference": "Fish indispensable dish the dinner table the eve the Spring Festival, because the pronunciation the Chinese character for the same that the character for due this symbolic meaning that fish also selected gift relatives and friends during the Spring Festival. The symbolic meaning fish said derived from traditional Chinese culture. The Chinese have tradition saving, and they believe that the more they save, the more secure they feel. Nowadays, even though Chinese people are leading increasingly well-off life, they still regard saving virtue worth promoting.",
   "source": "CET-4 2020.12 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -261,7 +261,7 @@ const translationsData = [
 {
   "id": 1779400000032,
   "chinese": "都江堰 (Dujiangyan) 坐落在成都平原西部的岷江上，距成都市约 50 公里，始建于公元前三世纪。它的独特之处在于无需用堤坝调控水流。两千多年来，都江堰一直有效地发挥着防洪与灌溉作用，使成都平原成为旱涝保收的沃土和中国最重要的粮食产地之一。都江堰工程体现了我国人民与自然和谐共存的智慧，是全世界年代最久、仍在使用、无坝控水的水利工程。",
-  "reference": "",
+  "reference": "Dujiangyan is located on the Minjiang River in the western part of the Chengdu Plain, about 50 kilometers from Chengdu. Its construction began in the third century BC. What characterizes it most is that it can regulate the flow of water without a dam. For more than effectively served the purposes flood prevention and irrigation, making the Chengdu Plain a fertile land that ensures stable yields despite drought or excessive rain and one of the major grain-producing areas in China. This project embodies iif::1\"Dujiangyan is located on the Minjiang River in the western part of the Chengdu Plain and it is about 50 kilometers from Chengdu. \". -tl!.1: iJᗵ the western part of the Chengdu Plain;. Dujiangyan is about 50 kilometers third century BC. \". doesn't need a dam to regulate the flow of water. a\", l. Piif::1 ensures stable yields despite drought or excessive rain. people to coexist in harmony with nature and is the oldest water conservancy project in the world that is still in use and controls water without a dam. channel JJ<. m hydraulic engineering JJ<_ᣠJifi the completion of the project Ifi-I flood discharge ffltm divert the river from its course -15! fiiimi: it: ilt Land of Abundance: Jc/ffZ. m!",
   "source": "CET-4 2021.12 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -285,7 +285,7 @@ const translationsData = [
 {
   "id": 1779400000035,
   "chinese": "太极拳(Taijiquan)起源于中国古代，是中国武术(martial art)的一个重要分支。练太极拳最初是为了自卫，现在是促进身心健康的有效锻炼方式。大量研究表明，这种锻炼方式有助于保持力量、灵活性和平衡力，并减少压力和焦虑。太极拳练习起来既容易又愉快，通过轻柔、流畅的动作，促使心情平静、头脑清晰。今天，太极拳已经传播到世界各地，深受广大健身者的喜爱。",
-  "reference": "",
+  "reference": "Taijiquan, stemming from ancient China, is an important branch of Chinese martial arts. Originally practiced for self-defense, now it is an effective exercise to promote physical and mental health. A lot of researches show that this kind of exercise can help maintain strength, flexibility and balance, and reduce stress and anxiety. Easy and pleasant to practice, it can aid to calm mood and clear mind through gentle and smooth movements. Today, Taijiquan has spread all over the world, and it is deeply loved by the majority of exercisers.",
   "source": "CET-4 2022.09 第1套",
   "keywords": [],
   "acceptableAnswers": []
@@ -293,7 +293,7 @@ const translationsData = [
 {
   "id": 1779400000036,
   "chinese": "按照中国民间的传统习俗，春节期间长辈通常会给孩子发红包，俗称发压岁钱(lucky money),以表达 对孩子的祝福，祝他们好运。如今，红包不仅是给孩子的礼物，而且经常也是给长辈或亲朋好友的礼物。近年来，随着微信用户数量的增加，微信红包变得愈加流行。欢度春节时，人们经常互发微信红包表达问候。这无疑是一种与远方亲友联系的便捷方式。",
-  "reference": "",
+  "reference": "In the light of Chinese folk traditional customs, the elders usually give red packets to children during the Spring Festival, which is commonly known as giving lucky money, to express their wishes for children and wish them good luck. Nowadays, red packet is not only a gift for children, but often a present for elders, relatives and friends as well. In recent years, with the increase of WeChat users, WeChat red packets have become more and more popular. When celebrating the Spring Festival, people often express greetings through sending WeChat red packets to each other, which is undoubtedly a convenient way to get in touch with distant relatives and friends.",
   "source": "CET-4 2022.09 第2套",
   "keywords": [],
   "acceptableAnswers": []
@@ -301,7 +301,7 @@ const translationsData = [
 {
   "id": 1779400000037,
   "chinese": "戏曲是一种中国传统的艺术形式，可以追溯到唐朝。中国戏曲吸引观众的一大特色是其独具风格的脸谱(facialPainting) 。脸谱代表不同角色的性格和命运。观众通过观察脸谱能够更好地理解这些角色的 故事。欣赏戏曲是中国人特别是老年人的一大乐趣。为了吸引更多的年轻观众，传统戏曲正在不断地发 展和创新。如今，越来越多的外国观众也喜欢中国戏曲。",
-  "reference": "",
+  "reference": "Opera is one of the Chinese traditional arts, which can be traced back to the Tang Dynasty. One striking characteristic of Chinese opera that appeals to the audience is its unique facial paintings. Facial paintings represent different personalities and fates of the characters. The audience can better understand the stories of the characters by observing their facial paintings. Appreciating Chinese opera is a pleasure for Chinese people, especially for the elderly. In order to attract more young audience, traditional opera is constantly developing and being innovated. Nowadays, a growing number of foreign audience also become fascinated by Chinese opera.",
   "source": "CET-4 2022.09 第3套",
   "keywords": [],
   "acceptableAnswers": []
@@ -341,7 +341,7 @@ const translationsData = [
 {
   "id": 1779400000042,
   "chinese": "随着生活水平的提高，更多人开始加入到自驾游的行列之中。自驾游者既可驾驶自家车也可借车或租车出游。司机可能是车主或结伴出游者。自驾游与传统的组团旅游不同，它能够更好地满足旅游者的个性化需求，使他们更好地享受旅游的过程。自驾游尤其受到年轻出游者的欢迎。年轻人追求独立自由的生活，而自驾游恰好满足了他们的这一需求。",
-  "reference": "",
+  "reference": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2. With the improvement of living standards, an increasing number of people begin to join the ranks of self- drive tour. They can travel either in their own car or in a borrowed or rented car. The driver may be the car owner or a fellow traveler. Distinct from the traditional package tour, self-drive tour can better cater for the individual needs of travelers, making them better enjoy the process of traveling. Self-drive tour is especially popular among young travelers. As youngsters pursue an independent and free life, this form of tour just satisfies their needs.",
   "source": "CET-4 2023.03 第2套",
   "keywords": [],
   "acceptableAnswers": []
