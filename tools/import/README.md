@@ -135,3 +135,75 @@ node tools/doc_numbers_audit.js
 反面教训：`2017.06` 的写作题面损坏**就是**从 `server/pdfs` 那三份双文本层文件抽出来的
 （第1页同时有 computer 和 bicycle 两段 Directions）。而后来修复时改用
 `英语四级/03.2017-2023年/2017年06月四级/真题PDF/` 的三份（实测 OK），才得到正确结果。
+
+---
+
+## 原料语料（`tools/import/corpus/`）
+
+**这不是从 PDF 抽出来的，是从网站下载的成品文本** —— 文件名里带「可复制可搜索」
+就是下载源的标记。所以它**不可再生**：源站改版/下架就没了。
+
+| 目录 | 份数 | 大小 | 是什么 |
+|---|---|---|---|
+| `corpus/exam/` | 94 | 2.4 MB | 历年**真题卷**全文（题干 + 选项的来源） |
+| `corpus/key/` | 512 | 16.9 MB | 历年**解析**全文（答案、听力原文、参考译文、范文的来源） |
+
+**为什么必须入库**：这批文件原本躺在 gitignore 的 `tmp/` 里，
+而 `LESSONS.md` #65 记的那次"不可恢复的丢失"（`convert_missing_keys.py --force`
+覆盖 58 份唯一副本）**覆盖的正是它们**。后来靠重新下载 + 重抽才补回来。
+放在 `tmp/` 里等于**把同一件事再赌一次**。
+
+> 512 份解析里有很多同名变体（同一套题抽过多次）。**没有去重** ——
+> 去重要判断"哪一份更完整"，判断错了就是又一次数据损失。原样保留最安全。
+
+## 各题型的数据形状契约
+
+功能代码不认识 PDF，只认识下面这些形状。**形状按题型固定，与年份无关**，
+所以加新套题时不需要改功能代码 —— 但必须让数据长成这个形状。
+
+### 听力（`data/listening.ts`）
+
+| 字段 | 形状 | 谁在用 |
+|---|---|---|
+| `materials[]` | `{ name, questions: number[], highlights: { [题号]: string }, text }` | 听力页按 `questions` 分页 |
+| `highlights` | 题号 → 该题答案所在的**原文句子** | 「查看原文」时高亮 |
+| `sentences[].answerKey` | 重建过的 24 套用这个 | 判分 |
+| 顶层 `correctAnswers` | 6 套老的用这个 | 判分 |
+
+### 阅读（`packageReading/data/readings.ts`）
+
+| 题型 | `correctAnswers` 键 | 值 | `passage` 要求 |
+|---|---|---|---|
+| **A 选词填空** | 空号 `"26".."35"` | 那个**单词** | 必须含裸的两位数空号（页面用 `/\b(\d{2})\b/` 切分） |
+| **B 段落匹配** | 0 基的陈述序号 `"0".."9"` | 段落**字母** | 所有带字母段落拼接，每段以 `X）` 开头 |
+| **C 仔细阅读** | 0 基的题序号 `"0".."4"` | 选项**字母** | `choices` 是 `[["A) …","B) …",…], …]` |
+
+* `sectionType` 只能是 `A` / `B` / `C`。
+* `id` **必须沿用已有值** —— `reading_annotations.ts` 按 id 索引，学习进度也按 id 存。
+
+### 阅读标注（`packageReading/pages/reading/reading_annotations.ts`）
+
+| 字段 | 形状 | 含义 |
+|---|---|---|
+| `qLocate` | `"P4"` | 跳到**页面自己的**第 4 组（页面按 2 句一组分段，**不是**原文档的第 4 段） |
+
+> 这一条踩过坑：`qLocate` 一度被当成"原文档段落号"，于是怀疑跳转是错的
+> （`LESSONS.md` #82）。实测 `P<n>` 与页面分组一一对应，**跳转本来就是对的**。
+
+## 已固化的工具
+
+| 工具 | 语言 | 作用 | 安全性 |
+|---|---|---|---|
+| `pdf_inspect.py` | Python | 抽之前诊断源 PDF（OK/DOUBLE/GARBLED/IMAGE/PARTIAL） | 只读 |
+| `apply_patch.js` + `lib_tsdata.js` | Node | 用 TS 语法树**只改点名的字段**，其余逐字节保留 | 任何校验不成立就**拒绝写入** |
+| `selftest_apply_patch.js` | Node | 上面那个的自测（54 项，含 6 种非法输入必须被拒） | 只读 |
+| `extract_readings.js` | Node | 从语料重建/补齐 `readings.ts` | **默认干跑**，必须加 `--write` 才落盘 |
+| `extract_translations.js` | Node | 从语料抽参考译文（只写报告，不碰数据） | 只写 `tmp/` 报告 |
+| `rebuild_readings.js` | Node | 从 guojiya 抓阅读原文重建（**需要网络**） | 默认干跑，`--write` 落盘 |
+| `extract_listening_transcripts.py` | Python | 从解析 PDF 抽听力原文 + 高亮 | 只写 `tmp/` 报告 |
+
+> `extract_listening_transcripts.py` 里有一个**写死的 4 套清单**（`TARGETS`）——
+> 它本来就是为那 4 套写的一次性脚本，保留是因为里面记着**两条抽取策略**
+> （标题驱动 / 标记驱动）和**英文过滤规则**（必须限定 ASCII：2021062/2021122 的
+> 中文解析被 OCR 成了高棉文、老挝文和私用区码点，用 CJK 判断**排除不掉**）。
+> 要抽别的套，改 `TARGETS` 即可。
