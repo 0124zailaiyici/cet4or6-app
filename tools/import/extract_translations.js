@@ -36,7 +36,7 @@ const latinRatio = (s) => {
 const wordCount = (s) => (String(s).match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
 
 // ---- source -> answer-key file ----
-const KEYDIR = path.join(root, 'tmp', 'key_extracted');
+const KEYDIR = path.join(root, 'tools', 'import', 'corpus', 'key');
 const keyFiles = fs.readdirSync(KEYDIR).filter(f => f.endsWith('.md'));
 
 function parseSource(src) {
