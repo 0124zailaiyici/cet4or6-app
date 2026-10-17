@@ -303,6 +303,20 @@ section('M1 清除数据的范围');
   ok(app.globalData.studyData === storage['studyData'], '内存里的 studyData 同步为新的空对象')
 }
 
+// 门禁里**不许写死"今天"**。
+//
+// 这里原来写死 '2026-10-16'：那天跑是绿的，第二天再跑就 9 项失败 ——
+// 因为首页用 getTodayActivity() 取真实今天，而夹具还停在昨天，
+// 于是页面认为"今天什么都没做"。一份会自己变红的门禁比没有更糟：
+// 它会让人开始怀疑真实代码。
+//
+// 算法必须和 utils/checkin.ts 的 today() **完全一致**：取**本地**年月日。
+// 不能用 toISOString().slice(0,10) —— 那是 UTC，在东八区凌晨 0-8 点会差一天。
+function localToday() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+const TODAY = localToday();
 // ============================================================ M2 dailyGoal
 
 section('M2 首页任务消费 dailyGoal（并修路由）');
@@ -312,11 +326,11 @@ section('M2 首页任务消费 dailyGoal（并修路由）');
     const nav = [];
     const wx = makeWx(storage, { onNavigate: (o) => nav.push(o.url) });
     const sd = {
-      checkInDates: ['2026-10-16'], dailyGoal: goal,
+      checkInDates: [TODAY], dailyGoal: goal,
       vocabWords: [], masteredSentences: [], translationRecords: [], writingRecords: [],
       completedListens: [], favoriteSentenceIds: [], hardSentences: [],
       readingAnswers: {}, listeningAnswers: {}, customSentences: [],
-      todayActivity: Object.assign({ date: '2026-10-16' }, today),
+      todayActivity: Object.assign({ date: TODAY }, today),
     };
     const app = { globalData: { studyData: sd, darkMode: false } };
     const checkin = loadDefault(path.join(root, 'miniprogram/utils/checkin.ts'), app, wx);
